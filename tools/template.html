@@ -596,10 +596,15 @@ $('ch_t').addEventListener('click',e=>{const b=e.target.closest('button.swab');i
   PREVIEW=dirty();f2show();sync();toast(`${md(d)} ${p}교시 → 주제선택 ${nx} (저장 전 미리 보기)`)});
 $('ch_t').addEventListener('click',async e=>{const td=e.target.closest('td.act');if(!td)return;const r=SHOWN[+td.dataset.i];if(!r)return;
   if(await copyText(r.what)){toast('복사했습니다: '+r.what);td.classList.add('done');setTimeout(()=>td.classList.remove('done'),800)}else toast('복사하지 못했습니다')});
+function chEmpty(){let n=document.getElementById('ch_empty');if(CH.length){if(n)n.remove();return}
+  if(n)return;n=document.createElement('div');n.id='ch_empty';n.className='meta';n.style.cssText='background:#fff7d6;border:1px solid #f0d78c;padding:8px 12px;border-radius:6px;margin:0 0 10px';
+  n.innerHTML='아직 2027 창체 일정이 없습니다. 계획 시트의 <b>「일정」 탭</b>에 한 줄에 하나씩(날짜·시작/끝 교시·활동명·영역·학년 체크) 적으면, 이 페이지를 다시 열 때 바로 나타납니다.';
+  document.getElementById('tab-chang').prepend(n)}
+chEmpty();
 fetch(LIVE+'&t='+Date.now()).then(r=>r.json()).then(j=>{
   if(j.cfg){SCHOOLJU=/^[AB]{2}$/.test(j.cfg.ju||'')?j.cfg.ju:'AB';SCHOOLOV=j.cfg.ov&&typeof j.cfg.ov==='object'?j.cfg.ov:{};if(!PREVIEW){state.ju=SCHOOLJU;state.ov=ovCopy(SCHOOLOV)}else if(!dirty())PREVIEW=false;f2show()}
   if(j.ok&&j.rows&&j.rows.length){CH=j.rows;liveMsg='계획표 실시간';meta()}
-  draw()}).catch(()=>{if(SCHOOLJU===null){const st=$('ch_f2st');st.className='f2st none';st.textContent='학교 설정을 못 불러옴'}});
+  chEmpty();draw()}).catch(()=>{if(SCHOOLJU===null){const st=$('ch_f2st');st.className='f2st none';st.textContent='학교 설정을 못 불러옴'}});
 
 })();
 </script>
