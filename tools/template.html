@@ -128,6 +128,16 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
 #curtbl td.y{background:var(--plan)}
 #curtbl td.z{color:#bbb}
 #curtbl th.gh{background:#e7eefc}
+/* 첫 화면 요약 */
+.home{display:grid;grid-template-columns:minmax(240px,1fr) minmax(300px,1.4fr) minmax(300px,1.6fr);gap:12px;margin-bottom:12px}
+@media (max-width:900px){.home{grid-template-columns:1fr}}
+.home section{margin:0}
+.home .big{font-size:22px;font-weight:700}
+.home ul{list-style:none;margin:0;padding:0}.home li{padding:4px 0;border-bottom:1px dashed var(--line);font-size:13.5px;display:flex;gap:8px}
+.home li:last-child{border-bottom:0}
+.home .dd{min-width:52px;font-weight:700;color:var(--accent)}.home .dd.near{color:#c00000}
+.home .wd{min-width:64px;color:var(--sub)}
+.home .exam{color:#7c2d12;font-weight:600}
 </style>
 <link rel="icon" data-school-logo type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201205%201205'%20role='img'%20aria-label='%EA%B5%AC%EC%9B%94%EC%A4%91%ED%95%99%EA%B5%90%20%EA%B5%90%ED%91%9C'%3E%3Ctitle%3E%EA%B5%AC%EC%9B%94%EC%A4%91%ED%95%99%EA%B5%90%20%EA%B5%90%ED%91%9C%3C/title%3E%3Cg%20transform='translate%28-2200%20-896%29'%3E%3Cpath%20d='M2200%201498.5C2200%201165.75%202469.75%20896%202802.5%20896%203135.25%20896%203405%201165.75%203405%201498.5%203405%201831.25%203135.25%202101%202802.5%202101%202469.75%202101%202200%201831.25%202200%201498.5Z'%20fill='%23EFD311'%20fill-rule='evenodd'/%3E%3Cpath%20d='M2450.9%201499C2580.99%201499%202698.77%201551.69%202784.03%201636.87L2805.09%201660.02%202826.15%201636.87C2911.41%201551.69%203029.19%201499%203159.28%201499%203240.59%201499%203317.09%201519.58%203383.84%201555.81L3401%201566.23%203392.77%201620.14C3336.56%201894.57%203093.54%202101%202802.26%202101%202510.98%202101%202267.96%201894.57%202211.75%201620.14L2204%201569.37%202226.34%201555.81C2293.09%201519.58%202369.59%201499%202450.9%201499Z'%20fill='%233752A4'%20fill-rule='evenodd'/%3E%3Cpath%20d='M2929.77%201204.2%202929.77%201245.08%203047.1%201245.08%203047.1%201204.2ZM2929.77%201134.48%202929.77%201175.36%203047.1%201175.36%203047.1%201134.48ZM2578.45%201071%202617.35%201071%202617.35%201105.65%202696.39%201105.65%202735.29%201105.65%202736.38%201105.65%202736.38%201134.48%202735.29%201134.48%202735.29%201307.49C2735.29%201339.34%202770.12%201365.16%202813.08%201365.16%202856.04%201365.16%202890.87%201339.34%202890.87%201307.49L2890.87%201105.65%202891.52%201105.65%202929.77%201105.65%203047.1%201105.65%203086%201105.65%203086%201134.48%203086%201175.36%203086%201204.2%203086%201245.08%203086%201273.91%203086%201394%203047.1%201394%203047.1%201273.91%202929.77%201273.91%202929.77%201307.49C2929.77%201355.27%202877.53%201394%202813.08%201394%202748.64%201394%202696.39%201355.27%202696.39%201307.49L2696.39%201134.48%202617.35%201134.48%202617.35%201290.49C2617.35%201335.95%202577.35%201373.88%202524.18%201382.65L2503.53%201384.33%202503.53%201352.97%202516.34%201351.93C2551.79%201346.08%202578.45%201320.8%202578.45%201290.49L2578.45%201134.48%202503%201134.48%202503%201105.65%202578.45%201105.65Z'%20fill='%23FFFFFF'%20fill-rule='evenodd'/%3E%3Cpath%20d='M2827.57%201745.18%202827.57%201936.01%202843.55%201934.44C2931.52%201917.9%203000.95%201849.25%203018.71%201761.93L3020.38%201745.18ZM2584.69%201745.18%202587.27%201766.44C2606.85%201853.37%202677.7%201920.55%202766%201935.25L2783.88%201936.63%202783.88%201745.18ZM3143.05%201487.09C3204.17%201485.91%203266.09%201496.32%203325.54%201519.15%203349.31%201528.28%203372.05%201539.15%203393.64%201551.59L3402%201557.31%203401.84%201560.44%203395.88%201599.45%203374.45%201584.8C3354.59%201573.36%203333.65%201563.35%203311.77%201554.94%203158.55%201496.1%202987.42%201526.89%202864.97%201630.6L2827.57%201667.66%202827.57%201701.52%203099.06%201701.52%203099.06%201745.18%203060.91%201745.18%203058.42%201770.03C3037.4%201873.39%202955.22%201954.65%202851.09%201974.23L2827.57%201976.54%202827.57%202099.73%202802.32%202101%202783.88%202100.07%202783.88%201977.08%202759.29%201975.19C2654.77%201957.79%202570.91%201878.27%202547.73%201775.37L2544.07%201745.18%202505.94%201745.18%202505.94%201701.52%202783.88%201701.52%202783.88%201667.88%202749.45%201633.13C2627.44%201527.94%202455.75%201495.83%202301.64%201554.2%202279.62%201562.53%202258.56%201572.49%202238.57%201583.9L2209.4%201603.68%202203%201561.81%202219.52%201550.61C2241.24%201538.21%202264.12%201527.4%202288.03%201518.34%202455.45%201454.94%202641.97%201489.82%202774.51%201604.09L2805.21%201635.07%202822.67%201616.9C2910.78%201534.61%203025.41%201489.37%203143.05%201487.09Z'%20fill='%23FFFFFF'%20fill-rule='evenodd'/%3E%3C/g%3E%3C/svg%3E">
 <style data-school-logo>h1 .school-logo{height:1.4em;width:auto;vertical-align:middle;margin-right:.4em;flex:none;position:relative;top:-.08em}@media print{h1 .school-logo{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>
@@ -148,6 +158,7 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
       <p class="meta">학기당 총 시수가 학년·학기마다 고르게 짜였는지, 창체·스포츠클럽 시간이 얼마인지 한눈에 봅니다.</p></section>
   </div>
   <div id="tab-cal" hidden>
+    <div class="home" id="home"></div>
     <div class="calsum" id="calsum"></div>
     <div class="bar" style="margin:0 0 8px"><span class="seg" id="calseg"></span><span class="meta" id="calmeta"></span></div>
     <div class="callegend"><i style="background:#fde8e8"></i>휴업일·공휴일 <i style="background:#f1f5f9"></i>방학 <span style="color:#7c2d12;font-weight:600;margin-left:10px">■ 고사</span> <span style="color:#6b7280;margin-left:10px">(학년) 일부 학년만</span></div>
@@ -642,6 +653,42 @@ function drawCal(){
     L.map(r=>{const w=ws[cdt(r.from).getUTCDay()], to=r.to&&r.to!==r.from?` ~ ${md2(r.to)}(${ws[cdt(r.to).getUTCDay()]})`:'';
       return `<tr><td class="t">${md2(r.from)}(${w})${to}</td><td class="t">${r.kind}</td><td class="t">${String(r.text).replace(/\n/g,' / ')}</td><td class="t">${r.g.every(x=>x)?'전 학년':r.g.map((x,i)=>x?i+1:'').filter(Boolean).join('·')+'학년'}</td><td>${r.p1?r.p1+(r.p2&&r.p2!=r.p1?'~'+r.p2:''):''}</td><td class="t">${r.note||''}</td></tr>`}).join('');
 }
+const CTODAY=(()=>{const q=new URLSearchParams(location.search).get('today');if(/^[0-9]{8}$/.test(q||''))return q;const d=new Date();return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`})();
+function drawHome(){
+  const S=CAL.settings||{}, ix=calIndex(), ws='일월화수목금토';
+  const T=CTODAY.slice(0,4)+'-'+CTODAY.slice(4,6)+'-'+CTODAY.slice(6), tD=cdt(T);
+  const md=k=>`${+k.slice(5,7)}/${+k.slice(8,10)}(${ws[cdt(k).getUTCDay()]})`;
+  const dd=k=>Math.round((cdt(k)-tD)/864e5);
+  const gtxt=r=>r.g.every(x=>x)?'':` (${r.g.map((x,i)=>x?i+1:'').filter(Boolean).join('·')}학년)`;
+  const txt=r=>String(r.text).split(String.fromCharCode(10)).join(' / ');
+  // 오늘 상태
+  let st, sub='';
+  if(S.sem1Start&&T<S.sem1Start){st=`개학까지 D-${dd(S.sem1Start)}`;sub=`2027학년도 개학 ${md(S.sem1Start)}`}
+  else if(S.yearEnd&&T>S.yearEnd){st='학년도 마침';sub=`종업식 ${md(S.yearEnd)}`}
+  else{const w=tD.getUTCDay(); const off=[0,1,2].filter(g=>ix.off[T+'-'+g]||ix.vac[T+'-'+g]);
+    st=w===0||w===6?'주말':off.length===3?((ix.ev[T]||[]).map(txt)[0]||'휴업'):off.length?'일부 학년 휴업':'수업일';
+    const sem=T<=S.sem1End?1:T>=S.sem2Start?2:0;
+    if(sem){const a=sem===1?S.sem1Start:S.sem2Start,b=sem===1?S.sem1End:S.yearEnd;
+      const done=[0,1,2].map(g=>schoolDays(a,T,g,ix)), all=[0,1,2].map(g=>schoolDays(a,b,g,ix));
+      sub=`${sem}학기 ${done[0]}/${all[0]}일째`+(done.every(x=>x===done[0])?'':` (2학년 ${done[1]}, 3학년 ${done[2]})`)}
+    else sub=`2학기 개학 ${md(S.sem2Start)} (D-${dd(S.sem2Start)})`}
+  // 이번 주(학년도 전이면 개학 주)
+  let base=tD; if(S.sem1Start&&T<S.sem1Start) base=cdt(S.sem1Start);
+  if(base.getUTCDay()===6) base=new Date(base.getTime()+2*864e5); if(base.getUTCDay()===0) base=new Date(base.getTime()+864e5);
+  const mon=new Date(base.getTime()-(base.getUTCDay()-1)*864e5);
+  let wk=''; for(let i=0;i<5;i++){const k=cymd(new Date(mon.getTime()+i*864e5));
+    const evs=(ix.ev[k]||[]).filter(r=>!(r.kind==='방학'&&r.from!==k)).map(r=>`<span class="${r.kind==='고사'?'exam':''}">${txt(r)}${gtxt(r)}</span>`).join(', ');
+    wk+=`<li${k===T?' style="background:#eef4ff"':''}><span class="wd">${md(k)}</span><span>${evs||'<span class="meta">-</span>'}</span></li>`}
+  // 다가오는 일정
+  const seen=new Set(), up=CAL.rows.filter(r=>r.from&&r.from>T&&r.kind!=='방학').sort((a,b)=>a.from<b.from?-1:1).filter(r=>{const k=r.from+r.text;if(seen.has(k))return false;seen.add(k);return true}).slice(0,9);
+  const nextExam=[0,1,2].map(g=>CAL.rows.filter(r=>r.kind==='고사'&&r.g[g]&&r.from>=T).sort((a,b)=>a.from<b.from?-1:1)[0]);
+  document.getElementById('home').innerHTML=
+    `<section><h2>오늘 ${md(T)}</h2><div class="big">${st}</div><div class="meta">${sub}</div>`+
+    `<h2 style="margin-top:14px">다가오는 고사</h2><ul>${nextExam.map((r,g)=>`<li><span class="wd">${g+1}학년</span>${r?`<span class="exam">${txt(r)}</span><span class="meta">${md(r.from)}</span><span class="dd ${dd(r.from)<=14?'near':''}">D-${dd(r.from)}</span>`:'<span class="meta">없음</span>'}</li>`).join('')}</ul></section>`+
+    `<section><h2>${mon<=tD&&tD<=new Date(mon.getTime()+4*864e5)?'이번 주':'개학 주'} 일정</h2><ul>${wk}</ul></section>`+
+    `<section><h2>다가오는 일정</h2><ul>${up.map(r=>`<li><span class="dd ${dd(r.from)<=7?'near':''}">D-${dd(r.from)}</span><span class="wd">${md(r.from)}</span><span class="${r.kind==='고사'?'exam':''}">${txt(r)}${gtxt(r)}</span></li>`).join('')}</ul></section>`;
+}
+const _dc=drawCal; drawCal=function(){_dc();drawHome()};
 drawCal();
 fetch(CALURL+'?action=settings').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){CAL=j;drawCal()}}).catch(()=>{});
 // ---------- 교육과정 탭 ----------
