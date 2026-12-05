@@ -116,7 +116,7 @@ table{border-collapse:collapse}
     <div class="gw" id="gw"></div>
     <div id="exWrap" hidden><div class="exsum" id="exSum"></div><div id="ex"></div></div>
     <div class="legend" id="legend"></div>
-    <p class="help" id="helpAll"><b>기호</b> 1 교과 · 시 정기시험(교과에 포함) · 자 자율·자치 · 동 동아리(스 스포츠클럽 포함) · 진 진로(봉 봉사 포함) · 주 자유학기 주제선택 · 진A·진B·주A·주B 자유학기 · - 수업 없음(단축 등) · <b>월3</b>처럼 적으면 시간표 교체(그 칸은 월3 자리 교과로 셈)<br>
+    <p class="help" id="helpAll"><b>기호</b> 1 교과 · 시 정기시험(교과에 포함) · 자 자율·자치 · 동 동아리(스 스포츠클럽 포함) · 진 진로(봉 봉사 포함) · 주 자유학기 주제선택 · 진B 진로캠프 · 진A·주A·주B 자유학기 · - 수업 없음(단축 등) · <b>월3</b>처럼 적으면 시간표 교체(그 칸은 월3 자리 교과로 셈)<br>
     세 학년이 같으면 기호 하나, 다르면 1·2·3학년 순으로 붙여 씀(<b>1동1</b>), 두 글자 넘는 기호가 섞이면 가운뎃점(<b>진B·1·1</b>).<br>
     <span id="helpEdit"><b>고치기</b> 칸을 누르고 바로 입력 → Enter(아래로)·Tab(오른쪽) · 화살표로 이동 · Delete로 지우기 · 엑셀에서 복사한 칸을 Ctrl+V로 붙여 넣기. 고친 칸은 몇 초 안에 시트에 저장됩니다(주황 밑줄 = 저장 대기). 고친 기록은 시트 「수업시수표 변경기록」 탭.</span><span id="helpRo">수업계·교무기획부장은 오른쪽 위 「🔑 로그인」 뒤 이 표에서 바로 고칠 수 있습니다.</span></p>
   </div>
@@ -161,9 +161,9 @@ function calc(){
       if(k==='gy'){const m=x.match(SWAP);if(m)S[g][W.indexOf(m[1])][+m[2]]++;else S[g][d][p]++}})}});
   return {T,S,bad}}
 function drawTop(){const {T,S,bad}=calc();
-  $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>진로<br><small>(봉 포함)</small></th><th>창체 계</th><th>주제선택<br><small>(편성 68)</small></th><th>진로탐색<br><small>(편성 34)</small></th><th>자유학기 계</th><th>총계</th></tr>'+
+  $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>진로<br><small>(봉 포함)</small></th><th>창체 계</th><th>주제선택<br><small>(편성 68)</small></th><th>진로캠프<br><small>(진B, 편성 17)</small></th><th>자유학기 계</th><th>총계</th></tr>'+
     T.map((t,g)=>{const cc=t.ja+t.dong+t.jin;const fr=(v,goal)=>t.free||g===0?`<td class="${v<goal?'low':v>goal?'over':'ok'}" title="편성 ${goal}시간과 ${v-goal>=0?'+':''}${v-goal}">${v}</td>`:'<td>-</td>';
-      return `<tr><th>${g+1}학년</th><td class="big">${t.gy}</td><td>${t.si}</td><td>${t.ja}</td><td>${t.dong}</td><td>${t.jin}</td><td>${cc}</td>${fr(t.ju,68)}${fr(t.jt,34)}<td>${t.free||(g===0?0:'-')}</td><td class="big">${t.gy+cc+t.free}</td></tr>`}).join('');
+      return `<tr><th>${g+1}학년</th><td class="big">${t.gy}</td><td>${t.si}</td><td>${t.ja}</td><td>${t.dong}</td><td>${t.jin}</td><td>${cc}</td>${fr(t.ju,68)}${fr(t.jt,17)}<td>${t.free||(g===0?0:'-')}</td><td class="big">${t.gy+cc+t.free}</td></tr>`}).join('');
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
   let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+'<th rowspan="2">17 미만<br>자리</th></tr><tr>'+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
   h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p];if(p<=6&&v<17)low++;return `<td class="${p===7?'p7':v<17?'low':'ok'} ${p===1?'dl':''}" title="${g+1}학년 ${W[d]}${p}: ${v}차시">${v}</td>`}).join('')).join('');
