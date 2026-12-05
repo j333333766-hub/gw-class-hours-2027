@@ -20,6 +20,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 const app=initializeApp({apiKey:'AIzaSyDQCGNSR5iAl4Q83JXfF5sDXNCV357ox2I',authDomain:'guwol-staff-home.firebaseapp.com',projectId:'guwol-staff-home',appId:'1:276175836227:web:a54ad23197eab7c6f970f6'});
 const gate=document.getElementById('gate'); let done=false;
+setTimeout(()=>{if(!done&&document.getElementById('gate'))gate.innerHTML+='<br><small>확인이 늦어지고 있습니다. <a href="./">교직원 홈</a>에서 「🔑 로그인」 한 뒤 🔒 교원 인사 메뉴에서 다시 열어 주세요.</small>'},10000);
 onAuthStateChanged(getAuth(app),async u=>{
   if(done)return;
   if(!u){gate.innerHTML='로그인이 필요합니다. <a href="./">교직원 홈</a> 오른쪽 위 「🔑 로그인」으로 로그인한 뒤 🔒 교원 인사 메뉴에서 다시 열어 주세요.';return}
