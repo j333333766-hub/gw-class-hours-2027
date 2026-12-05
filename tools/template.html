@@ -336,12 +336,15 @@ header h1{cursor:pointer}
 <main>
   <div id="tab-auth" class="au" hidden></div>
   <div id="tab-sisu" hidden>
+    <iframe id="sisuFrame" title="2027 수업시수표" data-src="sisu.html?embed=1" style="width:100%;border:0;min-height:900px;display:block"></iframe>
+    <div hidden><!-- 옛 자동 수업시수표(일정·학사일정·정규편성 계산) 표시: 12/6부터 새 직접 입력 수업시수표(sisu.html)로 바꿈 -->
     <div class="bar" style="margin:0 0 8px"><span class="seg" id="sisuseg"></span><span class="meta" id="sisumeta"></span></div>
     <section><h2 id="sisutitle"></h2>
       <p class="meta" style="margin-top:0">칸의 숫자 = 시간표에서 그 요일·교시에 주 1시간을 넣으면 그 학기에 실제로 확보되는 시수입니다(휴업·방학·단축·고사·창체 일정·시간표 교체를 뺀 날 수). <b style="color:#c00000">빨간 칸</b>은 17시간보다 적어, 주 1시간 과목을 그 칸에만 넣으면 편성 시수(17의 배수)에 모자랄 수 있습니다.</p>
       <div class="sisug" id="sisugrid"></div></section>
     <section><h2>학년별 합계와 편성 비교(참고)</h2><div class="wrap"><table id="sisusum"></table></div>
       <p class="meta">확보 가능 시간 = 위 표의 합계(교과 수업이 드는 칸 수). 편성 = 교육과정 탭의 교과(자유학기 포함) + 학교스포츠클럽(정규 시간). 원본은 2027 계획 시트의 「수업시수표(1학기)」「수업시수표(2학기)」 탭(일정·학사일정·정규편성 탭에서 자동)입니다. 창체 일정 탭이 채워지면 숫자가 줄어듭니다.</p></section>
+    </div>
   </div>
   <div id="tab-cur" hidden>
     <section><h2>2027학년도 교육과정 편성(학년도 기준: 1학년=2027 입학생, 2학년=2026 입학생, 3학년=2025 입학생)</h2>
@@ -1099,10 +1102,11 @@ function showTab(){const h=location.hash, g=h.startsWith('#guide'), c=h==='#cal'
 document.getElementById('tab-auth').hidden=!h.startsWith('#m/');if(window.drawAuth)window.drawAuth();
 document.getElementById('tab-guide').hidden=!g;document.getElementById('tabG').className=g?'on':'';if(g)drawGuide();
 document.getElementById('tab-home').hidden=!m;document.getElementById('tabH').className=m?'on':'';
-document.getElementById('tab-sisu').hidden=!e;document.getElementById('tabE').className=e?'on':'';
+document.getElementById('tab-sisu').hidden=!e;if(e){const f=document.getElementById('sisuFrame');if(!f.src)f.src=f.dataset.src}document.getElementById('tabE').className=e?'on':'';
 document.getElementById('tab-cur').hidden=!u;document.getElementById('tabD').className=u?'on':'';
 document.getElementById('tab-cal').hidden=!c;document.getElementById('tab-hours').hidden=!a;document.getElementById('tab-chang').hidden=!b;
 document.getElementById('tabA').className=a?'on':'';document.getElementById('tabB').className=b?'on':'';document.getElementById('tabC').className=c?'on':''}
+window.addEventListener('message',ev=>{if(ev.origin===location.origin&&ev.data&&ev.data.sisuH){const f=document.getElementById('sisuFrame');f.style.height=(ev.data.sisuH+10)+'px'}});
 window.addEventListener('hashchange',showTab);showTab();
 </script>
 <script type="module">
@@ -1132,7 +1136,7 @@ function applyForm(){const st=ME?ME.status:'없음';
   <label>부서·맡은 업무 (예: 교무기획부 수업계, 교감)</label><textarea name="content" required>${E((ME&&ME.apply)||'')}</textarea>
   <button class="btnp">${st==='대기'?'신청 내용 고치기':'신청하기'}</button><div class="msg" id="apMsg"></div></form>`}
 function menuPage(m){const g={};m.items.forEach(it=>{(g[it.group||'']=g[it.group||'']||[]).push(it)});
-  const hero=m.key==='sisu_admin'?`<a class="pc" href="sisu.html" style="margin-bottom:6px;background:linear-gradient(120deg,#ecfdf5,#fff);border-color:#a7f3d0"><b style="font-size:17px">📅 수업시수표</b><span>1·2학기 학년별 총 시수와 월1~금7 자리별 교과 시수(17차시 확인). 주별 표 칸을 엑셀처럼 바로 고치면 계획 시트 「수업시수표 입력」 탭에 저장됩니다.</span></a>`:m.key==='insa'?`<a class="pc" href="staff.html" style="margin-bottom:6px;background:linear-gradient(120deg,#eef2ff,#fff);border-color:#c7d2fe"><b style="font-size:17px">📋 교원현황표</b><span>요약 · 전체 명부 · 전보 만기 · 다면평가·근평 · 성과급 · 기간제 · 휴직·결원. 원본은 2027학년도 구월교직원홈페이지 시트의 정규교원·기간제교원·교원·휴직 탭</span></a>`:'';
+  const hero=m.key==='sisu_admin'?`<a class="pc" href="#sisu" style="margin-bottom:6px;background:linear-gradient(120deg,#ecfdf5,#fff);border-color:#a7f3d0"><b style="font-size:17px">📅 수업시수표</b><span>1·2학기 학년별 총 시수와 월1~금7 자리별 교과 시수(17차시 확인). 주별 표 칸을 엑셀처럼 바로 고치면 계획 시트 「수업시수표 입력」 탭에 저장됩니다.</span></a>`:m.key==='insa'?`<a class="pc" href="staff.html" style="margin-bottom:6px;background:linear-gradient(120deg,#eef2ff,#fff);border-color:#c7d2fe"><b style="font-size:17px">📋 교원현황표</b><span>요약 · 전체 명부 · 전보 만기 · 다면평가·근평 · 성과급 · 기간제 · 휴직·결원. 원본은 2027학년도 구월교직원홈페이지 시트의 정규교원·기간제교원·교원·휴직 탭</span></a>`:'';
   return `<h2>${E(m.name)}</h2><p class="lead">로그인한 담당자에게만 보이는 메뉴입니다. 아래 링크 모음은 2027 계획 시트의 「보호메뉴」 탭에서 고칩니다.</p>${hero}`+
    Object.keys(g).map(k=>`${k?`<div class="grp">${E(k)}</div>`:''}<div class="cards">${g[k].map(it=>it.url?`<a class="pc" href="${E(it.url)}" target="_blank" rel="noopener"><b>${E(it.name)} ↗</b>${it.desc?`<span>${E(it.desc)}</span>`:''}</a>`:`<div class="pc note"><b>${E(it.name)}</b>${it.desc?`<span>${E(it.desc)}</span>`:''}</div>`).join('')}</div>`).join('')}
 function adminPage(){if(!ADM)return '<h2>권한 관리</h2><p class="lead">불러오는 중…</p>';
