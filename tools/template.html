@@ -15,6 +15,7 @@ header .tabs a{padding:8px 12px;display:flex;align-items:center}
 .hright{margin-left:auto;display:flex;align-items:center;gap:10px}
 .sync{background:var(--accent);color:#fff;border:0;padding:5px 12px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}
 .sync:disabled{opacity:.6;cursor:default}
+.sync,#authBox button{white-space:nowrap}
 #syncMsg{font-size:12px;color:var(--accent);max-width:260px}
 @media (max-width:760px){.hright{margin-left:0}}
 h1{font-size:17px;margin:0;display:flex;align-items:center;white-space:nowrap}
@@ -1074,7 +1075,9 @@ document.getElementById('tab-sisu').hidden=!e;if(e){const f=document.getElementB
 document.getElementById('tab-cur').hidden=!u;document.getElementById('tabD').className=u?'on':'';
 document.getElementById('tab-cal').hidden=!c;document.getElementById('tab-hours').hidden=!a;document.getElementById('tab-chang').hidden=!b;
 document.getElementById('tabA').className=a?'on':'';document.getElementById('tabB').className=b?'on':'';document.getElementById('tabC').className=c?'on':''}
-window.addEventListener('hashchange',showTab);showTab();
+// 탭 주소(#home 등)가 같은 id의 요소로 화면을 내려 보내지 않게, 탭을 열면 맨 위로
+const toTop=()=>requestAnimationFrame(()=>window.scrollTo(0,0));
+window.addEventListener('hashchange',()=>{showTab();toTop()});showTab();toTop();window.addEventListener('load',toTop);
 </script>
 <script type="module">
 // ---------- 로그인·권한(Firebase Auth 구글 로그인 → 연동 서버가 시트 「권한」 탭으로 역할 확인) ----------
