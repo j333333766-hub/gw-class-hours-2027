@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>구월중학교 교직원 홈</title>
-<meta name="built" content="2026. 12. 05. 11:23">
+<meta name="built" content="2026. 12. 05. 23:42">
 <style>
 :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--grid:#d4d4d4;--plan:#fff2cc;--low:#ffc7ce;--high:#ddebf7;--accent:#1d4ed8;--bg:#f8fafc}
 *{box-sizing:border-box}
@@ -191,7 +191,8 @@ h2{font-size:16px;font-weight:700;color:#1b2559}
 .home ul li{padding:7px 0;border-bottom:1px solid #f0f2f8}
 .home .dd{display:inline-block;min-width:auto;padding:1px 8px;border-radius:999px;background:#eef2ff;color:var(--accent);font-size:12.5px;line-height:20px;height:22px}
 .home .dd.near{background:#fee2e2;color:#dc2626}
-.home li .dd{margin-right:2px}
+.home li .dd{margin-right:2px;white-space:nowrap;flex-shrink:0}.home li .wd{white-space:nowrap;flex-shrink:0}
+.home .jflink{float:right;font-size:12.5px;font-weight:600;color:var(--accent);text-decoration:none}.home .jfest{color:#64748b}.home .jfest small{font-size:11px}
 .hero{background:radial-gradient(120% 140% at 100% 0%,#5b7cfa 0%,#2f5bea 40%,#1e3a8a 100%);color:#fff;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08)}
 .hero .hdate{font-size:14px;opacity:.85;font-weight:600}
@@ -392,7 +393,7 @@ header .tabs a.on{color:#2f3a41}
 </main>
 <div id="toast"></div>
 <script>
-const D=[]; const M={"made":"2026. 12. 05. 11:23","first":"20270302","last":"20270302","loaded":"0000. 00. 00.","proj":"","excluded":[],"nodata":true,"planh":{"1":[["교과","국어",51,68],["교과","사회",34,51],["교과","수학",51,51],["교과","과학",34,51],["교과","기술･가정",34,51],["교과","정보",34,0],["교과","체육",51,68],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",34,51],["교과","진로와직업",17,17],["교과","문제해결과 프로그래밍",0,34],["자유학기","자유학기-주제선택",68,0],["자유학기","자유학기-진로탐색",34,0],["창체","자율·자치활동",20,21],["창체","진로활동",5,8],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,0],["창체","스포츠클럽(정규 시간 외)",9,8]],"2":[["교과","국어",68,68],["교과","역사",51,51],["교과","도덕",34,34],["교과","수학",68,68],["교과","과학",68,68],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","영어",68,68],["교과","한문",34,34],["교과","슬기로운 인공지능 윤리생활",17,17],["창체","자율·자치활동",22,21],["창체","진로활동",9,9],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]],"3":[["교과","국어",68,68],["교과","사회",34,34],["교과","역사",34,34],["교과","도덕",34,34],["교과","수학",51,51],["교과","과학",51,51],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",68,68],["창체","자율·자치활동",22,21],["창체","진로활동",9,12],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]]},"s1":"20270302","e1":"20270721","s2":"20270817","e2":"20280111"}; const SUBJ={"1":["국어","사회","수학","과학","기술･가정","정보","체육","음악","미술","영어","진로와직업","문제해결과 프로그래밍","자유학기-주제선택","자유학기-진로탐색","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"2":["국어","역사","도덕","수학","과학","기술･가정","체육","영어","한문","슬기로운 인공지능 윤리생활","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"3":["국어","사회","역사","도덕","수학","과학","기술･가정","체육","음악","미술","영어","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"]}; const KIND={"1":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","자유학기","자유학기","창체","창체","창체","창체","창체"],"2":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"],"3":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"]}; const DAYS={};
+const D=[]; const M={"made":"2026. 12. 05. 23:42","first":"20270302","last":"20270302","loaded":"0000. 00. 00.","proj":"","excluded":[],"nodata":true,"planh":{"1":[["교과","국어",51,68],["교과","사회",34,51],["교과","수학",51,51],["교과","과학",34,51],["교과","기술･가정",34,51],["교과","정보",34,0],["교과","체육",51,68],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",34,51],["교과","진로와직업",17,17],["교과","문제해결과 프로그래밍",0,34],["자유학기","자유학기-주제선택",68,0],["자유학기","자유학기-진로탐색",34,0],["창체","자율·자치활동",20,21],["창체","진로활동",5,8],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,0],["창체","스포츠클럽(정규 시간 외)",9,8]],"2":[["교과","국어",68,68],["교과","역사",51,51],["교과","도덕",34,34],["교과","수학",68,68],["교과","과학",68,68],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","영어",68,68],["교과","한문",34,34],["교과","슬기로운 인공지능 윤리생활",17,17],["창체","자율·자치활동",22,21],["창체","진로활동",9,9],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]],"3":[["교과","국어",68,68],["교과","사회",34,34],["교과","역사",34,34],["교과","도덕",34,34],["교과","수학",51,51],["교과","과학",51,51],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",68,68],["창체","자율·자치활동",22,21],["창체","진로활동",9,12],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]]},"s1":"20270302","e1":"20270721","s2":"20270817","e2":"20280111"}; const SUBJ={"1":["국어","사회","수학","과학","기술･가정","정보","체육","음악","미술","영어","진로와직업","문제해결과 프로그래밍","자유학기-주제선택","자유학기-진로탐색","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"2":["국어","역사","도덕","수학","과학","기술･가정","체육","영어","한문","슬기로운 인공지능 윤리생활","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"3":["국어","사회","역사","도덕","수학","과학","기술･가정","체육","음악","미술","영어","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"]}; const KIND={"1":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","자유학기","자유학기","창체","창체","창체","창체","창체"],"2":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"],"3":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"]}; const DAYS={};
 // [학년,반,구분,과목,p1,a1,p2,a2now,e2,보강]
 const P={'1':['1학기',r=>r[4],r=>r[5]],'2n':['2학기 (지금까지)',r=>r[6],r=>r[7]],'2':['2학기 (예상)',r=>r[6],r=>r[8]],'y':['연간 (예상)',r=>r[4]+r[6],r=>r[5]+r[8]]};
 let G='1',PER='y';
@@ -828,22 +829,35 @@ function drawHome(){
       const done=[0,1,2].map(g=>schoolDays(a,T,g,ix)), all=[0,1,2].map(g=>schoolDays(a,b,g,ix));
       sub=`${sem}학기 ${done[0]}/${all[0]}일째`+(done.every(x=>x===done[0])?'':` (2학년 ${done[1]}, 3학년 ${done[2]})`)}
     else sub=`2학기 개학 ${md(S.sem2Start)} (D-${dd(S.sem2Start)})`}
-  // 이번 주(학년도 전이면 개학 주)
-  let base=tD; if(S.sem1Start&&T<S.sem1Start) base=cdt(S.sem1Start);
+  // 2027.1~2월 학사력(별도 페이지·시트) 일정: 개학 전까지 섞어 보여 줌
+  const jfOn=S.sem1Start&&T<S.sem1Start;
+  const jf=jfOn?jfRows():[], jfIx={}; jf.forEach(r=>{(jfIx[r.from]=jfIx[r.from]||[]).push(r)});
+  const jtxt=r=>`<span class="${r.est?'jfest':''}">${esc(r.text)}${r.est?' <small>(추정)</small>':''}</span>`;
+  // 이번 주(학년도 전이면 개학 주, 1·2월이면 실제 이번 주)
+  let base=tD; if(S.sem1Start&&T<S.sem1Start&&!(jf.length&&T>=JF_FROM)) base=cdt(S.sem1Start);
   if(base.getUTCDay()===6) base=new Date(base.getTime()+2*864e5); if(base.getUTCDay()===0) base=new Date(base.getTime()+864e5);
   const mon=new Date(base.getTime()-(base.getUTCDay()-1)*864e5);
   let wk=''; for(let i=0;i<5;i++){const k=cymd(new Date(mon.getTime()+i*864e5));
-    const evs=(ix.ev[k]||[]).filter(r=>!(r.kind==='방학'&&r.from!==k)).map(r=>`<span class="${r.kind==='고사'?'exam':''}">${txt(r)}${gtxt(r)}</span>`).join(', ');
+    const evs=(ix.ev[k]||[]).filter(r=>!(r.kind==='방학'&&r.from!==k)).map(r=>`<span class="${r.kind==='고사'?'exam':''}">${txt(r)}${gtxt(r)}</span>`).concat((jfIx[k]||[]).map(jtxt)).join(', ');
     wk+=`<li${k===T?' style="background:#eef4ff"':''}><span class="wd">${md(k)}</span><span>${evs||'<span class="meta">-</span>'}</span></li>`}
   // 다가오는 일정
-  const seen=new Set(), up=CAL.rows.filter(r=>r.from&&r.from>T&&r.kind!=='방학').sort((a,b)=>a.from<b.from?-1:1).filter(r=>{const k=r.from+r.text;if(seen.has(k))return false;seen.add(k);return true}).slice(0,9);
+  const seen=new Set(), up=CAL.rows.filter(r=>r.from&&r.from>T&&r.kind!=='방학').concat(jf.filter(r=>r.from>T)).sort((a,b)=>a.from<b.from?-1:1).filter(r=>{const k=r.from+r.text;if(seen.has(k))return false;seen.add(k);return true}).slice(0,jf.length?12:9);
   const nextExam=[0,1,2].map(g=>CAL.rows.filter(r=>r.kind==='고사'&&r.g[g]&&r.from>=T).sort((a,b)=>a.from<b.from?-1:1)[0]);
   document.getElementById('home').innerHTML=
     `<section class="hero"><div class="hdate">${T.slice(0,4)}. ${md(T)}</div><div class="big">${st}</div><div class="hsub">${sub}</div>`+
     `<div class="hexam">${nextExam.map((r,g)=>`<div class="xc"><span class="xg">${g+1}학년</span>${r?`<b>${txt(r).replace('시험','')}</b><span class="xd">${md(r.from)}</span><span class="dd ${dd(r.from)<=14?'near':''}">D-${dd(r.from)}</span>`:'<b class="meta">예정 없음</b>'}</div>`).join('')}</div></section>`+
     `<section><h2>${mon<=tD&&tD<=new Date(mon.getTime()+4*864e5)?'이번 주':'개학 주'} 일정</h2><ul>${wk}</ul></section>`+
-    `<section><h2>다가오는 일정</h2><ul>${up.map(r=>`<li><span class="dd ${dd(r.from)<=7?'near':''}">D-${dd(r.from)}</span><span class="wd">${md(r.from)}</span><span class="${r.kind==='고사'?'exam':''}">${txt(r)}${gtxt(r)}</span></li>`).join('')}</ul></section>`;
+    `<section><h2>다가오는 일정${jf.length?`<a class="jflink" href="${JF_PAGE}" target="_blank" rel="noopener">2027.1~2월 학사력 전체 보기 ↗</a>`:''}</h2><ul>${up.map(r=>`<li><span class="dd ${dd(r.from)<=7?'near':''}">D-${dd(r.from)}</span><span class="wd">${md(r.from)}</span>${r.jf?jtxt(r):`<span class="${r.kind==='고사'?'exam':''}">${txt(r)}${gtxt(r)}</span>`}</li>`).join('')}</ul></section>`;
 }
+// ---------- 2027.1~2월 학사력(따로 운영: 페이지 guwol-haksaryeok-2027 + 시트, 수정 요청·관리자 편집은 그 페이지에서) ----------
+const JF_API='https://script.google.com/macros/s/AKfycbxqkMA8Fj3uSXzZhBS3lbATJO-3TAPOwMn3sYOt8I7QjGESSWFfpPEeEa7UayIO9DP12g/exec';
+const JF_PAGE='https://j333333766-hub.github.io/guwol-haksaryeok-2027/', JF_FROM='2027-01-01';
+const JF_HOL=[['2027-01-01','신정'],['2027-02-06','설 연휴'],['2027-02-07','설날'],['2027-02-08','설 연휴'],['2027-02-09','대체공휴일']];
+let JF=null;
+function jfRows(){if(!JF)return [];
+  return JF.filter(e=>e&&/^2027-0[12]-/.test(e.date)).map(e=>({from:e.date,text:e.title+(e.sub?' · '+e.sub:''),est:!!e.est,jf:true,g:[1,1,1]}))
+    .concat(JF_HOL.map(([d,t])=>({from:d,text:t,jf:true,g:[1,1,1]})))}
+fetch(JF_API+'?t='+Date.now()).then(r=>r.json()).then(j=>{if(j.ok&&j.events){JF=j.events;drawHome()}}).catch(()=>{});
 const _dc=drawCal; drawCal=function(){_dc();drawHome()};
 drawCal();
 fetch(CALURL+'?action=settings').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){CAL=j;drawCal()}}).catch(()=>{});
