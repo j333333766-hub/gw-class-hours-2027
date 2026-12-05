@@ -118,6 +118,9 @@ META = {'made': datetime.datetime.now(datetime.timezone(datetime.timedelta(hours
         'proj': (f'{pd[0][4:6]}/{pd[0][6:]}~{pd[-1][4:6]}/{pd[-1][6:]} {len(pd)}일' if pd else ''),
         'excluded': sorted(excl), 'nodata': not rows, 'planh': {g: [[plans[g][2][n], n] + plans[g][1][n] for n in plans[g][0]] for g in '123'}, 's1': ST.get('sem1Start', ''), 'e1': ST.get('sem1End', ''), 's2': ST.get('sem2Start', ''), 'e2': ST.get('yearEnd', '')}
 html = open(D('tools', 'template.html'), encoding='utf-8').read().replace('__BUILT__', META['made'])
+# 수업시수표(iframe) 캐시 깨기: sisu.html 내용이 바뀌면 주소의 v도 바뀜
+import hashlib
+html = html.replace('__SISUV__', hashlib.md5(open(D('sisu.html'), 'rb').read()).hexdigest()[:8])
 for k, v in (('__SUM__', SUM), ('__SUBJ__', SUBJ), ('__KIND__', KIND), ('__DAYS__', DAYS), ('__META__', META)):
     html = html.replace(k, json.dumps(v, ensure_ascii=False, separators=(',', ':')))
 open(D('index.html'), 'w', encoding='utf-8').write(html)
