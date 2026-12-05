@@ -16,7 +16,18 @@ body.embed header .back,body.embed header h1{display:none}
 body.embed header a{color:var(--accent)}
 body.embed .seg{background:#eef2ff}body.embed .seg button{color:#334155}body.embed .seg button.on{background:var(--accent);color:#fff}
 body.embed main{padding:0}
-body.embed .gw{max-height:none}
+body.embed .gw{max-height:calc(100vh - 150px)}
+/* 떠 있는 창: 제목 줄을 끌어 옮기고 오른쪽 아래 모서리로 크기 조절 */
+.pop{position:fixed;z-index:50;background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.28);border:1px solid #cbd5e1;display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:280px;min-height:140px}
+.pop .ph{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;background:#2f3a41;color:#fff;cursor:move;user-select:none;touch-action:none}
+.pop .ph b{font-size:14px}.pop .ph small{font-size:12px;opacity:.8;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pop .px{border:0;background:rgba(255,255,255,.15);color:#fff;width:26px;height:26px;border-radius:7px;font-size:17px;cursor:pointer;flex:none}
+.pop .pb{padding:10px 12px;overflow:auto;flex:1}
+.pop.front{z-index:60}
+.pbtn{font:inherit;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:5px 11px;cursor:pointer}
+.pbtn.on{background:#fff;color:#2f3a41}
+body.embed .pbtn{border-color:#c7d2fe;background:#eef2ff;color:#1e3a8a}body.embed .pbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#lowBadge{font-weight:800;color:#fecaca}body.embed #lowBadge{color:#b91c1c}.pbtn.on #lowBadge{color:#b91c1c}body.embed .pbtn.on #lowBadge{color:#fff}
 #mode{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:#f1f5f9;color:#475569}
 #mode.edit{background:#dcfce7;color:#065f46}
 .ro .g td.c{cursor:default}.ro .g td.sel{outline:none}
@@ -93,14 +104,10 @@ table{border-collapse:collapse}
   <a class="back" href="./#sisu">← 교직원 홈</a>
   <h1>2027 수업시수표</h1>
   <span class="seg" id="seg"><button data-s="1" class="on">1학기</button><button data-s="2">2학기</button></span>
-  <span id="mode"></span><span class="sp"></span><span id="st">불러오는 중…</span><a id="sheet" href="#" target="_blank" rel="noopener" hidden>원본 시트 ↗</a>
+  <span id="mode"></span><button class="pbtn" data-pop="popTot">📊 학기 총 시수</button><button class="pbtn" data-pop="popSlot">📊 자리별 교과 시수 <span id="lowBadge"></span></button><span class="sp"></span><span id="st">불러오는 중…</span><a id="sheet" href="#" target="_blank" rel="noopener" hidden>원본 시트 ↗</a>
 </header>
 <div id="gate">수업시수표를 불러오는 중입니다…</div>
 <main id="main" hidden>
-  <div class="tops">
-    <div class="card"><h2>학기 총 시수 <small id="rng"></small></h2><table class="t" id="tot"></table><div id="badN" class="help"></div></div>
-    <div class="card"><h2>자리별 교과 시수 <small>1~6교시는 17차시 이상이 목표(빨강 = 모자람) · 7교시는 참고</small></h2><div class="slot"><table class="t" id="slot"></table></div></div>
-  </div>
   <div class="card">
     <h2>주별 수업시수표 <span class="vt" id="vt"><button data-v="grid" class="on">주별 표</button><button data-v="ex">예외 칸만</button></span>
       <span class="tools" id="gridTools"><label><input type="checkbox" id="hide1"> 「1」 글자 숨기기</label></span>
@@ -113,6 +120,10 @@ table{border-collapse:collapse}
     <span id="helpEdit"><b>고치기</b> 칸을 누르고 바로 입력 → Enter(아래로)·Tab(오른쪽) · 화살표로 이동 · Delete로 지우기 · 엑셀에서 복사한 칸을 Ctrl+V로 붙여 넣기. 고친 칸은 몇 초 안에 시트에 저장됩니다(주황 밑줄 = 저장 대기). 고친 기록은 시트 「수업시수표 변경기록」 탭.</span><span id="helpRo">수업계·교무기획부장은 오른쪽 위 「🔑 로그인」 뒤 이 표에서 바로 고칠 수 있습니다.</span></p>
   </div>
 </main>
+<section class="pop" id="popTot" hidden><div class="ph"><b>학기 총 시수</b><small id="rng"></small><button class="px" data-close="popTot" aria-label="닫기">×</button></div>
+  <div class="pb"><table class="t" id="tot"></table><div id="badN" class="help"></div></div></section>
+<section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><small>1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 7교시 참고</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
+  <div class="pb slot"><table class="t" id="slot"></table></div></section>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
@@ -154,8 +165,9 @@ function drawTop(){const {T,S,bad}=calc();
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
   let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+'<th rowspan="2">17 미만<br>자리</th></tr><tr>'+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
   h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p];if(p<=6&&v<17)low++;return `<td class="${p===7?'p7':v<17?'low':'ok'} ${p===1?'dl':''}" title="${g+1}학년 ${W[d]}${p}: ${v}차시">${v}</td>`}).join('')).join('');
-    return `<tr><th>${g+1}학년</th>${tds}<td class="${low?'low':'ok'}">${low}</td></tr>`}).join('');
-  $('slot').innerHTML=h}
+    LOW[g]=low;return `<tr><th>${g+1}학년</th>${tds}<td class="${low?'low':'ok'}">${low}</td></tr>`}).join('');
+  $('slot').innerHTML=h;$('lowBadge').textContent=LOW.some(x=>x)?`(17 미만 ${LOW.join('·')})`:'(모두 17 이상)'}
+const LOW=[0,0,0];
 function cellHTML(r,c){const v=D.rows[r][c];
   if(c===0)return `<td class="mo">${E(v)}</td>`;
   if(DATECOL(c))return `<td class="dt">${E(v)}</td>`;
@@ -236,6 +248,25 @@ async function load(){$('st').className='';$('st').textContent='불러오는 중
   SR=0;SC=2;drawTop();drawGrid();if(VIEW==='ex')drawEx();$('st').textContent=`${D.at} 기준`}
 $('gw').addEventListener('click',ev=>{const t=ev.target.closest('td.c');if(!t||EDIT)return;SR=+t.dataset.r;SC=+t.dataset.c;mark()});
 $('gw').addEventListener('dblclick',ev=>{const t=ev.target.closest('td.c');if(!t)return;SR=+t.dataset.r;SC=+t.dataset.c;startEdit()});
+const POPDEF={popTot:{y:70,w:640,h:230,right:20},popSlot:{y:320,w:980,h:230,right:20}};
+function popState(id){try{return JSON.parse(localStorage.getItem('sisu_'+id))||{}}catch(e){return {}}}
+function popSave(id){const el=$(id),r=el.getBoundingClientRect();const o=popState(id);if(!el.hidden){o.x=r.left;o.y=r.top;o.w=r.width;o.h=r.height}o.open=!el.hidden;localStorage.setItem('sisu_'+id,JSON.stringify(o))}
+function popFit(el){const r=el.getBoundingClientRect();el.style.left=Math.min(Math.max(-r.width+80,r.left),Math.max(0,innerWidth-80))+'px';el.style.top=Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40))+'px'}
+function front(el){document.querySelectorAll('.pop').forEach(p=>p.classList.toggle('front',p===el))}
+function popOpen(id,open){const el=$(id),st=popState(id),d=POPDEF[id];
+  if(open&&!el.dataset.placed){const w=Math.min(st.w||d.w,innerWidth-20),h=Math.min(st.h||d.h,innerHeight-20);el.style.width=w+'px';el.style.height=h+'px';
+    el.style.left=(st.x!=null?st.x:Math.max(10,innerWidth-w-d.right))+'px';el.style.top=(st.y!=null?st.y:d.y)+'px';el.dataset.placed=1}
+  el.hidden=!open;if(open){popFit(el);front(el)}document.querySelector(`.pbtn[data-pop="${id}"]`).classList.toggle('on',open);popSave(id)}
+document.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>popOpen(b.dataset.pop,$(b.dataset.pop).hidden));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>popOpen(b.dataset.close,false));
+document.querySelectorAll('.pop').forEach(el=>{el.addEventListener('pointerdown',()=>front(el));
+  const h=el.querySelector('.ph');let sx,sy,ox,oy,drag=false;
+  h.addEventListener('pointerdown',ev=>{if(ev.target.closest('button'))return;drag=true;sx=ev.clientX;sy=ev.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;h.setPointerCapture(ev.pointerId)});
+  h.addEventListener('pointermove',ev=>{if(!drag)return;el.style.left=Math.min(Math.max(-el.offsetWidth+80,ox+ev.clientX-sx),innerWidth-80)+'px';el.style.top=Math.min(Math.max(0,oy+ev.clientY-sy),innerHeight-40)+'px'});
+  h.addEventListener('pointerup',()=>{if(drag){drag=false;popSave(el.id)}});
+  new ResizeObserver(()=>{if(!el.hidden&&el.dataset.placed)popSave(el.id)}).observe(el)});
+window.addEventListener('resize',()=>document.querySelectorAll('.pop:not([hidden])').forEach(popFit));
+['popTot','popSlot'].forEach(id=>{if(popState(id).open)popOpen(id,true)});
 $('vt').querySelectorAll('button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 $('exF').onchange=drawEx;
 $('hide1').onchange=()=>$('gw').classList.toggle('hide1',$('hide1').checked);
@@ -247,7 +278,7 @@ onAuthStateChanged(auth,async u=>{USER=u;const uid=u?u.uid:'';if(uid===lastUid)r
   if(Object.keys(PEND).length)await flush();
   try{await load();const g=$('gate');if(g)g.remove();$('main').hidden=false}catch(e){const g=$('gate');if(g)g.innerHTML='열 수 없습니다: '+E(e.message)}});
 // 교직원 홈 탭 안(iframe)에서 높이 맞추기
-if(EMBED&&window.parent!==window){const post=()=>parent.postMessage({sisuH:document.documentElement.scrollHeight},'*');new ResizeObserver(post).observe(document.body);setInterval(post,1500)}
+
 </script>
 </body>
 </html>

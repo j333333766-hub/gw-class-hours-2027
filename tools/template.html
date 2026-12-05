@@ -336,7 +336,7 @@ header h1{cursor:pointer}
 <main>
   <div id="tab-auth" class="au" hidden></div>
   <div id="tab-sisu" hidden>
-    <iframe id="sisuFrame" title="2027 수업시수표" data-src="sisu.html?embed=1" style="width:100%;border:0;min-height:900px;display:block"></iframe>
+    <iframe id="sisuFrame" title="2027 수업시수표" data-src="sisu.html?embed=1" style="width:100%;border:0;height:calc(100vh - 96px);min-height:520px;display:block"></iframe>
     <div hidden><!-- 옛 자동 수업시수표(일정·학사일정·정규편성 계산) 표시: 12/6부터 새 직접 입력 수업시수표(sisu.html)로 바꿈 -->
     <div class="bar" style="margin:0 0 8px"><span class="seg" id="sisuseg"></span><span class="meta" id="sisumeta"></span></div>
     <section><h2 id="sisutitle"></h2>
@@ -1106,7 +1106,6 @@ document.getElementById('tab-sisu').hidden=!e;if(e){const f=document.getElementB
 document.getElementById('tab-cur').hidden=!u;document.getElementById('tabD').className=u?'on':'';
 document.getElementById('tab-cal').hidden=!c;document.getElementById('tab-hours').hidden=!a;document.getElementById('tab-chang').hidden=!b;
 document.getElementById('tabA').className=a?'on':'';document.getElementById('tabB').className=b?'on':'';document.getElementById('tabC').className=c?'on':''}
-window.addEventListener('message',ev=>{if(ev.origin===location.origin&&ev.data&&ev.data.sisuH){const f=document.getElementById('sisuFrame');f.style.height=(ev.data.sisuH+10)+'px'}});
 window.addEventListener('hashchange',showTab);showTab();
 </script>
 <script type="module">
