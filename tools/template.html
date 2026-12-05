@@ -1120,7 +1120,12 @@ function menuPage(m){const g={};m.items.forEach(it=>{(g[it.group||'']=g[it.group
 function adminPage(){if(!ADM)return '<h2>권한 관리</h2><p class="lead">불러오는 중…</p>';
   const rl=ADM.roleList||[];
   const rows=ADM.rows.slice().sort((a,b)=>(a.status==='대기'?0:1)-(b.status==='대기'?0:1));
-  return `<h2>권한 관리</h2><p class="lead">권한 신청을 승인하고 역할을 정합니다. 역할별로 보이는 메뉴는 시트 「역할메뉴」 탭, 메뉴 내용은 「보호메뉴」 탭에서 고칩니다.</p>
+  return `<h2>권한 관리</h2><p class="lead">구글 계정을 직접 지정해 권한을 주거나, 들어온 신청을 승인합니다. 역할별로 보이는 메뉴는 시트 「역할메뉴」 탭, 메뉴 내용은 「보호메뉴」 탭에서 고칩니다.</p>
+  <form id="addF" style="max-width:none;margin-bottom:18px"><b style="font-size:15px">계정 지정해서 권한 주기</b>
+   <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px"><div><label>구글 계정 이메일</label><input name="email" type="email" placeholder="teacher@gmail.com" required></div><div><label>이름</label><input name="name" placeholder="홍길동"></div></div>
+   <label>역할</label><div class="roles">${rl.map(x=>`<label style="display:inline-flex;align-items:center;gap:4px;margin:0 12px 4px 0;font-weight:600;color:#1f2937"><input type="checkbox" value="${E(x)}" style="width:auto">${E(x)}</label>`).join('')}</div>
+   <button class="btnp">권한 주기</button><div class="msg" id="addMsg"></div>
+   <p class="meta" style="margin:8px 0 0">그 계정으로 로그인하면 바로 메뉴가 보입니다(신청 필요 없음). 이미 있는 계정이면 역할을 바꿉니다.</p></form>
   <table><tr><th>이름·이메일</th><th>신청 내용</th><th>역할</th><th>상태</th><th></th></tr>${rows.map((r,i)=>`<tr class="${r.status==='대기'?'wait':''}" data-email="${E(r.email)}">
    <td><b>${E(r.name)}</b><br><span class="meta">${E(r.email)}</span><br><span class="meta">${E(r.applied)}</span></td><td>${E(r.apply)}</td>
    <td class="roles">${rl.map(x=>`<label><input type="checkbox" value="${E(x)}"${r.roles.split(/[,，/]/).map(s=>s.trim()).includes(x)?' checked':''}>${E(x)}</label>`).join('')}</td>
@@ -1134,6 +1139,12 @@ window.drawAuth=function(){const h=location.hash; drawNav(); if(!h.startsWith('#
     document.getElementById('apF').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,msg=document.getElementById('apMsg');msg.className='msg';msg.textContent='보내는 중…';
       try{const j=await call('auth_apply',{name:f.name.value,content:f.content.value});if(!j.ok)throw new Error(j.msg);msg.className='msg ok';msg.textContent='신청했습니다. 관리자가 승인하면 메뉴가 나타납니다.';await loadMe()}catch(e){msg.textContent=e.message}};return}
   if(k==='admin'){pane.innerHTML=adminPage(); if(!ADM)call('auth_list').then(j=>{ADM=j.ok?j:{rows:[],roleList:[]};if(location.hash==='#m/admin')window.drawAuth()});
+    const af=document.getElementById('addF'); if(af) af.onsubmit=async ev=>{ev.preventDefault();const msg=document.getElementById('addMsg');msg.className='msg';msg.textContent='저장 중…';
+      const roles=[...af.querySelectorAll('.roles input:checked')].map(x=>x.value);
+      if(!roles.length){msg.textContent='역할을 하나 이상 고르세요.';return}
+      try{const j=await call('auth_set',{email:af.email.value.trim().toLowerCase(),name:af.name.value.trim(),roles,status:'승인'});if(!j.ok)throw new Error(j.msg);
+        ADM=null;await call('auth_list').then(x=>{ADM=x.ok?x:{rows:[],roleList:[]}});window.drawAuth();
+        const m2=document.getElementById('addMsg');if(m2){m2.className='msg ok';m2.textContent=(j.added?'추가했습니다: ':'역할을 바꿨습니다: ')+af.email.value}}catch(e){msg.textContent=e.message}};
     pane.querySelectorAll('tr[data-email]').forEach(tr=>{tr.querySelector('button').onclick=async()=>{const msg=tr.querySelector('.msg');msg.className='msg';msg.textContent='저장 중…';
       const roles=[...tr.querySelectorAll('.roles input:checked')].map(x=>x.value), status=tr.querySelector('select').value;
       try{const j=await call('auth_set',{email:tr.dataset.email,roles,status});if(!j.ok)throw new Error(j.msg);msg.className='msg ok';msg.textContent='저장됨';ADM=null;
