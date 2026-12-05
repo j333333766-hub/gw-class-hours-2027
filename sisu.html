@@ -268,7 +268,6 @@ document.querySelectorAll('.pop').forEach(el=>{el.addEventListener('pointerdown'
   h.addEventListener('pointerup',()=>{if(drag){drag=false;popSave(el.id)}});
   new ResizeObserver(()=>{if(!el.hidden&&el.dataset.placed)popSave(el.id)}).observe(el)});
 window.addEventListener('resize',()=>document.querySelectorAll('.pop:not([hidden])').forEach(popFit));
-['popTot','popSlot'].forEach(id=>{if(popState(id).open)popOpen(id,true)});
 $('vt').querySelectorAll('button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 $('exF').onchange=drawEx;
 $('hide1').onchange=()=>$('gw').classList.toggle('hide1',$('hide1').checked);
