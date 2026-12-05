@@ -101,6 +101,13 @@ table{border-collapse:collapse}
 .g td.gain{box-shadow:inset 0 0 0 3px #16a34a}
 @keyframes rem{0%{background:#fde047}100%{}}
 .g td.remote{animation:rem 2.5s ease-out}
+.g td.dt.has{color:#1e3a8a;font-weight:800;cursor:help;position:relative}
+.g td.dt.has:after{content:"";position:absolute;right:2px;top:3px;width:5px;height:5px;border-radius:50%;background:#f97316}
+.g td.dt.hol{color:#dc2626}
+#tip{position:fixed;z-index:80;max-width:340px;background:#1f2937;color:#fff;border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.55;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none}
+#tip b{display:block;font-size:13.5px;margin-bottom:3px;color:#fde68a}
+#tip .k{display:inline-block;font-size:11px;border-radius:4px;padding:0 5px;margin-right:5px;background:#374151;color:#e5e7eb}
+#tip .k.휴업,#tip .k.방학{background:#7f1d1d}#tip .k.고사{background:#991b1b}#tip .k.행사{background:#1e3a8a}
 .g th.fcol{background:#f97316!important;color:#fff!important}
 .slot td[data-g]{cursor:pointer}.slot td[data-g]:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .slot td.foc{outline:3px solid #f97316!important;outline-offset:-3px}
@@ -135,6 +142,7 @@ table{border-collapse:collapse}
     <span id="helpEdit"><b>고치기</b> 칸을 누르고 바로 입력 → Enter(아래로)·Tab(오른쪽) · 화살표로 이동 · Delete로 지우기 · 엑셀에서 복사한 칸을 Ctrl+V로 붙여 넣기. 고친 칸은 몇 초 안에 시트에 저장되고, 시트에서 직접 고친 칸도 15초 안에 이 표에 노랗게 깜빡이며 들어옵니다(주황 밑줄 = 저장 대기). 고친 기록은 시트 「수업시수표 변경기록」 탭.</span><span id="helpRo">수업계·교무기획부장은 오른쪽 위 「🔑 로그인」 뒤 이 표에서 바로 고칠 수 있습니다. 시트에서 고친 내용도 15초 안에 이 표에 나타납니다.</span></p>
   </div>
 </main>
+<div id="tip" hidden></div>
 <section class="pop" id="popTot" hidden><div class="ph"><b>학기 총 시수</b><small id="rng"></small><button class="px" data-close="popTot" aria-label="닫기">×</button></div>
   <div class="pb"><table class="t" id="tot"></table><div id="badN" class="help"></div></div></section>
 <section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><small>1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
@@ -205,7 +213,7 @@ function focusSlot(g,d,p){FOCUS={g,d,p};setView('grid');drawTop();drawGrid();
 function focusOff(){FOCUS=null;$('focusBar').hidden=true;drawTop();drawGrid()}
 function cellHTML(r,c){const v=D.rows[r][c];
   if(c===0)return `<td class="mo">${E(v)}</td>`;
-  if(DATECOL(c))return `<td class="dt">${E(v)}</td>`;
+  if(DATECOL(c)){const iso=D.mons[r]?dayISO(r,(c-1)/8):'',ev=CALX[iso]||[];return `<td class="dt ${ev.length?'has':''} ${ev.some(e=>e.kind==='휴업'||e.kind==='방학')?'hol':''}" data-iso="${iso}">${E(v)}</td>`}
   let k=kcls(v);const key=r+','+c;
   if(FOCUS){const fs=focusState(r,c);if(fs)k+=' '+fs}
   return `<td class="c ${k} ${PEND[key]!==undefined?'pend':''}" data-r="${r}" data-c="${c}" title="${E(D.head[c]+' · '+(v||'(빈 칸)'))}">${E(v)}</td>`}
@@ -309,7 +317,20 @@ $('hide1').onchange=()=>$('gw').classList.toggle('hide1',$('hide1').checked);
 $('seg').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.s===SEM);b.onclick=async()=>{if(Object.keys(PEND).length){await flush()}
   SEM=+b.dataset.s;history.replaceState(null,'','?sem='+SEM);$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));try{await load()}catch(e){$('st').textContent=e.message}}});
 window.addEventListener('beforeunload',ev=>{if(Object.keys(PEND).length){ev.preventDefault();ev.returnValue=''}});
-let lastUid='?', polling=false, PLAN=null;
+let lastUid='?', polling=false, PLAN=null, CALX={};
+// 학사일정 탭(공개 읽기 action=settings)을 날짜별로 펼쳐 둠 → 날짜 칸에 마우스를 올리면 보임
+fetch(API+'?action=settings&t='+Date.now()).then(r=>r.json()).then(j=>{if(!j.ok)return;const X={};
+  (j.rows||[]).forEach(e=>{if(!e.from)return;let [y,m,d]=e.from.split('-').map(Number);const to=e.to||e.from;
+    for(let k=0;k<400;k++){const t=new Date(y,m-1,d+k),iso=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;if(iso>to)break;(X[iso]=X[iso]||[]).push(e)}});
+  CALX=X;if(D)drawGrid()}).catch(()=>{});
+function tipHTML(iso){const ev=CALX[iso]||[];if(!ev.length)return '';const [y,m,d]=iso.split('-').map(Number),w='일월화수목금토'[new Date(y,m-1,d).getDay()];
+  return `<b>${m}/${d}(${w}) 학사일정</b>`+ev.map(e=>{const gs=e.g&&!e.g.every(Boolean)?` (${e.g.map((x,i)=>x?i+1:'').filter(Boolean).join('·')}학년)`:'',per=e.p1?` ${e.p1}${e.p2&&e.p2!=e.p1?'~'+e.p2:''}교시`:'',rng=e.to&&e.to!==e.from?` · ${+e.from.slice(5,7)}/${+e.from.slice(8)}~${+e.to.slice(5,7)}/${+e.to.slice(8)}`:'';
+    return `<div><span class="k ${E(e.kind)}">${E(e.kind)}</span>${E(String(e.text).split(String.fromCharCode(10)).join(' / '))}${gs}${per}${rng}${e.note?` <span style="opacity:.7">· ${E(e.note)}</span>`:''}</div>`}).join('')}
+document.addEventListener('mouseover',ev=>{const t=ev.target.closest&&ev.target.closest('td.dt.has');const tip=$('tip');
+  if(!t){tip.hidden=true;return}tip.innerHTML=tipHTML(t.dataset.iso);tip.hidden=false;
+  const r=t.getBoundingClientRect();let x=r.right+8,y=r.top;tip.style.left=x+'px';tip.style.top=y+'px';
+  const w=tip.offsetWidth,h=tip.offsetHeight;if(x+w>innerWidth-8)tip.style.left=Math.max(8,r.left-w-8)+'px';if(y+h>innerHeight-8)tip.style.top=Math.max(8,innerHeight-h-8)+'px'});
+document.addEventListener('scroll',()=>{$('tip').hidden=true},true);
 fetch(API+'?action=plan&t='+Date.now()).then(r=>r.json()).then(j=>{if(j.ok){PLAN=j;if(D)drawTop()}}).catch(()=>{});
 // 교육과정 편성표(학년도 탭)에서 그 학년·학기 목표 시수
 function planOf(g){if(!PLAN)return null;const key=`${g+1}-${SEM}`,h=r=>+(r.hours&&r.hours[key])||0,ca=l=>{const r=(PLAN.ca||[]).find(x=>x.label===l);return r?h(r):0};
