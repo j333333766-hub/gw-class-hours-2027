@@ -138,6 +138,18 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
 .home .dd{min-width:52px;font-weight:700;color:var(--accent)}.home .dd.near{color:#c00000}
 .home .wd{min-width:64px;color:var(--sub)}
 .home .exam{color:#7c2d12;font-weight:600}
+.gnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.gnav a{padding:6px 12px;border:1px solid #d1d5db;border-radius:999px;background:#fff;color:#374151;text-decoration:none;font-size:14px}
+.gnav a.on{background:#1e3a8a;border-color:#1e3a8a;color:#fff}
+.gbody{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px 18px}
+.gbody h2{font-size:22px;margin:0 0 12px}.gbody h3{font-size:16px;margin:18px 0 8px;padding-left:8px;border-left:4px solid #3b82f6}
+.gbody p{margin:6px 0;line-height:1.7}.gbody img.gimg{max-width:min(100%,760px);height:auto;display:block;margin:8px 0;border:1px solid #eee;border-radius:6px}
+.gbody a.glink{display:inline-block;margin:4px 6px 4px 0;padding:7px 12px;border-radius:8px;background:#eff6ff;color:#1d4ed8;text-decoration:none;font-weight:600}
+.gbody .gprev{margin:8px 0 16px}.gbody .gprev iframe{width:100%;height:640px;border:1px solid #ddd;border-radius:6px}.gbody .gprev b{display:block;margin-bottom:4px}
+.gbody .gapp{margin:8px 0}.gbody .gapp iframe{width:100%;height:80vh;border:1px solid #ddd;border-radius:6px}.gbody .gapp .meta a{color:#1d4ed8}
+.tbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:8px 0}
+.tbgrid figure{margin:0;text-align:center;font-size:13px}.tbgrid img{width:100%;height:170px;object-fit:contain;background:#f8fafc;border-radius:4px}
+.tbgrid figcaption b{display:block}
 .lgrp{margin-bottom:12px}
 .lgrp h2{font-size:15px;margin:0 0 8px;color:#374151}
 .lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
@@ -156,7 +168,7 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
 <body>
 <header>
   <h1><svg class="school-logo" data-school-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205 1205" role="img" aria-label="구월중학교 교표"><title>구월중학교 교표</title><g transform="translate(-2200 -896)"><path d="M2200 1498.5C2200 1165.75 2469.75 896 2802.5 896 3135.25 896 3405 1165.75 3405 1498.5 3405 1831.25 3135.25 2101 2802.5 2101 2469.75 2101 2200 1831.25 2200 1498.5Z" fill="#EFD311" fill-rule="evenodd"/><path d="M2450.9 1499C2580.99 1499 2698.77 1551.69 2784.03 1636.87L2805.09 1660.02 2826.15 1636.87C2911.41 1551.69 3029.19 1499 3159.28 1499 3240.59 1499 3317.09 1519.58 3383.84 1555.81L3401 1566.23 3392.77 1620.14C3336.56 1894.57 3093.54 2101 2802.26 2101 2510.98 2101 2267.96 1894.57 2211.75 1620.14L2204 1569.37 2226.34 1555.81C2293.09 1519.58 2369.59 1499 2450.9 1499Z" fill="#3752A4" fill-rule="evenodd"/><path d="M2929.77 1204.2 2929.77 1245.08 3047.1 1245.08 3047.1 1204.2ZM2929.77 1134.48 2929.77 1175.36 3047.1 1175.36 3047.1 1134.48ZM2578.45 1071 2617.35 1071 2617.35 1105.65 2696.39 1105.65 2735.29 1105.65 2736.38 1105.65 2736.38 1134.48 2735.29 1134.48 2735.29 1307.49C2735.29 1339.34 2770.12 1365.16 2813.08 1365.16 2856.04 1365.16 2890.87 1339.34 2890.87 1307.49L2890.87 1105.65 2891.52 1105.65 2929.77 1105.65 3047.1 1105.65 3086 1105.65 3086 1134.48 3086 1175.36 3086 1204.2 3086 1245.08 3086 1273.91 3086 1394 3047.1 1394 3047.1 1273.91 2929.77 1273.91 2929.77 1307.49C2929.77 1355.27 2877.53 1394 2813.08 1394 2748.64 1394 2696.39 1355.27 2696.39 1307.49L2696.39 1134.48 2617.35 1134.48 2617.35 1290.49C2617.35 1335.95 2577.35 1373.88 2524.18 1382.65L2503.53 1384.33 2503.53 1352.97 2516.34 1351.93C2551.79 1346.08 2578.45 1320.8 2578.45 1290.49L2578.45 1134.48 2503 1134.48 2503 1105.65 2578.45 1105.65Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M2827.57 1745.18 2827.57 1936.01 2843.55 1934.44C2931.52 1917.9 3000.95 1849.25 3018.71 1761.93L3020.38 1745.18ZM2584.69 1745.18 2587.27 1766.44C2606.85 1853.37 2677.7 1920.55 2766 1935.25L2783.88 1936.63 2783.88 1745.18ZM3143.05 1487.09C3204.17 1485.91 3266.09 1496.32 3325.54 1519.15 3349.31 1528.28 3372.05 1539.15 3393.64 1551.59L3402 1557.31 3401.84 1560.44 3395.88 1599.45 3374.45 1584.8C3354.59 1573.36 3333.65 1563.35 3311.77 1554.94 3158.55 1496.1 2987.42 1526.89 2864.97 1630.6L2827.57 1667.66 2827.57 1701.52 3099.06 1701.52 3099.06 1745.18 3060.91 1745.18 3058.42 1770.03C3037.4 1873.39 2955.22 1954.65 2851.09 1974.23L2827.57 1976.54 2827.57 2099.73 2802.32 2101 2783.88 2100.07 2783.88 1977.08 2759.29 1975.19C2654.77 1957.79 2570.91 1878.27 2547.73 1775.37L2544.07 1745.18 2505.94 1745.18 2505.94 1701.52 2783.88 1701.52 2783.88 1667.88 2749.45 1633.13C2627.44 1527.94 2455.75 1495.83 2301.64 1554.2 2279.62 1562.53 2258.56 1572.49 2238.57 1583.9L2209.4 1603.68 2203 1561.81 2219.52 1550.61C2241.24 1538.21 2264.12 1527.4 2288.03 1518.34 2455.45 1454.94 2641.97 1489.82 2774.51 1604.09L2805.21 1635.07 2822.67 1616.9C2910.78 1534.61 3025.41 1489.37 3143.05 1487.09Z" fill="#FFFFFF" fill-rule="evenodd"/></g></svg>구월중학교 교직원 홈</h1>
-  <nav class="tabs"><a href="#home" id="tabH">홈</a><a href="#cal" id="tabC">학사일정</a><a href="#chang" id="tabB">창체 활동</a><a href="#cur" id="tabD">교육과정</a><a href="#sisu" id="tabE">수업시수표</a><a href="#hours" id="tabA">학급별 교과 시수</a></nav>
+  <nav class="tabs"><a href="#home" id="tabH">홈</a><a href="#guide" id="tabG">안내</a><a href="#cal" id="tabC">학사일정</a><a href="#chang" id="tabB">창체 활동</a><a href="#cur" id="tabD">교육과정</a><a href="#sisu" id="tabE">수업시수표</a><a href="#hours" id="tabA">학급별 교과 시수</a></nav>
   <div class="hright"><span class="meta"><span id="meta"></span><span id="ch_meta"></span></span><span id="syncMsg"></span><button class="sync" id="syncBtn" title="나이스 시간표를 다시 받아 이 페이지를 새로 만듭니다(2~3분)">⟳ 동기화</button></div>
 </header>
 <main>
@@ -180,6 +192,11 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
     <div class="home" id="home"></div>
     <div id="links"></div>
     <p class="meta" id="linksmeta"></p>
+  </div>
+  <div id="tab-guide" hidden>
+    <nav class="gnav" id="gnav"></nav>
+    <div class="gbody" id="gbody"></div>
+    <p class="meta" id="guidemeta"></p>
   </div>
   <div id="tab-cal" hidden>
     <div class="calsum" id="calsum"></div>
@@ -798,7 +815,32 @@ function drawLinks(){
 }
 drawLinks();
 fetch(CALURL+'?action=links').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){LINKS=j;drawLinks()}}).catch(()=>{});
-function showTab(){const h=location.hash, c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=h==='#chang', m=!c&&!a&&!u&&!e&&!b;
+// ---------- 안내(시트 「안내페이지」 탭, 옛 구글 사이트 하위 페이지) ----------
+let GUIDE=__GUIDE__;
+function guidePages(){const o=[];((GUIDE&&GUIDE.rows)||[]).forEach(r=>{if(!o.includes(r[0]))o.push(r[0])});return o}
+function safeUrl(u){u=String(u||'').trim();return /^https?:[/][/]/.test(u)||/^pages[/][\w./-]+$/.test(u)?u:''}
+function drawGuide(){
+  const pages=guidePages(); if(!pages.length){document.getElementById('gbody').textContent='안내 페이지가 없습니다.';return}
+  let cur=decodeURIComponent((location.hash.split('/')[1])||''); if(!pages.includes(cur))cur=pages[0];
+  document.getElementById('gnav').innerHTML=pages.map(p=>`<a href="#guide/${encodeURIComponent(p)}" class="${p===cur?'on':''}">${esc(p)}</a>`).join('');
+  const rows=GUIDE.rows.filter(r=>r[0]===cur); let h=`<h2>${esc(cur)}</h2>`, tb=[];
+  const flush=()=>{if(tb.length){h+=`<div class="tbgrid">${tb.join('')}</div>`;tb=[]}};
+  rows.forEach(([,k,c,u])=>{u=safeUrl(u);
+    if(k==='교과서'){const [a,b]=String(c).split('|');tb.push(`<figure>${u?`<img src="${esc(u)}" alt="${esc(a)}" loading="lazy">`:''}<figcaption><b>${esc(a||'')}</b>${esc(b||'')}</figcaption></figure>`);return}
+    flush();
+    if(k==='소제목')h+=`<h3>${esc(c)}</h3>`;
+    else if(k==='글')h+=`<p>${esc(c)}</p>`;
+    else if(k==='링크'&&u)h+=`<a class="glink" href="${esc(u)}" target="_blank" rel="noopener">${esc(c||u)} ↗</a>`;
+    else if(k==='이미지'&&u)h+=`<img class="gimg" src="${esc(u)}" alt="${esc(c)}" loading="lazy">`;
+    else if(k==='미리보기'&&u)h+=`<div class="gprev">${c?`<b>${esc(c)}</b>`:''}<iframe src="${esc(u)}" loading="lazy" allow="autoplay"></iframe><div class="meta"><a href="${esc(u.replace('/preview','/view'))}" target="_blank" rel="noopener">새 창에서 열기 ↗</a></div></div>`;
+    else if(k==='앱'&&u)h+=`<div class="gapp">${c?`<b>${esc(c)}</b>`:''}<iframe src="${esc(u)}" loading="lazy"></iframe><div class="meta"><a href="${esc(u)}" target="_blank" rel="noopener">전체 화면으로 열기 ↗</a></div></div>`;
+  });flush();
+  document.getElementById('gbody').innerHTML=h;
+  document.getElementById('guidemeta').textContent=GUIDE.at?`안내 페이지는 2027 계획 시트의 「안내페이지」 탭에서 고칩니다(페이지·종류·내용·주소). 시트 ${GUIDE.at} 기준`:'';
+}
+fetch(CALURL+'?action=guide').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){GUIDE=j;if(location.hash.startsWith('#guide'))drawGuide()}}).catch(()=>{});
+function showTab(){const h=location.hash, g=h.startsWith('#guide'), c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=h==='#chang', m=!c&&!a&&!u&&!e&&!b&&!g;
+document.getElementById('tab-guide').hidden=!g;document.getElementById('tabG').className=g?'on':'';if(g)drawGuide();
 document.getElementById('tab-home').hidden=!m;document.getElementById('tabH').className=m?'on':'';
 document.getElementById('tab-sisu').hidden=!e;document.getElementById('tabE').className=e?'on':'';
 document.getElementById('tab-cur').hidden=!u;document.getElementById('tabD').className=u?'on':'';

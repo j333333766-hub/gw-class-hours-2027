@@ -1,0 +1,2515 @@
+
+
+
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0, user-scalable=1">
+    <title>e알리미</title>
+    <meta name="Author" content="이웃닷컴">
+    <meta name="Keywords" content="e알리미, eAlimi, 이알리미, 스마트공지시스템 이알리미">
+    <meta name="Description" content="e알리미, eAlimi, 이알리미, 스마트공지시스템 이알리미">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:400,700&display=swap&subset=korean">
+    <link rel="stylesheet" href="/Content/js/jquery/jquery.ui/1.12.1/jquery-ui.css">
+    <link rel="stylesheet" href="/Content/css/reset.css?temp=44">
+    <link rel="stylesheet" href="/Content/webbase.css?temp=44">
+    <link rel="stylesheet" href="/Content/css/global.css?temp=44">
+    <link rel="stylesheet" href="/Content/css/global_media.css?temp=44">
+    <link rel="stylesheet" href="/Content/css/layout.css?temp=44">
+    <link rel="stylesheet" href="/Content/css/layout_media.css?temp=44">
+        <link rel="stylesheet" href="/Content/css/sendalimi.css?temp=44">
+        <link rel="stylesheet" href="/Content/css/sendalimi_media.css?temp=44">
+    <link rel="stylesheet" href="/Content/css/contract.css?temp=44">
+    <link rel="stylesheet" href="/Content/css/contract_media.css?temp=44">
+    <script src="/Content/js/jquery-1.11.0.min.js"></script>
+    <script src="/Content/js/jquery-ui-1.10.4.custom.min.js"></script>
+    <script src="/Content/js/jquery-korean-datepicker.js?temp=1"></script>
+    <script src="/Content/js/initFlatpickr-patch.js?temp=1"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ko.js"></script>
+    <link rel="stylesheet" href="/Content/js/slick/slick.css">
+    <script src="/Content/js/slick/slick.min.js"></script>
+    <script src="/Content/js/jquery.cookie.js"></script>
+    
+    <script src="/Content/js/jquery/jquery.blockui/2.61.0/jquery.blockUI.min.js"></script>
+
+    <script src="/Content/js/global.js?temp=22"></script>
+    <script src="/Content/js/common.js?temp=56"></script>
+    <script src="/Content/js/chating.js?temp=1"></script>
+    <script src="/Content/js/Shared/layout.js?temp=29"></script>
+    <script src="/Content/js/layerPopup.js?temp=10"></script>
+    <script>
+        var WebDomain = 'https://www.ealimi.com/';
+        var ChatDomain = 'https://chat.ealimi.com/';
+        $(document).ready(function () {
+            ExcelDownloadUrl = 'https://download.ealimi.com/';
+            
+        });
+        var appcase = 0;
+        var controll = 'write';
+        var action = 'letter';
+        function appUpdateCheck()
+        {
+            var aMarket = 'https://play.google.com/store/apps/details?id=com.ewut.allealimi';
+            var gMarket = 'https://play.google.com/store/apps/details?id=com.ewut.alimi_goe';
+            var aStore = 'https://appsto.re/kr/px9O1.i';
+            var gStore = 'https://appsto.re/kr/6M0Z_.i';
+            jsonRequest('POST', '/Member/GetDeviceInfo', null, function (result) {
+                if (result != null)
+                {
+                    if (result.OsType == 1) {
+                        if ((result.AppVersion.replace(/\./gi, '') * 1 < '2.6.9'.replace(/\./gi, '') * 1) && $.cookie('updateAppCheckPause') == null) {
+                            if (confirm('새로운 앱이 업데이트 되었습니다. \n\n선택 화면에서 [구글 플레이]를 눌러 업데이트 해주세요. \n\n업데이트를 진행하시겠습니까?')) {
+                                if (result.AppCase == 5869)
+                                    location.href = gMarket;
+                                else
+                                    location.href = aMarket;
+                            }
+                            else
+                            {
+                                var date = new Date();
+                                var days = 1;
+                                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+
+                                $.removeCookie('updateAppCheckPause', { path: '/' });
+                                $.cookie('updateAppCheckPause', 1, {
+                                    expires: date,
+                                    path: '/'
+                                });
+                            }
+                        }
+                    } else if (result.OsType == 2) {
+                        //임시 제거
+                        if ((result.AppVersion.replace(/\./gi, '') * 1 < '7'.replace(/\./gi, '') * 1) && $.cookie('updateAppCheckPause') == null) {
+                            if (confirm('새로운 앱이 업데이트 되었습니다. \n\n업데이트를 진행하시겠습니까?')) {
+                                if (result.AppCase == 5869) {
+                                    location.href = gStore;
+                                } else {
+                                    location.href = aStore;
+                                }
+                            }
+                            else {
+                                var date = new Date();
+                                var days = 1;
+                                date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+
+                                $.removeCookie('updateAppCheckPause', { path: '/' });
+                                $.cookie('updateAppCheckPause', 1, {
+                                    expires: date,
+                                    path: '/'
+                                });
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        function setPrivateInfoDisplay() {
+
+            alert('처리되었습니다. 10분간 개인정보가 모두 표시됩니다.');
+        }
+    </script>
+</head>
+<body class="">
+    <h1 class="screenreader-only">스마트 공지시스템 이알리미 홈페이지 입니다.</h1>
+    <div class="new_wrap notranslate">
+        <header>
+            <div class="fl">
+                <div class="main_menu_btn">
+                    <a href="#" onclick="event.preventDefault()">메인메뉴</a>
+                </div>
+                <div class="home_select" id="orgcontents">
+                    <a href="#" onclick="event.preventDefault()" aria-label="계정 목록보기">
+                        <span class="img"><img src="#" alt="로고" ></span>
+                        <span class="info ellipsis">
+                            <span class="tit ellipsis"></span>
+                            <span class="name ellipsis"></span>
+                        </span>
+                        <span class="arrow">목록보기</span>
+                    </a>
+                </div>
+            </div>
+            <div class="fr">
+                <div class="service_info">
+                    <span>
+                    </span>
+                    <span>
+                            <span class="tit">잔여 포인트</span>
+                                <span class="con">28,725P</span>
+                                            </span>
+                </div>
+                <div class="setting bookmark">
+                    <a href="/bookmark">e알리미 자주찾는 웹사이트</a>
+                </div>
+                <div class="setting chatbot">
+                    <a href="#" onclick="event.preventDefault()">챗봇</a>
+                </div>
+                <div class="setting support">
+                    <a href="#" onclick="event.preventDefault()" aria-label="지원 메뉴열기">지원</a>
+                    <ul>
+                        <li><a href="/Service/?cID=2">공지사항</a></li>
+                        <li><a href="/Service/?cID=0">Q&amp;A</a></li>
+                        <li><a href="#" onclick="clicklayerCompany($('.setting.support a'))">이웃닷컴</a></li>
+                        <li><a href="#" onclick="clicklayerAgreement($('.setting.support a'))">이용약관</a></li>
+                        <li><a href="#" onclick="clicklayerPrivacy($('.setting.support a'))">개인정보처리방침</a></li>
+                    </ul>
+                </div>
+                <div class="setting config ">
+                    <a href="#" onclick="event.preventDefault()" aria-label="설정 메뉴열기">설정</a>
+                    <ul>
+                            <li class="privacy_onoff">
+                                
+                                <div>
+                                    <input type="checkbox" class="img_check slide" name="privateInfoHide" id="privateInfoHide" onclick="event.stopPropagation(); showPrivateInputPassword();" value="" >
+                                    <label for="privateInfoHide">개인정보 모두표시</label>
+                                </div>
+                            </li>
+
+                                <li><a href="/Member/MyPage">내정보관리</a></li>
+                                    <li><a href="/Ce/EventLog?type=cEvent&ismanage=false">개인정보 이용내역</a></li>
+                        <li><a href="/Member/SignOut">로그아웃</a></li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+        <!-- // header -->
+        <div class="contents_wrap">
+            <nav class="page_load">
+                <ul id="layoutMenuContent" class="notranslate">
+                    <li class=" home no_child">
+                        <a href="/">홈</a>
+                    </li>
+                </ul>
+            </nav>
+            <!-- // nav -->
+            <section>
+                <h2 class="screenreader-only">콘텐츠 영역입니다.</h2>
+                
+                <div class="contents_body alimi_list" id="contents">
+                    
+
+<script src="/Content/js/write/write.js?temp=47"></script>
+<script src="/Content/js/Api/ealimiApi.js?temp=1"></script>
+<script src="/Content/js/board/boardFiles_New.js?temp=4"></script>
+
+<script src="/Content/js/jquery.tmpl.js"></script>
+<script src="/Content/js/schedule/schedule_common.js?temp=5"></script>
+<script src="/Content/js/jquery/moment.js"></script>
+
+
+
+<link rel="stylesheet" href="/Content/js/Jodit/jodit.min.css" />
+<script src="/Content/js/Jodit/jodit.min.js"></script>
+
+<script>
+    var editor;
+
+    $(document).ready(function () {
+        var orgid = 11974;
+        if (isAppExcute /*|| IsApp == 0*/) {
+            $('#EditorUploadInputBoxContainer').hide();
+        }
+
+        // 커스텀 디바운스 함수
+        function debounce(fn, ms) {
+            let timeout;
+            return function (...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => fn.apply(this, args), ms);
+            };
+        }
+
+        // 테이블 스타일 적용 함수
+        function applyTableStyles(joditInstance) {
+            if (!joditInstance || !joditInstance.editor) {
+                return;
+            }
+            const tables = joditInstance.editor.querySelectorAll('table');
+            tables.forEach(function (table) {
+                const tableStyle = table.getAttribute('style') || '';
+                if (!tableStyle.includes('border')) {
+                    table.setAttribute('style', tableStyle ? `${tableStyle}; border: 1px solid rgb(0, 0, 0); border-collapse: collapse;` : 'border: 1px solid rgb(0, 0, 0); border-collapse: collapse;');
+                }
+                const cells = table.querySelectorAll('td, th');
+                cells.forEach(function (cell) {
+                    const cellStyle = cell.getAttribute('style') || '';
+                    if (!cellStyle.includes('border:')) {
+                        cell.setAttribute('style', cellStyle ? `${cellStyle}; border: 1px solid rgb(0, 0, 0);` : 'border: 1px solid rgb(0, 0, 0);');
+                    }
+                });
+            });
+        }
+
+            // Jodit Editor 초기화
+            var joditOptions = {
+                language: 'ko',
+                toolbar: ['fullsize','|','undo','redo','|','find','selectall','|','fontsize','font','align','brush','|','bold','italic','underline','strikethrough','|','link','image','table','source','symbols'],
+                buttons: ['fullsize','|','undo','redo','|','find','selectall','|','fontsize','font','align','brush','|','bold','italic','underline','strikethrough','|','link','image','table','source','symbols'],
+                toolbarAdaptive: false,
+                minHeight: 200,
+                maxHeight: 1200,
+                enableDragAndDropFileToEditor: '' == 'True' ? true : false,
+                controls: {
+                    fontsize: {
+                        list: Jodit.atom([8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 38, 44, 56, 72])
+                    }
+                },
+                events: {
+                    afterInit: function (jodit) {
+                        jodit.workplace.querySelectorAll('object').forEach(obj => {
+                            obj.contentEditable = false;
+                        });
+
+                        jodit.events.on('keydown', function (e) {
+                            if (e.key === 'Backspace') {
+                                const sel = editor.selection;
+                                const range = sel.range;
+                                let node = range.startContainer;
+
+                                if (node.nodeName === 'P') {
+                                    const objectEl = node.querySelector('object.objectFile');
+                                    if (objectEl) {
+                                        objectEl.remove(); // object만 삭제
+                                        e.preventDefault();
+                                    }
+                                }
+                                else {
+                                    if (node.nodeType === Node.TEXT_NODE) node = node.parentNode;
+
+                                    const prev = node.previousSibling;
+                                    if (prev && prev.nodeName === 'A' && prev.parentNode?.nodeName === 'OBJECT') {
+                                        prev.parentNode.remove(); // OBJECT 삭제
+                                        e.preventDefault();
+                                    }
+
+                                    if (node.nodeName === 'A' && node.parentNode?.nodeName === 'OBJECT') {
+                                        node.parentNode.remove(); // OBJECT 삭제
+                                        e.preventDefault();
+                                    }
+
+                                    if (node.nodeName === 'OBJECT') {
+                                        node.remove(); // OBJECT 삭제
+                                        e.preventDefault();
+                                    }
+                                }
+                            }
+                        });
+                        jodit.events.on('mousedown', function (e) {
+                            const target = e.target;
+                            const popup = document.querySelector('.jodit-popup-container');
+                            if (!popup) return;
+
+                            if (target && target.tagName.toLowerCase() === 'a') {
+                                popup.style.display = 'none';
+                                setTimeout(() => {
+                                    popup.innerHTML = '';
+                                    popup.style.display = '';
+                                }, 100);
+                            } else {
+                                popup.style.display = '';
+                            }
+                        });
+
+                        // 붙여넣기(paste)로 들어오는 이미지(예: 그림판에서 복사한 이미지)를 처리
+                        // 브라우저가 먼저 blob: URL로 이미지를 에디터에 삽입하므로, 업로드 후 해당 blob 이미지를 서버 URL로 교체합니다.
+                        jodit.events.on('paste', function (e) {
+                            try {
+                                const clipboard = (e.clipboardData || window.clipboardData);
+                                if (!clipboard || !clipboard.items) return;
+
+                                const imageFiles = [];
+                                for (let i = 0; i < clipboard.items.length; i++) {
+                                    const item = clipboard.items[i];
+                                    if (item.kind === 'file' && item.type.indexOf('image') !== -1) {
+                                        const file = item.getAsFile();
+                                        if (file) imageFiles.push(file);
+                                    }
+                                }
+
+                                if (imageFiles.length === 0) return;
+
+                                // allow the paste to insert the blob image first, then replace it after upload
+                                setTimeout(function () {
+                                    try {
+                                        var formData = new FormData();
+                                        for (var fi = 0; fi < imageFiles.length; fi++) {
+                                            formData.append('Filedata', imageFiles[fi]);
+                                        }
+
+                                        // 기존 업로드와 동일하게 추가 파라미터를 첨부
+                                        try {
+                                            getAttachFormData($('.attachuploadInputBoxContainer').eq(0).find('input[name="Filedata"]')).forEach(function (e2) {
+                                                formData.append(e2.key, e2.value);
+                                            });
+                                        } catch (ex) { /* ignore */ }
+
+                                        $.ajax({
+                                            url: '/Board/UploadAttachApp',
+                                            data: formData,
+                                            processData: false,
+                                            contentType: false,
+                                            type: 'POST',
+                                            success: function (resp) {
+                                                try { if (typeof resp !== 'object') resp = JSON.parse(resp); } catch (pp) { }
+
+                                                if (resp && resp.IsSuccess && resp.Data && resp.Data.length > 0) {
+                                                    const imgUrls = resp.Data.filter(item => item.FILENAME !== 'Error' && /\.(jpeg|jpg|png|gif)$/i.test(item.FILENAME)).map(item => item.FILEURL);
+
+                                                    resp.Data.forEach(item => {
+                                                        if (item.FILENAME === 'Error') {
+                                                            alert(item.PATH);
+                                                        } else {
+                                                            if (/\.(jpeg|jpg|png|gif)$/i.test(item.FILENAME)) {
+                                                                // 첨부 리스트에 추가
+                                                                setAttachBodyFileList(item.FILEURL);
+                                                            }
+                                                        }
+                                                    });
+
+                                                    // 에디터 내의 blob: 이미지를 서버 URL로 교체 (삽입된 순서대로 대체)
+                                                    const imgs = jodit.editor.querySelectorAll('img');
+                                                    let urlIndex = 0;
+                                                    imgs.forEach(function (img) {
+                                                        if (img && img.src && img.src.indexOf('blob:') === 0 && urlIndex < imgUrls.length) {
+                                                            img.src = imgUrls[urlIndex++];
+                                                        }
+                                                    });
+                                                } else {
+                                                    alert(resp && resp.Message ? resp.Message : '파일을 업로드 할 수 없습니다.');
+                                                }
+                                            },
+                                            error: function () {
+                                                alert('파일 업로드 중 오류가 발생했습니다.');
+                                            }
+                                        });
+                                    } catch (err) {
+                                        console.error(err);
+                                    }
+                                }, 150);
+                            } catch (ee) { console.error(ee); }
+                        });
+
+                        // 이미지 붙여넣기 제한: ViewBag.useFile이 false면 이미지 붙여넣기 차단
+                        jodit.events.on('paste', function (e) {
+                            var useFile = '' == 'False';
+                            var clipboard = (e.clipboardData || window.clipboardData);
+                            if (useFile && clipboard && clipboard.items) {
+                                for (var i = 0; i < clipboard.items.length; i++) {
+                                    var item = clipboard.items[i];
+                                    if (item.kind === 'file' && item.type.indexOf('image') !== -1) {
+                                        e.preventDefault();
+                                        alert('이미지 붙여넣기는 사용할 수 없습니다.');
+                                        return;
+                                    }
+                                }
+                            }
+                        });
+                        applyTableStyles(jodit);
+                    }
+                    , afterInsertNode: function (node) {
+                        // 테이블, 행, 셀 삽입 시 스타일 적용
+                        if (['table', 'tr', 'td', 'th'].includes(node.nodeName.toLowerCase())) {
+                            const table = node.nodeName.toLowerCase() === 'table' ? node : node.closest('table');
+                            if (table) {
+                                // 테이블 스타일: border가 없으면 추가
+                                const tableStyle = table.getAttribute('style') || '';
+                                if (!tableStyle.includes('border')) {
+                                    table.setAttribute('style', tableStyle ? `${tableStyle}; border: 1px solid rgb(0, 0, 0); border-collapse: collapse;` : 'border: 1px solid rgb(0, 0, 0); border-collapse: collapse;');
+                                }
+                                // 셀 스타일: border가 없으면 추가
+                                const cells = table.querySelectorAll('td, th');
+                                cells.forEach(function (cell) {
+                                    const cellStyle = cell.getAttribute('style') || '';
+                                    if (!cellStyle.includes('border')) {
+                                        cell.setAttribute('style', cellStyle ? `${cellStyle}; border: 1px solid rgb(0, 0, 0);` : 'border: 1px solid rgb(0, 0, 0);');
+                                    }
+                                });
+                            }
+                        }
+                    }
+                    , change: debounce(function () {
+                        applyTableStyles(editor);
+                    }, 100)
+                }
+                ,allowTags: { // 에디터에서 허용할 HTML 태그와 속성을 정의
+                    '*': {
+                        style: true, // 모든 HTML 태그에 대해 인라인 스타일 속성 (예: style="color: red") 허용
+                        attributes: true, // 모든 HTML 태그에 대해 사용자 정의 속성 (예: data-*) 허용
+                        class: true // 모든 HTML 태그에 대해 클래스 속성 (예: class="my-class") 허용
+                    }
+                    // '*'는 모든 태그를 의미하며, 스타일, 속성, 클래스를 허용하여 유연한 HTML 편집 가능
+                },
+                image: { // 이미지 관련 툴바 및 편집 옵션을 설정
+                    openOnDblClick: true, // 이미지를 더블 클릭 시 편집 창 열기
+                    editSize: true, // 이미지 크기 편집 기능 활성화 (폭/높이 조정 가능)
+                    editAlt: false // 이미지의 alt 속성 편집 기능 활성화
+                    // 사용자가 에디터에서 이미지의 크기와 대체 텍스트를 수정할 수 있도록 함
+                },
+                link: { // 링크 삽입 및 편집 옵션을 설정
+                    noFollowCheckbox: true, // 링크 삽입 시 'rel=nofollow' 체크박스 표시 (검색 엔진 크롤링 방지)
+                    openInNewTabCheckbox: true, // 링크 삽입 시 '새 탭에서 열기' 체크박스 표시 (target="_blank")
+                    modeClassName: 'downloadable', // 링크에 적용할 기본 클래스 이름 (예: <a class="downloadable">)
+                    processPastedLinks: false // 붙여넣은 URL을 자동으로 링크로 변환
+                },
+                table: { // 테이블 편집 관련 옵션을 설정
+                    allowContextMenu: true, // 테이블에서 우클릭 컨텍스트 메뉴 활성화 (예: 행/열 추가/삭제)
+                    allowProperties: true // 테이블 속성 편집 창 활성화 (예: 테두리, 배경색 설정)
+                }
+            };
+
+            if ('' == 'True') {
+                joditOptions.uploader = {
+                    url: '/Board/UploadAttachApp',
+                    format: 'json',
+                    method: 'POST',
+                    prepareData: function (data) {
+                        getAttachFormData($('.attachuploadInputBoxContainer').eq(0).find('input[name="Filedata"]')).forEach(function (e) {
+                            data.append(e.key, e.value);
+                        });
+                        data.append("controller", $("#editoruploadcontroller").val());
+                        data.delete("orgid");
+                        data.append("orgid", orgid);
+                        return data;
+                    },
+                    isSuccess: function (resp) {
+                        return resp && resp.IsSuccess;
+                    },
+                    getMessage: function (resp) {
+                        return resp.Message || '파일을 업로드 할 수 없습니다.';
+                    },
+                    process: function (resp) {
+                        if (resp.Data && resp.Data.length > 0) {
+                            const files = resp.Data
+                                .filter(item => item.FILENAME !== 'Error' && /\.(jpeg|jpg|png|gif)$/i.test(item.FILENAME))
+                                .map(item => item.FILEURL);
+                            resp.Data.forEach(item => {
+                                if (item.FILENAME === 'Error') {
+                                    alert(item.PATH);
+                                } else {
+                                    if (/\.(jpeg|jpg|png|gif)$/i.test(item.FILENAME)) {
+                                        setAttachBodyFileList(item.FILEURL);
+                                    }
+                                }
+                            });
+                            return {
+                                files: files,
+                                path: '',
+                                baseurl: '',
+                                error: resp.Data.some(item => item.FILENAME === 'Error') ? resp.Data[0].PATH : null
+                            };
+                        }
+                        return {
+                            files: [],
+                            path: '',
+                            baseurl: '',
+                            error: resp.Message || '파일을 업로드 할 수 없습니다.'
+                        };
+                    }
+                };
+            }
+            editor = Jodit.make('#hidContents', joditOptions);
+        // 이미지 업로드 input 이벤트
+        $('#editoruploadInputBox').on('change', function () {
+            try {
+                if ($('#editoruploadInputBox').val() !== '') {
+                    var formData = new FormData();
+                    for (var i = 0; i < $("#editoruploadInputBox")[0].files.length; i++) {
+                        formData.append("Filedata", $("#editoruploadInputBox")[0].files[i]);
+                    }
+                    formData.append("controller", $("#editoruploadcontroller").val());
+                    formData.append("orgid", orgid);
+
+                    $.ajax({
+                        url: '/Board/UploadAttachApp',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        type: 'POST',
+                        success: uploadEditer
+                    });
+                }
+            } catch (e) {
+                alert(e.message);
+            }
+        });
+
+        // 이미지 업로드 버튼 클릭 이벤트
+        $(document).off('click.joditUpload').on('click.joditUpload', '.jodit-toolbar-button_image', function (evt) {
+            evt.preventDefault();
+            evt.stopPropagation();
+
+            const popup = document.querySelector('.jodit-popup-container');
+            if (popup) {
+                popup.style.display = 'none';
+                setTimeout(() => {
+                    popup.innerHTML = '';
+                    popup.style.display = '';
+                }, 100);
+            }
+
+            if (isAppExcute) {
+                if (getDeviceInfo().OsType === 'ANDROID' && (getDeviceInfo().AppVersion.replace(/\./g, '') * 1) <= ('2.7.3'.replace(/\./g, '') * 1)) {
+                    alert('앱을 최신버전으로 업데이트 이후 사용이 가능합니다.');
+                    return false;
+                } else if (getDeviceInfo().OsType === 'IPHONE' && (getDeviceInfo().AppVersion.replace(/\./g, '') * 1) <= ('7.0.6'.replace(/\./g, '') * 1)) {
+                    $('#editoruploadInputBox').trigger('click');
+                } else {
+                    if (getDeviceInfo().ProjectName.length > 0) {
+                        parent.location.href = getDeviceInfo().ProjectName + '://uploadPhoto?orgid=' + orgid + '&controller=' + $("#editoruploadcontroller").val();
+                    } else {
+                        alert('프로젝트 이름이 잘 못되었습니다.');
+                        return false;
+                    }
+                }
+            } else {
+                $('#editoruploadInputBox').trigger('click');
+            }
+        });
+    });
+
+    // 에디터 업로드 처리
+    function uploadEditer(result) {
+        if (typeof result !== 'object') {
+            result = JSON.parse(result);
+        }
+        if (result.IsSuccess) {
+            for (var i = 0; i < result.Data.length; i++) {
+                if (result.Data[i].FILENAME === "Error") {
+                    alert(result.Data[i].PATH);
+                } else {
+                    editor.s.insertHTML(`<br /><img src="${result.Data[i].FILEURL}" alt="${result.Data[i].FILENAME.substring(0, result.Data[i].FILENAME.lastIndexOf('.')) || result.Data[i].FILENAME}" style="width:auto;height:auto;max-width:100%;">`);
+                    setAttachBodyFileList(result.Data[i].FILEURL);
+                }
+            }
+            $('#editoruploadInputBox').val('');
+        } else {
+            alert(result.Message || '파일을 업로드 할 수 없습니다.');
+        }
+    }
+
+    // 파일 첨부 리스트 생성
+    function setEditorFileList(data) {
+        var html = `<p><object class="objectFile" data="/PDFViewer/index.html?file=${data}" style="width:100%;height:100%;display:block;">
+            <a href="${data}" target="_blank" style="vertical-align:middle;">삽입된 PDF 보기 - PDF 문서 새 창에서 열림</a>
+        </object></p><br/>`;
+        editor.s.insertHTML(html);
+    }
+
+    // 첨부파일 리스트 생성
+    function setAttachBodyFileList(data) {
+        var index = $('.AttachBodyFileListContainer').find('.attachbodyfilelist').children().length;
+        var ele = `<li><input type="hidden" name="file_Body[${index}]" value="${data}" /></li>`;
+        $('.AttachBodyFileListContainer').find('.attachbodyfilelist').append(ele);
+    }
+
+    // 파일 업로드 처리
+    function EditoruploadInputBox(isInfoZone) {
+        try {
+            var inputText = isInfoZone ? "OID" : "orgid";
+            if ($('#EditorUploadInputBoxContainer').find('[name="Filedata"]').val() !== '') {
+                var formData = `<form name="fromUploadEditorFileContent" action="/Board/UploadEditor" method="post" enctype="multipart/form-data" style="display:none;">
+                    <input type="hidden" name="${inputText}" />
+                </form>`;
+                var e = document.createElement('div');
+                e.innerHTML = formData;
+                e.id = 'divUploadEditorFileContent';
+                $(document.body).prepend(e);
+                $('#divUploadEditorFileContent').find(`[name="${inputText}"]`).val($('#EditorUploadInputBoxContainer').find(`[name="${inputText}"]`).val());
+                $('#divUploadEditorFileContent').find('[name="fromUploadEditorFileContent"]').append($('#EditorUploadInputBoxContainer').find('[name="Filedata"]')[0]);
+                $('#EditorUploadInputBoxContainer .file_btn').prepend(`<input type="file" class="gb_input only_btn" id="Editor_upload_file" name="Filedata" onchange="EditoruploadInputBox(${isInfoZone})" accept=".hwp,.hwpx,.doc,.docx,.pdf,.ppt,.pptx,.show,.xls,.xlsx,.cell" />`);
+
+                clickEditorFileData();
+                $('#divUploadEditorFileContent').find('[name="fromUploadEditorFileContent"]').ajaxForm({
+                    success: function (result) {
+                        $('#divUploadEditorFileContent').remove();
+                        uploadEditorFile(result);
+                        $('#EditorUploadInputBoxContainer').find('[name="Filedata"]').val('');
+                        SetMask('body', false);
+                    },
+                    complete: function () {
+                        $('#divUploadEditorFileContent').remove();
+                        $('#EditorUploadInputBoxContainer').find('[name="Filedata"]').val('');
+                        SetMask('body', false);
+                    }
+                });
+                $('#divUploadEditorFileContent').find('[name="fromUploadEditorFileContent"]').submit();
+                SetMask('body', true);
+            }
+        } catch (e) {
+            $('#divUploadEditorFileContent').remove();
+            alert(e.message);
+        }
+    }
+
+    function uploadEditorFile(result) {
+        if (typeof result !== 'object') {
+            result = JSON.parse(result);
+        }
+        if (result.IsSuccess) {
+            if (result.Data === 'Error') {
+                alert(result.Data);
+            } else {
+                setAttachBodyFileList(result.Data);
+                setEditorFileList(result.Data);
+            }
+        } else {
+            alert(result.Message);
+        }
+    }
+
+    function clickEditorFileData() {
+        $('#EditoruploadInputBoxContainer').find('[name="Filedata"]').off('click').on('click', function (e) {
+            if (isAppExcute) {
+                if (getDeviceInfo().OsType === 'ANDROID' && (getDeviceInfo().AppVersion.replace(/\./g, '') * 1) <= ('2.7.3'.replace(/\./g, '') * 1)) {
+                    alert('앱을 최신버전으로 업데이트 이후 사용이 가능합니다.');
+                    return false;
+                } else if (getDeviceInfo().OsType === 'IPHONE' && (getDeviceInfo().AppVersion.replace(/\./g, '') * 1) <= ('7.0.6'.replace(/\./g, '') * 1)) {
+                    //alert('앱을 최신버전으로 업데이트 이후 사용이 가능합니다.');
+                    //return false;
+                } else {
+                    if (getDeviceInfo().ProjectName.length > 0) {
+                        parent.location.href = getDeviceInfo().ProjectName + '://uploadAttach?uploadType=doc&orgid=' + $('#EditorUploadInputBoxContainer').find('[name="orgid"]').val();
+                        return false;
+                    } else {
+                        alert('프로젝트 이름이 잘 못되었습니다.');
+                        return false;
+                    }
+                }
+            }
+        });
+    }
+
+    function getAttachFormData(el) {
+        if ($(el).length > 0) {
+            var returnVal = [];
+            var target = $(el).closest('.attachuploadInputBoxContainer');
+            returnVal.push({ key: 'AttachFileAreaID', value: target.find('[name="AttachFileAreaID"]').val() });
+            returnVal.push({ key: 'controller', value: target.find('[name="controller"]').val() });
+            returnVal.push({ key: 'orgid', value: target.find('[name="orgid"]').val() });
+            returnVal.push({ key: 'AttachFileTarget', value: target.find('[name="AttachFileTarget"]').val() });
+            return returnVal;
+        }
+        return [];
+    }
+
+    function deleteUploadedFile(e) {
+        if (confirm("본문에 삽입된 문서를 제거하시겠습니까?")) {
+            if (!editor) {
+                alert("에디터 인스턴스를 찾을 수 없습니다.");
+                return;
+            }
+            const targetElements = editor.editor.querySelectorAll(".objectFile");
+
+            targetElements.forEach(el => {
+                if (el) el.remove();
+            });
+        }
+    }
+</script>
+
+<script>
+    /* PC 테스트용 세팅 */
+    var filter = "win16|win32|win64|mac";
+    var IsApp = 1;
+    var editorYN = "Y";
+    var editorType = "1";
+    if (navigator.platform) {
+        if (filter.indexOf(navigator.platform.toLowerCase()) < 0) {
+            IsApp = 0 // 모바일 기기
+            editorType = '2';
+        } else {
+            IsApp = 1 // pc
+            editorType = '1';
+        }
+        //IsApp = 0 // 모바일 기기
+        //editorType = '2';
+    }
+
+    /* 모바일 테스트용 세팅 */
+    //var IsApp = 0; //임시 모바일용
+    //var editorYN = "Y"; //임시 모바일용
+    //var editorType = "2"; //임시 모바일용
+
+    var ealimi;
+    var replyData = [];
+
+
+        var letterAuth = 'DirectSend';
+
+    $(document).ready(function () {
+        setAttachFileMode(0, 0);
+        
+
+        //알리미 API 세팅
+        ealimi = new ealimiApi(11974, 2);
+        var _UseSms = 0 != 0 ?  false: false;
+        $('#UseSms').attr("checked",_UseSms);
+        if (_UseSms == true){
+            $('#SmsMessage').attr('disabled', false);
+            $('#SmsMessage').trigger('keydown');
+        }
+        else
+        {
+            $('#SmsMessage').attr('disabled', true);
+            $('#SmsMessage').val("");
+        }
+
+        if (0 > 0) {
+            $('#allow_member').trigger('click');
+        }
+        if (!isMobileExcute) {
+            $('.layer_inner.data_list.scroll').removeClass('data_list').removeClass('scroll');
+        }
+    });
+
+    //지난 알리미 검색
+    function fnOldLetterSearch() {
+        if ($("#SearchText").val() == "") {
+            alert("검색어를 입력하세요.");
+            return;
+        }
+        OldLetterSearch(0);
+    }
+/*    //기본 알리미 검색
+    function fnBasicLetterSearch() {
+        if ($("#BasicSearchText").val() == "") {
+            alert("검색어를 입력하세요.");
+            return;
+        }
+        BasicLetterSearch(0);
+    }*/
+    function ExcelDown() {
+        var url = '/Write/ExcelDown/';
+        AjaxPost('', '', url, function (result) {
+
+        });
+    }
+</script>
+<div class="page_title">
+    알리미 보내기
+    <form id="editor_upimage" name="editor_upimage" action="/Board/UploadEditorApp" method="post" enctype="multipart/form-data" style="display:none;" onsubmit="return false;">
+        <div id="pop_content2">
+            <input type="hidden" id="editoruploadcontroller" value="Write" >
+            <input type="file" class="upload" id="editoruploadInputBox" name="Filedata" multiple accept=".jpg, .gif, .png, .bmp, .jpeg" aria-label="첨부 이미지" >
+            
+        </div>
+    </form>
+</div>
+<div class="page_wrap" id="sendNoti">
+    <div class="sendalimi_form">
+        <div class="page_tab">
+            <ul>
+                <li class="active"><a href="javascript:;" onclick="$(this).closest('ul').find('li').removeClass('active'); $(this).closest('li').addClass('active'); $('#LetterType1').trigger('click');"><span class="tab_ico tab_01"><em>아이콘</em></span><span class="tab_text">일반&middot;공지</span></a></li>
+                <li class=""><a href="#" onclick="event.preventDefault(); $(this).closest('ul').find('li').removeClass('active'); $(this).closest('li').addClass('active'); $('#LetterType2').trigger('click');"><span class="tab_ico tab_02"><em>아이콘</em></span><span class="tab_text">설문&middot;신청&middot;투표</span></a></li>
+                <li class=""><a href="#" onclick="event.preventDefault(); $(this).closest('ul').find('li').removeClass('active'); $(this).closest('li').addClass('active'); $('#LetterType4').trigger('click');"><span class="tab_ico tab_03"><em>아이콘</em></span><span class="tab_text">서명</span></a></li>
+            </ul>
+        </div>
+        <form id="LetterForm" onsubmit="return false;">
+            <input type="hidden" id="orgCate" value="School" >
+            <input type="hidden" id="L_ID" name="L_ID" value="0" >
+            <input type="hidden" id="ActionType" name="ActionType" value="" >
+            <input type="hidden" id="ImageArr" name="ImageArr" value="" >
+            <input type="hidden" id="hdLetterType" name="hdLetterType" value="Letter" >
+            <input type="hidden" id="DocNumber" name="DocNumber" value="" >
+            <input type="hidden" id="IsModTempLetter" name="IsModTempLetter" >
+            <input type="hidden" id="Recepients" name="Recepients" >
+            <input type="radio" name="LetterType" id="LetterType1" aria-label="알리미 타입1"
+                   value="Letter" style="display:none;" checked=checked >
+            <input type="radio" name="LetterType" id="LetterType2" aria-label="알리미 타입2"
+                   value="Poll" style="display:none;"  >
+            <input type="radio" name="LetterType" id="LetterType4" aria-label="알리미 타입3"
+                   value="Sign" style="display:none;"  >
+            <div class="page_inner">
+                <div class="gb_form_box table">
+                    <ul>
+                        <li>
+                            <div class="key">
+                                발송 제목
+                            </div>
+                            <div class="value">
+                                <input type="text" class="gb_input" name="Subject" id="Subject" autocomplete="off" aria-label="발송 제목" >
+                                <div class="search_list_layer_rel">
+                                    <div class="search_list_layer_box">
+                                        <div class="search_list_layer_wrap">
+                                            <div class="search_list_layer_header">
+                                                추천 샘플 알리미
+                                            </div>
+                                            <div class="search_list_layer_body" style="overflow-y:scroll;height:240px">
+                                                <ul>
+                                                </ul>
+                                            </div>
+                                            <div class="search_list_layer_footer">
+                                                <button type="button" class="search_list_layer_close">닫기</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="sendalimi_opt_btns after_title">
+                                    <div>
+                                        <button type="button" class="btn_type" id="OldLettersBtn" onclick="OldLetterSearch(0)">지난 알리미 가져오기</button>
+                                    </div>
+                                    <div>
+                                        <button type="button" class="btn_type" id="SampleListButton" onclick="SampleListSearch(0)">샘플 알리미</button>
+                                    </div>
+                                    <div>
+                                        <button type="button" class="btn_type" id="DocListButton" onclick="DocListSearch(0)">공유 문서함</button>
+                                    </div>
+                                    <div style="margin-top: 15px;">
+                                        <span>
+                                            <input type="checkbox" class="img_check" name="AlimiLevel" id="AlimiLevel"  value="True" ><label for="AlimiLevel">중요</label>
+                                        </span>
+                                        <a href="#" id="importantInfo" style="position: relative; display: inline-block; width: 20px; height: 20px; text-indent: 110%; vertical-align: bottom; white-space: nowrap; background: url(/Content/images/ico_asset_01.png) -610px -60px no-repeat;" onclick="event.preventDefault();">
+                                            <em class="hide">도움말</em>
+                                            <span style="display: none; position: absolute; top: -45px; left: 10px; padding: 0 5px; color: #e44444; text-indent: 0; border: 1px solid #e44444; border-radius: 2px; background-color: white;">중요 체크시 제목에 강조표시가 추가되고,<br >하루동안 목록 상단에 배치됩니다.</span>
+                                        </a>
+                                    </div>
+                                    
+
+                                </div>
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="key">
+                                수신 대상
+                            </div>
+                            <div class="value">
+                                <button type="button" class="btn_type" onclick="OpenAddrPopup()">주소록</button>
+                                    <span class="spacer l10"></span>
+                                    <input type="checkbox" class="img_check" id="ExcelSection" name="ExcelSection" onclick="ChageExcelSection()" value="true" ><label for="ExcelSection">개인별 정보 일괄 발송</label>
+                            </div>
+                            <div class="key">
+                                회원 검색
+                            </div>
+                            <div class="value">
+                                <input type="text" class="gb_input w100px" id="AddrSearchText" name="nameInsert" aria-label="회원 검색" >
+                                <span class="spacer l10"></span>
+
+                            </div>
+                        </li>
+
+                        <li>
+                            <div class="key">
+                                선택된 수신 대상
+                            </div>
+                            <div class="value">
+                                <button type="button" class="btn_type" id="AddrRemoveAllBtn" onclick="AddrBookObj.OnAddrRemoveAllBtnClick(this)">전체 선택 취소</button>
+                                <div class="value send_alimi_sel_list">
+                                    <ul class="send_alimi_sel_list_box selected" id="nameList">
+
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </li>
+                        <li>
+                            <div class="key">
+                                수신 대상 설정
+                            </div>
+                            <div class="value">
+                                <span class="value_sub_opts">
+                                    <span>
+                                        <input type="checkbox" class="img_check" name="IsOnlyOneSend" id="IsOnlyOneSend" value="True"  ><label for="IsOnlyOneSend">다계정(다자녀) 1건만 보내기</label>
+                                    </span>
+                                    <span>
+                                        <input type="checkbox" class="img_check" name="IsFirstMember" id="IsFirstMember" value="True"  onclick="clickIsFirstMember()" ><label for="IsFirstMember">대표에게만 보내기</label>
+                                    </span>
+                                        <span>
+                                            <input type="checkbox" class="img_check" id="allow_member" onclick="clickAllowMember(this)" ><label for="allow_member">수신대상 상세설정</label>
+                                        </span>
+                                </span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="key">
+                                보낸알리미 열람 권한
+                            </div>
+                            <div class="value">
+                                <span class="value_sub_opts">
+                                    
+                                    <span>
+                                        <input type="checkbox" class="img_check readOption" name="ManageFlag" id="ManageFlag" value="True" checked=checked ><label for="ManageFlag">관리자</label>
+                                    </span>
+                                    <span>
+                                        <input type="checkbox" class="img_check readOption" name="GroupManageFlag" id="GroupManageFlag" value="True" checked=checked ><label for="GroupManageFlag">그룹 담당자</label>
+                                    </span>
+                                </span>
+                            </div>
+                        </li>
+                            <li class="allow_member" style="display:none;">
+                                <div class="key">
+                                    수신대상(교직원)
+                                </div>
+                                <div class="value">
+                                                                            <input type="checkbox" class="img_check" id="allow_member_355584_0_1" name="Allow_Member" value="355584_0_1" ><label for="allow_member_355584_0_1">명단의 회원이 없을시 명단의 - 전화번호</label>
+                                </div>
+                            </li>
+                            <li class="allow_member" style="display:none;">
+                                <div class="key">
+                                    수신대상(학생)
+                                </div>
+                                <div class="value">
+                                                                            <input type="checkbox" class="img_check" id="allow_member_355580_0_1" name="Allow_Member" value="355580_0_1" ><label for="allow_member_355580_0_1">명단의 회원이 없을시 명단의 - 학생 전화번호</label>
+                                </div>
+                            </li>
+                            <li class="allow_member" style="display:none;">
+                                <div class="key">
+                                    수신대상(학부모)
+                                </div>
+                                <div class="value">
+                                            <input type="checkbox" class="img_check" id="allow_member_355575_855586_0" name="Allow_Member" value="355575_855586_0"  onclick="clickConnentAllowMember('letter')"><label for="allow_member_355575_855586_0">관계 - 부</label>
+                                            <input type="checkbox" class="img_check" id="allow_member_355575_855587_0" name="Allow_Member" value="355575_855587_0"  onclick="clickConnentAllowMember('letter')"><label for="allow_member_355575_855587_0">관계 - 모</label>
+                                            <input type="checkbox" class="img_check" id="allow_member_355575_855588_0" name="Allow_Member" value="355575_855588_0"  onclick="clickConnentAllowMember('letter')"><label for="allow_member_355575_855588_0">관계 - 그외</label>
+                                                                            <input type="checkbox" class="img_check" id="allow_member_355573_0_1" name="Allow_Member" value="355573_0_1" ><label for="allow_member_355573_0_1">명단의 회원이 없을시 명단의 - 주 학부모전화번호</label>
+                                        <input type="checkbox" class="img_check" id="allow_member_355574_0_1" name="Allow_Member" value="355574_0_1" ><label for="allow_member_355574_0_1">명단의 회원이 없을시 명단의 - 추가 학부모전화번호</label>
+                                </div>
+                            </li>
+                        <li class="ExcelSection" style="display:none;">
+                            <div class="key">
+                                <label for="OrgAddrEtc">수신 대상 등록</label>
+                            </div>
+                            <div class="value">
+                                <div class="sendalimi_opt_btns before_addr_excel">
+                                    <div>
+                                        <select class="gb_input" id="OrgAddrEtc" style="padding-right:30px;">
+                                                <option value="72606">교직원</option>
+                                                <option value="72605">학생</option>
+                                                <option value="72604">학부모</option>
+                                        </select>
+                                    </div>
+                                    <div><button type="button" class="btn_type" onclick="openExceldownConfirmView(function () { ajaxHtml('/Write/AddrExcel?id=' + $('#OrgAddrEtc').val() + '&comment=' + $('#comment').val(), function (html) { DownExcelSheetCommon(html); }); })">회원 정보 양식 받기</button></div>
+                                    <div>
+                                        
+                                        
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="file_input_full_box">
+                                        <div class="input_box">
+                                            <input type="text" class="gb_input" readonly="readonly" name="txtAddrExcelFile" onclick="$('#AddrExcelFile').trigger('click')" aria-label="수신 대상 파일 첨부" >
+                                        </div>
+                                        <div class="file_btn" id="divAddrExcelFile">
+                                            <input type="file" class="gb_input only_btn" name="Filedata" id="AddrExcelFile" accept=".csv" onchange="OnLetterFileSubmit()" ><label for="AddrExcelFile">찾아보기</label>
+                                        </div>
+                                    </div>
+                                    <script>
+                                        $(document).ready(function () {
+                                            $('input[type="file"].gb_input').bind('change', function () {
+                                                $(this).closest('.file_input_full_box').find('.input_box [type="text"]').val($(this).val());
+                                            });
+                                        });
+
+                                        /**/</script>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- // .gb_form_box -->
+                
+                <div class="ExcelSection" style="display:none;">
+                        <div id="OrgAddrEtc_72606" style="">
+                            <div class="data_list scroll mt_20">
+                                <div class="table_unit txt_left txt_red">아래와 같은 파일 형태로 만들어주세요 (수신대상 정보 옆에 발송할 개별정보항목과 내용을 입력하신 뒤 csv파일로 저장해주세요)</div>
+                                <table>
+                                    <colgroup>
+                                            <col >
+                                            <col >
+                                        <col >
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">이름</th>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">전화번호</th>
+                                            <th scope="col" style="border: 1px solid #e6e6e6;">개별정보(성과금,성적 등등)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                    <td style="border: 1px solid #e6e6e6;">이름1</td>
+                                                    <td style="border: 1px solid #e6e6e6;">010-0000-4106</td>
+                                                <td style="border: 1px solid #e6e6e6;">등급:1</td>
+                                            </tr>
+                                            <tr>
+                                                    <td style="border: 1px solid #e6e6e6;">이름2</td>
+                                                    <td style="border: 1px solid #e6e6e6;">010-0000-4107</td>
+                                                <td style="border: 1px solid #e6e6e6;">등급:2</td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="OrgAddrEtc_72605" style="display:none;">
+                            <div class="data_list scroll mt_20">
+                                <div class="table_unit txt_left txt_red">아래와 같은 파일 형태로 만들어주세요 (수신대상 정보 옆에 발송할 개별정보항목과 내용을 입력하신 뒤 csv파일로 저장해주세요)</div>
+                                <table>
+                                    <colgroup>
+                                            <col >
+                                            <col >
+                                            <col >
+                                        <col >
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">학생 이름</th>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">학년</th>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">반</th>
+                                            <th scope="col" style="border: 1px solid #e6e6e6;">개별정보(성과금,성적 등등)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                    <td style="border: 1px solid #e6e6e6;">학생 이름1</td>
+                                                    <td style="border: 1px solid #e6e6e6;">3학년 (2026)(1학년 (2026),3학년 (2026),2학년 (2026))</td>
+                                                    <td style="border: 1px solid #e6e6e6;">5반(1반,2반,3반,4반,5반,6반,7반,8반,9반,10반,11반)</td>
+                                                <td style="border: 1px solid #e6e6e6;">등급:1</td>
+                                            </tr>
+                                            <tr>
+                                                    <td style="border: 1px solid #e6e6e6;">학생 이름2</td>
+                                                    <td style="border: 1px solid #e6e6e6;">3학년 (2026)(1학년 (2026),3학년 (2026),2학년 (2026))</td>
+                                                    <td style="border: 1px solid #e6e6e6;">5반(1반,2반,3반,4반,5반,6반,7반,8반,9반,10반,11반)</td>
+                                                <td style="border: 1px solid #e6e6e6;">등급:2</td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div id="OrgAddrEtc_72604" style="display:none;">
+                            <div class="data_list scroll mt_20">
+                                <div class="table_unit txt_left txt_red">아래와 같은 파일 형태로 만들어주세요 (수신대상 정보 옆에 발송할 개별정보항목과 내용을 입력하신 뒤 csv파일로 저장해주세요)</div>
+                                <table>
+                                    <colgroup>
+                                            <col >
+                                            <col >
+                                            <col >
+                                        <col >
+                                    </colgroup>
+                                    <thead>
+                                        <tr>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">학생 이름</th>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">학년</th>
+                                                <th scope="col" style="border: 1px solid #e6e6e6;">반</th>
+                                            <th scope="col" style="border: 1px solid #e6e6e6;">개별정보(성과금,성적 등등)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                    <td style="border: 1px solid #e6e6e6;">학생 이름1</td>
+                                                    <td style="border: 1px solid #e6e6e6;">3학년 학부모(2026)(1학년 학부모(2026),3학년 학부모(2026),2학년 학부모(2026))</td>
+                                                    <td style="border: 1px solid #e6e6e6;">5반(1반,2반,3반,4반,5반,6반,7반,8반,9반,10반,11반)</td>
+                                                <td style="border: 1px solid #e6e6e6;">등급:1</td>
+                                            </tr>
+                                            <tr>
+                                                    <td style="border: 1px solid #e6e6e6;">학생 이름2</td>
+                                                    <td style="border: 1px solid #e6e6e6;">3학년 학부모(2026)(1학년 학부모(2026),3학년 학부모(2026),2학년 학부모(2026))</td>
+                                                    <td style="border: 1px solid #e6e6e6;">5반(1반,2반,3반,4반,5반,6반,7반,8반,9반,10반,11반)</td>
+                                                <td style="border: 1px solid #e6e6e6;">등급:2</td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    <div id="AddrExcelResult">
+
+                    </div>
+                </div>
+                <div class="gb_form_box table mt_20">
+                    <ul>
+                        <li>
+                            <div class="key">
+                                발송 옵션
+                            </div>
+                            <div class="value">
+                                <span class="value_sub_opts">
+                                        <span>
+                                            <input type="checkbox" class="img_check" id="UseApi" ><label for="UseApi">알림장/커뮤니티로 보내기</label>
+                                        </span>
+                                    <span>
+                                        <input type="checkbox" class="img_check" name="ViewWriter" id="ViewWriter" value="True"  ><label for="ViewWriter">학교/기관명으로보내기</label>
+                                    </span>
+                                    <span>
+                                        <input type="checkbox" class="img_check" name="UseComment" id="UseComment" value="True"  ><label for="UseComment">댓글 허용</label>
+                                    </span>
+                                </span>
+                            </div>
+                        </li>
+                        <li id="UseCert" style="display:none;">
+                            <div class="key">
+                                본인 인증
+                            </div>
+                            <div class="value">
+                                <span class="value_sub_opts">
+                                    <span>
+                                        <input type="radio" class="img_check" name="UseCert" id="UseCert1" value="None" checked=checked ><label for="UseCert1">사용 안함</label>
+                                    </span>
+                                    <span>
+                                        <input type="radio" class="img_check" name="UseCert" id="UseCert2" value="AddInfo"  ><label for="UseCert2">추가정보 인증(유료)</label>
+                                    </span>
+                                    <span>
+                                        <input type="radio" class="img_check" name="UseCert" id="UseCert3" value="Default"  ><label for="UseCert3">휴대폰 본인인증(유료)</label>
+                                    </span>
+                                </span>
+                                <div class="mt_10">
+                                    <span class="txt_red">(유료인증) 전자투표와 같은 특수한 경우에서만 사용.  1인당 SMS 10point 차감 됨</span><br >
+                                    - 인증을 선택할 경우 해당 인증을 거친 후 회신할 수 있습니다.<br >
+                                    - 수신 대상이 그룹일 경우 해당 그룹에 속한 회원에게만 발송 됩니다.
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="key">
+                                발송 시간
+                            </div>
+                            <div class="value">
+                                <span class="value_sub_opts">
+                                    <span>
+                                        <input type="radio" class="img_check" id="IsDirectSendAfterAppoval1" name="IsDirectSendAfterAppoval" value="true" checked=checked ><label for="IsDirectSendAfterAppoval1">즉시</label>
+                                    </span>
+                                    <span>
+                                        <input type="radio" class="img_check" id="IsDirectSendAfterAppoval2" name="IsDirectSendAfterAppoval" value="null"  ><label for="IsDirectSendAfterAppoval2">예약</label>
+                                    </span>
+                                    <span>
+                                        <input type="radio" class="img_check" id="IsDirectSendAfterAppoval3" name="IsDirectSendAfterAppoval" value="null" ><label for="IsDirectSendAfterAppoval3">예약(다중일자)</label>
+                                    </span>
+                                    <span class="line_split_480" id="destArea" style="display:none;">
+                                        <input type="text" class="gb_input date" id="DestSendDate" name="DestSendDate" aria-label="발송시간 예약(시작)일" value="" onchange="changeSendAlimiBtnName()" >
+                                        <a href="#" class="ico_cal"><em class="blind">달력</em></a>
+                                        <span class="spanDestSendEndDate">
+                                            ~
+                                            <input type="text" class="gb_input date" id="DestSendEndDate" name="DestSendEndDate" aria-label="발송시간 예약 종료일" onchange="changeSendAlimiBtnName()" >
+                                            <a href="javascript:;" class="ico_cal"><em class="blind">달력</em></a>
+                                        </span>
+                                        <select class="gb_input time DestDate" name="DestSendHour" id="DestSendHour" aria-label="발송시간 예약시간(시)" onchange="changeSendAlimiBtnName()">
+
+                                                <option value="00" selected=selected>00시</option>
+                                                <option value="01" >01시</option>
+                                                <option value="02" >02시</option>
+                                                <option value="03" >03시</option>
+                                                <option value="04" >04시</option>
+                                                <option value="05" >05시</option>
+                                                <option value="06" >06시</option>
+                                                <option value="07" >07시</option>
+                                                <option value="08" >08시</option>
+                                                <option value="09" >09시</option>
+                                                <option value="10" >10시</option>
+                                                <option value="11" >11시</option>
+                                                <option value="12" >12시</option>
+                                                <option value="13" >13시</option>
+                                                <option value="14" >14시</option>
+                                                <option value="15" >15시</option>
+                                                <option value="16" >16시</option>
+                                                <option value="17" >17시</option>
+                                                <option value="18" >18시</option>
+                                                <option value="19" >19시</option>
+                                                <option value="20" >20시</option>
+                                                <option value="21" >21시</option>
+                                                <option value="22" >22시</option>
+                                                <option value="23" >23시</option>
+                                        </select>
+                                        <select class="gb_input time DestDate" name="DestSendMinute" id="DestSendMinute" aria-label="발송시간 예약시간(분)" onchange="changeSendAlimiBtnName()">
+
+                                                <option value="00" selected=selected>00분</option>
+                                                <option value="01" >01분</option>
+                                                <option value="02" >02분</option>
+                                                <option value="03" >03분</option>
+                                                <option value="04" >04분</option>
+                                                <option value="05" >05분</option>
+                                                <option value="06" >06분</option>
+                                                <option value="07" >07분</option>
+                                                <option value="08" >08분</option>
+                                                <option value="09" >09분</option>
+                                                <option value="10" >10분</option>
+                                                <option value="11" >11분</option>
+                                                <option value="12" >12분</option>
+                                                <option value="13" >13분</option>
+                                                <option value="14" >14분</option>
+                                                <option value="15" >15분</option>
+                                                <option value="16" >16분</option>
+                                                <option value="17" >17분</option>
+                                                <option value="18" >18분</option>
+                                                <option value="19" >19분</option>
+                                                <option value="20" >20분</option>
+                                                <option value="21" >21분</option>
+                                                <option value="22" >22분</option>
+                                                <option value="23" >23분</option>
+                                                <option value="24" >24분</option>
+                                                <option value="25" >25분</option>
+                                                <option value="26" >26분</option>
+                                                <option value="27" >27분</option>
+                                                <option value="28" >28분</option>
+                                                <option value="29" >29분</option>
+                                                <option value="30" >30분</option>
+                                                <option value="31" >31분</option>
+                                                <option value="32" >32분</option>
+                                                <option value="33" >33분</option>
+                                                <option value="34" >34분</option>
+                                                <option value="35" >35분</option>
+                                                <option value="36" >36분</option>
+                                                <option value="37" >37분</option>
+                                                <option value="38" >38분</option>
+                                                <option value="39" >39분</option>
+                                                <option value="40" >40분</option>
+                                                <option value="41" >41분</option>
+                                                <option value="42" >42분</option>
+                                                <option value="43" >43분</option>
+                                                <option value="44" >44분</option>
+                                                <option value="45" >45분</option>
+                                                <option value="46" >46분</option>
+                                                <option value="47" >47분</option>
+                                                <option value="48" >48분</option>
+                                                <option value="49" >49분</option>
+                                                <option value="50" >50분</option>
+                                                <option value="51" >51분</option>
+                                                <option value="52" >52분</option>
+                                                <option value="53" >53분</option>
+                                                <option value="54" >54분</option>
+                                                <option value="55" >55분</option>
+                                                <option value="56" >56분</option>
+                                                <option value="57" >57분</option>
+                                                <option value="58" >58분</option>
+                                                <option value="59" >59분</option>
+                                        </select>
+                                        <span class="spanDestSendEndDate DestDateDelWeekend">
+                                            <input type="checkbox" class="img_check" name="DestDateDelWeekend" id="DestDateDelWeekend" value="True" checked="checked" onchange="changeSendAlimiBtnName()" ><label for="DestDateDelWeekend">주말제외</label>
+                                        </span>
+                                    </span>
+                                </span>
+                            </div>
+                        </li>
+                            <li>
+                                <div class="key">
+                                    삭제예약(개인정보관련)
+                                </div>
+                                <div class="value">
+                                    <span>
+                                        <input type="checkbox" class="img_check" name="UseAutoDelete" id="UseAutoDelete"  ><label for="UseAutoDelete">사용</label>
+                                    </span>
+                                    <span class="IsAutoDeleteHide" style=display:none>
+                                        <span class="line_split_480" style="display:inline-block">
+                                            <input type="text" class="gb_input date" id="IsAutoDelete" name="IsAutoDelete" aria-label="자동 삭제 유무" value="" >
+                                            <a href="#" class="ico_cal"><em class="blind">달력</em></a>
+                                        </span>
+                                        <select class="gb_input time" name="AutoDeleteHour" id="AutoDeleteHour" aria-label="자동 삭제 시간(시)">
+
+                                                <option value="00" selected=selected>00시</option>
+                                                <option value="01" >01시</option>
+                                                <option value="02" >02시</option>
+                                                <option value="03" >03시</option>
+                                                <option value="04" >04시</option>
+                                                <option value="05" >05시</option>
+                                                <option value="06" >06시</option>
+                                                <option value="07" >07시</option>
+                                                <option value="08" >08시</option>
+                                                <option value="09" >09시</option>
+                                                <option value="10" >10시</option>
+                                                <option value="11" >11시</option>
+                                                <option value="12" >12시</option>
+                                                <option value="13" >13시</option>
+                                                <option value="14" >14시</option>
+                                                <option value="15" >15시</option>
+                                                <option value="16" >16시</option>
+                                                <option value="17" >17시</option>
+                                                <option value="18" >18시</option>
+                                                <option value="19" >19시</option>
+                                                <option value="20" >20시</option>
+                                                <option value="21" >21시</option>
+                                                <option value="22" >22시</option>
+                                                <option value="23" >23시</option>
+                                        </select>
+                                        <select class="gb_input time" name="AutoDeleteMinute" id="AutoDeleteMinute" aria-label="자동 삭제 시간(분)">
+
+                                                <option value="00" selected=selected>00분</option>
+                                                <option value="01" >01분</option>
+                                                <option value="02" >02분</option>
+                                                <option value="03" >03분</option>
+                                                <option value="04" >04분</option>
+                                                <option value="05" >05분</option>
+                                                <option value="06" >06분</option>
+                                                <option value="07" >07분</option>
+                                                <option value="08" >08분</option>
+                                                <option value="09" >09분</option>
+                                                <option value="10" >10분</option>
+                                                <option value="11" >11분</option>
+                                                <option value="12" >12분</option>
+                                                <option value="13" >13분</option>
+                                                <option value="14" >14분</option>
+                                                <option value="15" >15분</option>
+                                                <option value="16" >16분</option>
+                                                <option value="17" >17분</option>
+                                                <option value="18" >18분</option>
+                                                <option value="19" >19분</option>
+                                                <option value="20" >20분</option>
+                                                <option value="21" >21분</option>
+                                                <option value="22" >22분</option>
+                                                <option value="23" >23분</option>
+                                                <option value="24" >24분</option>
+                                                <option value="25" >25분</option>
+                                                <option value="26" >26분</option>
+                                                <option value="27" >27분</option>
+                                                <option value="28" >28분</option>
+                                                <option value="29" >29분</option>
+                                                <option value="30" >30분</option>
+                                                <option value="31" >31분</option>
+                                                <option value="32" >32분</option>
+                                                <option value="33" >33분</option>
+                                                <option value="34" >34분</option>
+                                                <option value="35" >35분</option>
+                                                <option value="36" >36분</option>
+                                                <option value="37" >37분</option>
+                                                <option value="38" >38분</option>
+                                                <option value="39" >39분</option>
+                                                <option value="40" >40분</option>
+                                                <option value="41" >41분</option>
+                                                <option value="42" >42분</option>
+                                                <option value="43" >43분</option>
+                                                <option value="44" >44분</option>
+                                                <option value="45" >45분</option>
+                                                <option value="46" >46분</option>
+                                                <option value="47" >47분</option>
+                                                <option value="48" >48분</option>
+                                                <option value="49" >49분</option>
+                                                <option value="50" >50분</option>
+                                                <option value="51" >51분</option>
+                                                <option value="52" >52분</option>
+                                                <option value="53" >53분</option>
+                                                <option value="54" >54분</option>
+                                                <option value="55" >55분</option>
+                                                <option value="56" >56분</option>
+                                                <option value="57" >57분</option>
+                                                <option value="58" >58분</option>
+                                                <option value="59" >59분</option>
+                                        </select>
+                                    </span>
+                                </div>
+                            </li>
+                        <li id="EditorUploadInputBoxContainer">
+                            <div class="key">
+                                본문에 문서 삽입<br ><span style="font-size:0.575rem;">(hwp,doc,pdf,ppt,excel)</span>
+                            </div>
+                            <div class="value article_attach">
+                                <div class="file_input_full_box">
+                                    <div class="input_box" style="display:none">
+                                        <input type="hidden" name="orgid" value="11974" >
+                                        
+                                    </div>
+                                    <div class="file_btn" style="float:none">
+                                        <input type="file" class="gb_input only_btn" id="Editor_upload_file" name="Filedata" aria-label="앱 첨부 이미지 업로드(통신용)" onchange="EditoruploadInputBox()" accept=".hwp,.hwpx,.doc,.docx,.pdf,.ppt,.pptx,.show,.xls,.xlsx,.cell" ><label for="Editor_upload_file"> 문서 선택하기 </label>
+                                        <button type="button" class="btn_type" id="btn_delete_uploaded_file" onclick="deleteUploadedFile(this)">문서제거</button>
+                                    </div>
+                                </div>
+                                <span style="color:red;">*pdf 파일을 제외한 hwp,doc,ppt,xlsx 파일을 업로드 시 용량이 2MB 제한됩니다.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="key">
+                                신청서 첨부
+                            </div>
+                            <div class="value">
+                                <div>
+                                    <button type="button" class="btn_type" onclick="openAttachConsult()">상담주간 신청</button>
+                                    <button type="button" class="btn_type" onclick="openAttachDoc()">서류/신청서</button>
+                                </div>
+                                <div class="" id="advice_sendalimi_wrap">
+                                    <div class="advice_sendalimi_list">
+                                    </div>
+                                </div>
+                                <!-- // .advice_sendalimi_wrap end -->
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- // .gb_form_box -->
+
+                <div class="gb_form_box table mt_20">
+                    <ul>
+                        <li class="full_box">
+                            <div class="value">
+                                <textarea id="hidContents" name="Body" aria-label="본문 내용(미표출)" placeholder="본문 내용을 입력하세요."></textarea>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- // .gb_form_box -->
+
+                <div class="gb_form_box table mt_20">
+                    <ul>
+                        <li>
+                            <div class="key">
+                                첨부파일
+                            </div>
+                            <div class="value">
+                                
+
+
+<div class="box attachuploadInputBoxContainer" id="attachuploadInputBoxContainer0" style="width:100%">
+    <input type="hidden" name="controller" value="Write">
+    <input type="hidden" name="orgid" value="11974">
+    <input type="hidden" name="AttachFileAreaID" value="0">
+    <input type="hidden" name="AttachFileTarget" value="2">
+    <input type="hidden" name="FileParentID" value="0">
+    <input type="hidden" name="AttachFileMode" value="1">
+
+    <div class="article_attach">
+        <div class="file_input_full_box" style="display:none;" id="FiledataForm0">
+            <div class="input_box">
+                <input type="text" class="gb_input" readonly="readonly" id="FiledataTxt0" name="FiledataTxt" aria-label="첨부파일 등록" onclick="$('#Filedata0').trigger('click')">
+            </div>
+            <div class="file_btn">
+                <input type="file" class="gb_input only_btn" id="Filedata0" name="Filedata" onchange="changedAttachuploadInputBox('0')" multiple><label for="Filedata0"> 파일선택 </label>
+            </div>
+        </div>
+        <div class="attach_view_type attachListType">
+            <div class="fr">
+                <a href="#" onclick="setAttachListType(this)" class="type_gal">큰이미지 보기</a>
+            </div>
+            <div class="clear"></div>
+        </div>
+        <div class="attach_list">
+            <ul class="attachfilelist">
+            </ul>
+        </div>
+    </div>
+
+</div>
+<div class="AttachBodyFileListContainer">
+    <ul class="attachbodyfilelist">
+
+    </ul>
+</div>
+
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- // .gb_form_box -->
+                
+
+<script src="/Content/js/Shared/Reply_Write.js?temp=5"></script>
+<div id="ReplySection">
+    <div class="page_sub_title mt_20">상세설정</div>
+    <div class="gb_form_box table mt_20">
+        <ul>
+            <li class="full_box">
+                <div class="value">
+                    <span class="value_sub_opts">
+                        <span>
+                            <input type="checkbox" class="img_check" id="IsSecretReply" name="IsSecretReply" value="true"  /><label for="IsSecretReply">무기명 회신 발송 <span class="txt_gray">(설문 응답자 확인 불가)</span></label>
+                        </span>
+                        <span>
+                            <input type="checkbox" class="img_check" id="IsSecretOpen" name="IsSecretOpen" value="true"  /><label for="IsSecretOpen">마감 이후 결과 보기</label>
+                        </span>
+                        <span>
+                            <input type="checkbox" class="img_check"  id="UseModify" name="UseModify" value="true" checked=checked /><label for="UseModify">마감 전 답변 수정</label>
+                        </span>
+                        <span>
+                            <input type="checkbox" class="img_check" id="UseAbstention" name="UseAbstention" value="true" checked=checked /><label for="UseAbstention">기권 허용</label>
+                        </span>
+                    </span>
+                </div>
+            </li>
+            <li>
+                <div class="key">
+                    회신 시작일
+                </div>
+                <div class="value">
+                    <div class="fl mw100px lh30px">
+                        <input type="checkbox" class="img_check" id="ReplyStartDateUnlimit" name="ReplyStartDateUnlimit" value="true" checked=checked /><label for="ReplyStartDateUnlimit">즉시</label>
+                    </div>
+                    <div class="fl" id="ReplyStartDateArea" style="display:none ">
+                        <input type="text" class="gb_input date" id="ReplyStartDate" name="ReplyStartDate" value="" aria-label="회신 시작 날짜" />
+                        <a href="#" id="ReplyStartDateIcon" class="ico_cal"><em class="blind">달력</em></a>
+                        <select class="gb_input time" name="ReplyStartHour" id="ReplyStartHour" aria-label="회신 시작 시간">
+
+                                <option value="00"  selected=selected>00시</option>
+                                <option value="01"  >01시</option>
+                                <option value="02"  >02시</option>
+                                <option value="03"  >03시</option>
+                                <option value="04"  >04시</option>
+                                <option value="05"  >05시</option>
+                                <option value="06"  >06시</option>
+                                <option value="07"  >07시</option>
+                                <option value="08"  >08시</option>
+                                <option value="09"  >09시</option>
+                                <option value="10"  >10시</option>
+                                <option value="11"  >11시</option>
+                                <option value="12"  >12시</option>
+                                <option value="13"  >13시</option>
+                                <option value="14"  >14시</option>
+                                <option value="15"  >15시</option>
+                                <option value="16"  >16시</option>
+                                <option value="17"  >17시</option>
+                                <option value="18"  >18시</option>
+                                <option value="19"  >19시</option>
+                                <option value="20"  >20시</option>
+                                <option value="21"  >21시</option>
+                                <option value="22"  >22시</option>
+                                <option value="23"  >23시</option>
+                        </select>
+                        <select class="gb_input time" name="ReplyStartMinute" id="ReplyStartMinute" aria-label="회신 시작 분">
+
+                                <option value="00" selected=selected>00분</option>
+                                <option value="01" >01분</option>
+                                <option value="02" >02분</option>
+                                <option value="03" >03분</option>
+                                <option value="04" >04분</option>
+                                <option value="05" >05분</option>
+                                <option value="06" >06분</option>
+                                <option value="07" >07분</option>
+                                <option value="08" >08분</option>
+                                <option value="09" >09분</option>
+                                <option value="10" >10분</option>
+                                <option value="11" >11분</option>
+                                <option value="12" >12분</option>
+                                <option value="13" >13분</option>
+                                <option value="14" >14분</option>
+                                <option value="15" >15분</option>
+                                <option value="16" >16분</option>
+                                <option value="17" >17분</option>
+                                <option value="18" >18분</option>
+                                <option value="19" >19분</option>
+                                <option value="20" >20분</option>
+                                <option value="21" >21분</option>
+                                <option value="22" >22분</option>
+                                <option value="23" >23분</option>
+                                <option value="24" >24분</option>
+                                <option value="25" >25분</option>
+                                <option value="26" >26분</option>
+                                <option value="27" >27분</option>
+                                <option value="28" >28분</option>
+                                <option value="29" >29분</option>
+                                <option value="30" >30분</option>
+                                <option value="31" >31분</option>
+                                <option value="32" >32분</option>
+                                <option value="33" >33분</option>
+                                <option value="34" >34분</option>
+                                <option value="35" >35분</option>
+                                <option value="36" >36분</option>
+                                <option value="37" >37분</option>
+                                <option value="38" >38분</option>
+                                <option value="39" >39분</option>
+                                <option value="40" >40분</option>
+                                <option value="41" >41분</option>
+                                <option value="42" >42분</option>
+                                <option value="43" >43분</option>
+                                <option value="44" >44분</option>
+                                <option value="45" >45분</option>
+                                <option value="46" >46분</option>
+                                <option value="47" >47분</option>
+                                <option value="48" >48분</option>
+                                <option value="49" >49분</option>
+                                <option value="50" >50분</option>
+                                <option value="51" >51분</option>
+                                <option value="52" >52분</option>
+                                <option value="53" >53분</option>
+                                <option value="54" >54분</option>
+                                <option value="55" >55분</option>
+                                <option value="56" >56분</option>
+                                <option value="57" >57분</option>
+                                <option value="58" >58분</option>
+                                <option value="59" >59분</option>
+                        </select>
+                        부터
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </li>
+            <li>
+                <div class="key">
+                    회신 마감일
+                </div>
+                <div class="value">
+                    <div class="fl mw100px lh30px">
+                        <input type="checkbox" class="img_check" id="ReplyFinishDateUnlimit" name="ReplyFinishDateUnlimit" value="true" checked=checked /><label for="ReplyFinishDateUnlimit">기한없음</label>
+                    </div>
+                    <div class="fl" id="ReplyFinishDateArea" style="display:none ">
+                        <input type="text" class="gb_input date" id="ReplyFinishDate" name="ReplyFinishDate" value="" aria-label="수정 종료 날짜" />
+                        <a href="#" id="ReplyFinishDateIcon" class="ico_cal"><em class="blind">달력</em></a>
+                        <select class="gb_input time" name="ReplyFinishHour" id="ReplyFinishHour" aria-label="수정 종료 시간">
+
+                                <option value="00" selected=selected>00시</option>
+                                <option value="01" >01시</option>
+                                <option value="02" >02시</option>
+                                <option value="03" >03시</option>
+                                <option value="04" >04시</option>
+                                <option value="05" >05시</option>
+                                <option value="06" >06시</option>
+                                <option value="07" >07시</option>
+                                <option value="08" >08시</option>
+                                <option value="09" >09시</option>
+                                <option value="10" >10시</option>
+                                <option value="11" >11시</option>
+                                <option value="12" >12시</option>
+                                <option value="13" >13시</option>
+                                <option value="14" >14시</option>
+                                <option value="15" >15시</option>
+                                <option value="16" >16시</option>
+                                <option value="17" >17시</option>
+                                <option value="18" >18시</option>
+                                <option value="19" >19시</option>
+                                <option value="20" >20시</option>
+                                <option value="21" >21시</option>
+                                <option value="22" >22시</option>
+                                <option value="23" >23시</option>
+                        </select>
+                        <select class="gb_input time" name="ReplyFinishMinute" id="ReplyFinishMinute" aria-label="수정 종료 분">
+
+                                <option value="00" selected=selected>00분</option>
+                                <option value="01" >01분</option>
+                                <option value="02" >02분</option>
+                                <option value="03" >03분</option>
+                                <option value="04" >04분</option>
+                                <option value="05" >05분</option>
+                                <option value="06" >06분</option>
+                                <option value="07" >07분</option>
+                                <option value="08" >08분</option>
+                                <option value="09" >09분</option>
+                                <option value="10" >10분</option>
+                                <option value="11" >11분</option>
+                                <option value="12" >12분</option>
+                                <option value="13" >13분</option>
+                                <option value="14" >14분</option>
+                                <option value="15" >15분</option>
+                                <option value="16" >16분</option>
+                                <option value="17" >17분</option>
+                                <option value="18" >18분</option>
+                                <option value="19" >19분</option>
+                                <option value="20" >20분</option>
+                                <option value="21" >21분</option>
+                                <option value="22" >22분</option>
+                                <option value="23" >23분</option>
+                                <option value="24" >24분</option>
+                                <option value="25" >25분</option>
+                                <option value="26" >26분</option>
+                                <option value="27" >27분</option>
+                                <option value="28" >28분</option>
+                                <option value="29" >29분</option>
+                                <option value="30" >30분</option>
+                                <option value="31" >31분</option>
+                                <option value="32" >32분</option>
+                                <option value="33" >33분</option>
+                                <option value="34" >34분</option>
+                                <option value="35" >35분</option>
+                                <option value="36" >36분</option>
+                                <option value="37" >37분</option>
+                                <option value="38" >38분</option>
+                                <option value="39" >39분</option>
+                                <option value="40" >40분</option>
+                                <option value="41" >41분</option>
+                                <option value="42" >42분</option>
+                                <option value="43" >43분</option>
+                                <option value="44" >44분</option>
+                                <option value="45" >45분</option>
+                                <option value="46" >46분</option>
+                                <option value="47" >47분</option>
+                                <option value="48" >48분</option>
+                                <option value="49" >49분</option>
+                                <option value="50" >50분</option>
+                                <option value="51" >51분</option>
+                                <option value="52" >52분</option>
+                                <option value="53" >53분</option>
+                                <option value="54" >54분</option>
+                                <option value="55" >55분</option>
+                                <option value="56" >56분</option>
+                                <option value="57" >57분</option>
+                                <option value="58" >58분</option>
+                                <option value="59" >59분</option>
+                        </select>
+                        까지
+                    </div>
+                    <div class="clear"></div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <!-- // .gb_form_box -->
+
+    <div class="mt_20">
+        <div id="SignSection" class="survey_wrap">
+            <div style="font-weight:bold;font-size:12pt;">서명 첨부용 알리미입니다.</div>
+        </div>
+        <div class="survey_wrap ReplySectionPollArae">
+            <div id="ReplyItemDataContainer"></div>
+            <div class="survey_left">
+                <div class="inner_box">
+                    <div class="sub_survey_tit txt_bold">질문 목록</div>
+                    <div class="sub_survey_check mt_10">
+                        <input type="checkbox" class="img_check" id="IsReplyShowNum" name="IsReplyShowNum" value="true" checked=checked /><label for="IsReplyShowNum">문항 번호 표시</label>
+                    </div>
+                    <div class="box round border pd_a_10 mt_10">
+                        <div class="survey_set_head">
+                            <div class="fl">
+                                <button type="button" class="arrow_up" id="ItemUpButton"><span class="ico_asset_01 arrow_up">위로</span></button>
+                                <button type="button" class="arrow_down" id="ItemDownButton"><span class="ico_asset_01 arrow_down">아래로</span></button>
+                            </div>
+                            <div class="fr">
+                                <button type="button" class="btn_type wauto" id="ItemAddButton">추가</button>
+                                <button type="button" class="btn_type wauto" id="ItemDeleteButton">삭제</button>
+                                <button type="button" class="btn_type wauto" id="ItemCopyButton">복사</button>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="survey_set_wrap">
+                            <div class="survey_set_list">
+                                <ul id="ReplyItemList">
+                                    
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="survey_right">
+                <div class="inner_box" id="ReplyItemDetail">
+                    <div class="gb_form_box table">
+                        <ul>
+                            <li>
+                                <div class="key">
+                                    질문
+                                </div>
+                                <div class="value">
+                                    <input type="text" class="gb_input" id="Question" aria-label="질문" />
+                                </div>
+                            </li>
+                            <li>
+                                <div class="key">
+                                    질문에 대한<br />보충설명
+                                </div>
+                                <div class="value">
+                                    <textarea class="gb_input" id="Description" aria-label="질문에 대한 보충설명"></textarea>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- // .gb_form_box -->
+                    <div class="gb_form_box table mt_10">
+                        <ul>
+                            <li class="full_box">
+                                <div class="key">
+                                    <div class="fl mw150px">
+                                        회신 설정
+                                    </div>
+                                    <div class="fl">
+                                        <input type="radio" class="img_check" id="IsRequired1" name="IsRequired" value="true" /><label for="IsRequired1">회신 필수</label>
+                                        <span class="spacer l20"></span>
+                                        <input type="radio" class="img_check" id="IsRequired2" name="IsRequired" value="false" checked="checked" /><label for="IsRequired2">회신 선택</label>
+                                    </div>
+                                    <div class="clear"></div>
+                                </div>
+                            </li>
+                            <li class="full_box">
+                                <div class="value">
+                                    <div>유형 선택</div>
+                                    <span class="value_sub_opts pl_0">
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyType1" name="ReplyType" value="1" checked="checked" /><label for="ReplyType1">객관식(하나만 선택)</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyType2" name="ReplyType" value="2" /><label for="ReplyType2">객관식(여러개 선택)</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyType3" name="ReplyType" value="3" /><label for="ReplyType3">주관식</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyType5" name="ReplyType" value="5" /><label for="ReplyType5">날짜 선택</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyType4" name="ReplyType" value="4" /><label for="ReplyType4">서명</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyType6" name="ReplyType" value="6" /><label for="ReplyType6">설명글</label>
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+                            <li class="full_box" id="divReplyConditionTypeArea">
+                                <div class="value">
+                                    <div>표시 옵션</div>
+                                    <span class="value_sub_opts pl_0">
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyCondition1" name="ReplyCondition" value="1" checked="checked" /><label for="ReplyCondition1">조건 없음, 무조건 이 문항은 표시</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyCondition2" name="ReplyCondition" value="2" /><label for="ReplyCondition2">조건을 충족하는 경우 문항을 표시함</label>
+                                        </span>
+                                    </span>
+                                </div>
+                            </li>
+                            <li class="full_box" id="divReplyConditionArea">
+                                <div class="value">
+                                    <span class="value_sub_opts">
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyConditionType1" name="ReplyConditionType" value="1" checked="checked" /><label for="ReplyConditionType1">아래의 조건을 모두 충족하는 경우 이 문항을 표시</label>
+                                        </span>
+                                        <span>
+                                            <input type="radio" class="img_check" id="ReplyConditionType2" name="ReplyConditionType" value="2" /><label for="ReplyConditionType2">아래의 조건 중 하나라도 충족하는 경우 이 문항을 표시</label>
+                                        </span>
+                                        <span>
+                                            <input type="text" id="VIEW_CONDITION" name="VIEW_CONDITION" style="display:none;" aria-label="VIEW_CONDITION" />
+                                        </span>
+                                    </span>
+                                    <hr class="liner dashed mt_5" />
+                                    <div id="VIEW_CONDITION_CONTEXT">
+                                        <div>
+                                            <div class="mt_5">
+                                                <select class="gb_input w50per" name="VIEW_CONDITION_ITEMS">
+                                                    <option value="{0}">{1}</option>
+                                                    <option value="{0}">{2}</option>
+                                                </select>
+                                                문항에서
+                                            </div>
+                                            <div class="mt_5">
+                                                <select class="gb_input w50per" name="VIEW_CONDITION_OPTIONS">
+                                                    <option selected>보기 중 하나라도 선택</option>
+                                                </select>
+                                                보기가 선택되는 경우
+                                            </div>
+                                            <div class="mt_5 txt_right">
+                                                <button type="button" class="btn_type del wauto">삭제</button>
+                                                <button type="button" class="btn_type add wauto">추가</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- // .gb_form_box -->
+                    <div class="gb_form_box table mt_10">
+                        <ul>
+                            <li class="full_box">
+                                <div class="key">
+                                    <div class="fl mw150px">
+                                        보기 입력
+                                    </div>
+                                    <div class="fl">
+                                        <div id="ulUseCounts">
+                                            <input type="checkbox" class="img_check" id="useCount" onchange="clickReplyUseCountchk()" /><label for="useCount">정원</label>
+                                            <span class="spacer l20"></span>
+                                            <input type="checkbox" class="img_check" id="useCountWait" onchange="clickReplyUseCountWaitchk()" /><label for="useCountWait">예비</label>
+
+                                                <span class="spacer l20"></span>
+                                                <span id="ulUseEtcField">
+                                                    <input type="checkbox" class="img_check" id="UseEtcField" name="UseEtcField" value="true" /><label for="UseEtcField">기타의견</label>
+                                                </span>
+
+                                        </div>                                        
+                                        <div id="ulDateTypeField">
+                                            <input type="radio" class="img_check" id="DateIsSingle" name="DateSelectType" value="1" checked="checked" /><label for="DateIsSingle">단일선택</label>
+                                            <span class="spacer l20"></span>
+                                            <input type="radio" class="img_check" id="DateIsMulti" name="DateSelectType" value="2" /><label for="DateIsMulti">다중선택</label>
+                                            <span class="spacer l20"></span>
+                                            <input type="checkbox" class="img_check" id="DateDelWeekend" name="DateDelWeekend" value="true" /><label for="DateDelWeekend">주말제외</label>
+                                        </div>
+                                        <div class="mt_5" id="SelectionCountDiv">
+                                            최대 <input type="text" class="gb_input w80px" id="SelectionCount" maxlength="10"  oninput="checkNumber(this)" placeholder="무제한" aria-label="보기 선택 가능 갯수" /> 개의 보기 선택 가능
+                                            <span class="spacer l20 line_split_1024"></span>
+                                            최소 <input type="text" class="gb_input w80px" id="SelectionMinCount" maxlength="10"  oninput="checkNumber(this)" placeholder="무제한" aria-label="필수 보기 선택 갯수" /> 개의 보기는 반드시 선택
+                                        </div>
+                                    </div>
+                                    <div class="clear"></div>
+                                </div>
+                            </li>
+                            <li class="full_box" id="OptionsContainer">
+                                <div class="value">
+                                    <ul class="quest_list" id="ItemOptionsList">
+                                        <li class="itemOptions">
+                                            <div class="ques_t">${Num}.</div>
+                                            <div class="ques_c">
+                                                <input type="text" class="gb_input itemOptions" value="${Option}" />
+                                                <input type="hidden" class="gb_input IS_ETC" value="${IS_ETC}" />
+                                                <div class="mt_5">
+                                                    <div class="counttextfieldStyle1">
+                                                        정원 <input type="text" class="gb_input w80px count" placeholder="무제한" maxlength="7" value="${OptionCount}" />
+                                                        <span class="spacer l20 line_split_400"></span>
+                                                    </div>
+                                                    <div class="countwaittextfieldStyle1">
+                                                        예비 <input type="text" class="gb_input w80px countwait" placeholder="0" maxlength="7" value="${OptionsWaitCount}" />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                    
+                                    <div class="mt_5 txt_right">
+                                        <button type="button" class="btn_type del wauto closeBtn">삭제</button>
+                                        <button type="button" class="btn_type add wauto OptionAddButton">추가</button>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="full_box" id="InputContainer">
+                                <div class="value">
+                                    <div class="mt_5">
+                                        <div class="counttextfieldStyle1">
+                                            정원 <input type="text" class="gb_input w80px Inputcount" placeholder="무제한" maxlength="7" id="InputCount" aria-label="정원" />
+                                            <span class="spacer l20"></span>
+                                        </div>
+                                        <div class="countwaittextfieldStyle1">
+                                            예비 <input type="text" class="gb_input w80px Inputcountwait" placeholder="무제한" maxlength="7" id="InputCountWait" aria-label="예비" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="full_box" id="DateContainer">
+                                <div class="value">
+                                    <div>
+                                        시작일
+                                        <input type="text" class="gb_input date" id="DateStartSelect" name="DateStartSelect" aria-label="시작일" />
+                                        <a href="#" class="ico_cal"><em class="blind">달력</em></a>
+                                        <span class="spacer l20 line_split_400"></span>
+                                        종료일
+                                        <input type="text" class="gb_input date" id="DateEndSelect" name="DateEndSelect" aria-label="종료일" />
+                                        <a href="#" class="ico_cal"><em class="blind">달력</em></a>
+                                    </div>
+                                    <div class="mt_5">
+                                        <div class="counttextfieldStyle1">
+                                            정원 <input type="text" class="gb_input w80px DateCount" placeholder="무제한" maxlength="7" id="DateCount" aria-label="정원" />
+                                            <span class="spacer l20"></span>
+                                        </div>
+                                        <div class="countwaittextfieldStyle1">
+                                            예비 <input type="text" class="gb_input w80px Datecountwait" placeholder="무제한" maxlength="7" id="DateCountWait" aria-label="예비" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- // .gb_form_box -->
+                    
+                    <!-- // .gb_form_box -->
+                </div>
+            </div>
+        </div>
+        <!-- // .survey_wrap -->
+    </div>
+</div>
+
+                <input type="hidden" name="LetterDocType" id="LetterDocType" value="0" >
+                <div class="mt_20">
+                        <div class="sub_sms_check txt_bold">
+                            <input type="checkbox" class="img_check slide" id="UseSms" name="UseSms" value="true" ><label for="UseSms">문자로 알리기</label>
+                        </div>
+                        <div class="sub_sms_wrap mt_10">
+                            <div class="sms_left">
+                                <div class="inner_box">
+                                    <div>
+                                        수신 대상자의 휴대폰 번호로 문자메세지가 함께 발송됩니다.<br >
+                                        문자 내용이 80byte (영문 80자, 한글 40자)를 초과하면, 자동으로 LMS로 전송됩니다.<br >
+                                        <span class="txt_gray">(SMS 건당 1포인트, LMS 건당 3포인트 차감 됩니다.)</span>
+                                    </div>
+                                    <div class="mt_20">
+                                        <input type="checkbox" class="img_check" id="IsSmsPoll_Path" name="IsSmsPoll_Path" value="true" ><label for="IsSmsPoll_Path" class="txt_purple">본문내용 링크발송</label>
+                                        <div class="desc">사용자가 문자로 수신한 링크를 눌러 내용을 확인하거나 설문/투표에 참여할 수 있습니다.</div>
+                                    </div>
+                                    <div class="mt_10">
+                                        <input type="checkbox" class="img_check" id="IsSmsExceptApp" name="IsSmsExceptApp" value="1" onchange="changeIsSmsExceptApp(this)"
+                                               checked=checked >
+                                        <label for="IsSmsExceptApp" class="txt_purple">앱 설치자는 앱으로 보내기</label>
+                                        <div class="desc">앱 설치자에게는 문자대신 알리미로 발송되며 문자 포인트가 차감되지 않습니다.</div>
+                                    </div>
+                                    <div class="mt_10">
+                                        <input type="checkbox" class="img_check" id="AllowMemberNoneMember" name="AllowMemberNoneMember" value="true" onclick="clickAllowMemberNoneMember(this)" ><label for="AllowMemberNoneMember" class="txt_purple">알리미 미가입 명단에게 문자발송</label>
+                                        <div class="desc">명단에 가입된 회원이 없을 시 명단에 등록된 전화번호로 문자를 발송합니다.</div>
+                                    </div>
+                                    <div class="mt_20">
+                                        <label for="SmsPhone">발신자 번호</label>
+                                        <select class="gb_input" name="SmsPhone" id="SmsPhone" onchange="SelectionCallerPhone(this)">
+                                                <option value="0324606502" data-code="True" selected=selected >032-460-6502</option>
+                                                <option value="01000000011" data-code="True"  >010-0000-0011</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sms_right">
+                                <div class="inner_box">
+                                    <div class="sms_box">
+                                        <div class="tit">
+                                            <div class="fl"><label for="SmsMessage">문자 내용</label></div>
+                                            <div class="fr"><span class="txt_purple" id="SmsBytes">0</span> byte</div>
+                                            <div class="clear"></div>
+                                        </div>
+                                        <div class="con">
+                                            <textarea class="gb_input" placeholder="보내실 문자 내용을 입력하세요." id="SmsMessage" name="SmsMessage"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    <hr class="mt_20" >
+                    <div class="mt_20 sendalimi_form_btns">
+                        <div class="fl">
+                            <div>
+                                <button type="button" class="btn_type big" onclick="if (!confirm('작성하신 내용을 저장하지 않고 취소하시겠습니까?')) { return false; }; history.back();">취소</button>
+                            </div>
+                            <div>
+                                <button type="button" class="btn_type big" id="DocSaveButton">공유 문서로 저장</button>
+                            </div>
+                            
+                        </div>
+                        <div class="fr">
+                                                            <div>
+                                    <button type="button" class="btn_type big" id="PreviewButton">미리보기</button>
+                                </div>
+                                                            <div>
+                                    <button type="button" class="btn_type big" id="TempSaveButton">임시저장</button>
+                                </div>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                            <div class="mt_10 sendalimi_form_send_btns">
+                                <button type="button" class="btn_type big purple w100per btnSendAlimi" onclick="GetTargetMembers('DirectSend')">발송</button>
+                            </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<link rel="stylesheet" href="/Content/js/jstree/themes/ewut/style.min.css">
+<script src="/Content/js/jstree/jstree.min.js"></script>
+<script src="/Content/js/addrbook/addrbook_v2.js?temp=5"></script>
+<div id="AddrBookPopup" class="layer_wrap layer_addr_sel">
+    <div class="layer_top">
+        <div class="layer_title" id="AddrBookTitle">
+            주소록
+        </div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner">
+        <div class="addr_sel_wrap">
+            <div class="group_wrap">
+                <div class="inner_box">
+                    <div class="opt_head" id="AddrBookGroupSelect">
+                        회원그룹
+                    </div>
+                    <div class="opt_search" id="AddrBookCheckAllDiv">
+                        <input type="checkbox" class="img_check" id="AddrBookCheckAll"><label for="AddrBookCheckAll">전체선택</label>
+                    </div>
+                    <div class="result_box" id="AddrBookGroups">
+
+                    </div>
+                </div>
+            </div>
+            <div class="search_wrap">
+                <div class="inner_box">
+                    <div class="opt_head">
+                        <div class="fl">
+                            <input type="text" class="gb_input" placeholder="검색어 입력" id="AddrBookPopupSearchText" name="searchText" value="" aria-label="검색어 입력">
+                        </div>
+                        <div class="fr">
+                            <button type="button" class="btn_type" id="AddrBookPopupSearchBtn">검색</button>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="opt_search">
+                        <div class="fl">
+                            <input type="checkbox" class="img_check" id="AddrBookDetailCheckAll"><label for="AddrBookDetailCheckAll">전체선택</label>
+                        </div>
+                        <div class="fr">
+                            <select class="gb_input wauto" id="Addr_Book_Sort_Index" aria-label="정렬 방식 선택">
+                                <option value="1">회원이름 오름차순 정렬</option>
+                                <option value="0">회원이름 내림차순 정렬</option>
+                            </select>
+                        </div>
+                        <div class="clear"></div>
+                    </div>
+                    <div class="result_box">
+                        <ul id="AddrBookPopupSearchList"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="selected_wrap">
+                <div class="inner_box">
+                    <div class="border_box">
+                        <div class="opt_head">
+                            <div class="fl">
+                                <span class="ico_person"><em class="ico_asset_01 ico_person">수신대상</em></span>총 <span class="txt_purple" id="SelectedMemberCount">0</span>명 선택
+                            </div>
+                            <div class="fr">
+                                <a href="#" onclick="event.preventDefault()" id="AddrBookAllSelectedCancel" aria-label="선택된 모든 항목을 취소합니다.">전체 선택취소</a>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+                        <div class="result_box" style="position:relative">
+                            <ul id="Addr_Book_Selected_List" class="list">
+                                <!-- 선택된 수신대상 목록 -->
+                            </ul>
+                        </div>
+                    </div>
+                    <ul class="btn_type_table">
+                        <li><a href="#" class="btn_type big layer_close">취소</a></li>
+                        <li><a href="#" class="btn_type big purple" id="AddrBookPopupOkBtn">확인</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="layer_wrap sendalimi_layer_prev_alimi" id="lastNotiPopup">
+    <div class="layer_top">
+        <div class="layer_title">지난 알리미 가져오기</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기" ></a>
+    </div>
+    <div class="layer_inner data_list scroll" id="OldLettersList">
+
+    </div>
+    <div class="layer_bottom vc">
+        <a href="#" class="btn_type big layer_close">닫기</a>
+    </div>
+</div>
+
+
+
+<div class="layer_wrap sendalimi_layer_share_alimi" id="notiFormPopup">
+    <div class="layer_top">
+        <div class="layer_title">공유 문서함</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기" ></a>
+    </div>
+    <div class="layer_inner data_list scroll" id="DocListBody">
+
+    </div>
+    <div class="layer_bottom vc">
+        <a href="#" class="btn_type big layer_close">닫기</a>
+    </div>
+</div>
+
+<div class="layer_wrap sendalimi_layer_share_alimi_save" id="saveFormPopup">
+    <form id="DocSaveForm" name="DocSaveForm">
+        <input type="hidden" name="doc.Subject" id="doc_Subject" value="" >
+        <input type="hidden" name="doc.DocHtml" id="doc_DocHtml" value="" >
+        <input type="hidden" name="doc.LetterDocType" id="doc_LetterDocType" value="False" >
+        <input type="hidden" name="doc.MemberName" value="조창현(관리자,이름 : 조창현,분류 : 교직원,직무 : 교원,비고 : )" >
+        <div id="doc_ReplyItemDataContainer"></div>
+    </form>
+    <div class="layer_top">
+        <div class="layer_title">공유 문서로 저장</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기" ></a>
+    </div>
+    <div class="layer_inner">
+        <div class="data_view">
+            <div class="table_unit"><em class="require">*</em> 필수 항목 입니다.</div>
+            <table>
+                <colgroup>
+                    <col >
+                    <col >
+                </colgroup>
+                <tbody>
+                    <tr>
+                        <th scope="row"><label for="doc_Subject1">공유문서명 </label><em class="require">*</em></th>
+                        <td><input type="text" class="gb_input" id="doc_Subject1" name="doc.Subject1" value="" readonly="readonly" ></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="docMemberName">등록자 </label><em class="require">*</em></th>
+                        <td><input type="text" class="gb_input" name="doc.MemberName" id="docMemberName" value="조창현(관리자,이름 : 조창현,분류 : 교직원,직무 : 교원,비고 : )" readonly="readonly" ></td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="doc_LetterDocType1">공개설정 <em class="require">*</em></label></th>
+                        <td>
+                            <select class="gb_input" id="doc_LetterDocType1">
+                                <option  value="11">구월중학교 공유함에 저장</option>
+                                <option  value="12">e알리미 사용기관 전체공유함에 저장</option>
+                            </select>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="layer_bottom">
+        <ul class="btn_type_table">
+            <li><button type="button" class="btn_type big layer_close">닫기</button></li>
+            <li><button type="button" class="btn_type big purple" onclick="DocSavePost();">저장</button></li>
+        </ul>
+    </div>
+</div>
+<div class="layer_wrap advice_layeradddocfile" id="layerAddDocFile">
+    <div class="layer_top">
+        <div class="layer_title">서류/신청서 첨부</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기" ></a>
+    </div>
+    <div class="layer_inner">
+        <div class="folder_lists">
+
+        </div>
+    </div>
+    <div class="layer_bottom txt_right">
+
+    </div>
+</div>
+<div class="layer_wrap advice_layeradddoc" id="layerAddConsultFile">
+    <div class="layer_top">
+        <div class="layer_title">상담주간 첨부</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기" ></a>
+    </div>
+    <div class="layer_inner">
+        <div class="advice_manage_btns txt_right">
+            <button type="button" class="btn_type" onclick="location.href='/Schedule/Consult_List'">상담주간 관리</button>
+            <button type="button" class="btn_type purple" onclick="showScheduleConsultWrite(0, false)">새 상담 주간 등록</button>
+        </div>
+        <div class="advice_wrap">
+
+        </div>
+        <!-- // .advice_wrap end -->
+    </div>
+</div>
+<script>
+    function dext_editor_loaded_event() {
+        var html_source = '';
+        //에디터 디자인 영역에 html 소스를 넣어줍니다.
+        if(html_source != ""){
+            DEXT5.setBodyValueEx(html_source);
+        }
+        else{
+            DEXT5.setBodyValueEx("");
+        }
+    }
+</script>
+                </div>
+                
+                <div class="copyright notranslate">
+                    <div>
+                        COPYRIGHT ⓒ <strong>E-WUT.COM</strong> ALL RIGHTS RESERVED.
+                    </div>
+                    <div class="copyright_link">
+                        <a href="#" onclick="clicklayerPrivacy(this)"><strong>개인정보처리방침</strong></a>
+                        <a href="#" onclick="clicklayerAgreement(this)">이용약관</a>
+                        <a href="#" onclick="clicklayerCompany(this)">회사소개</a>
+                        <a href="#" onclick="clicklayerOSS(this)">오픈소스 라이선스</a>
+                        <span class="cleanspam">
+                            <!-- 2025-01-04 -->
+                            <img style="width:16px; vertical-align: middle;" src="/Content/images/smssendcert.png" alt="대량문자 전송자격인증 마크">                            
+                            <span>대량문자 전송자격인증</span>
+                        </span>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- // .contents_wrap -->
+    </div>
+    <div class="layer_wrap notranslate" id="privateInputPassword">
+        <div class="layer_top">
+            <a href="javascript:;" class="layer_close noAnimate"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+        </div>
+        <div class="layer_inner">
+            <div class="view_wrap gb_lr">
+                <input type="hidden" id="callType" value="isPrivateShow">
+                <div class="gb_lr" style="padding: 15px 0;">
+                    <div style="padding: 10px 0; font-size: 1em; font-weight: 700;">
+                        비밀번호 입력
+                    </div>
+                    <div class="join_form_content">
+                        <ul>
+                            <li style="display: table; width: 100%; margin-top: 5px;">
+                                <div style="width: 90px; font-size: 0.875em; font-weight: 700; color: #677dd0; display: table-cell; vertical-align: middle; "><label for="privateInputPW">비밀번호</label></div>
+                                <div style="display: table-cell; vertical-align: middle;"><input style="width: 100%; height: 40px; padding: 0 30px 0 10px; border: 1px solid #dcdcdc; box-sizing: border-box;" type="password" id="privateInputPW" name="pw" value="" placeholder="비밀번호를 입력해 주세요." onkeypress="EnterKeyAndGo(event, $('#inputPasswordSubmitBtn'))"></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- // .join_form_box end -->
+            </div>
+            <!-- // .view_wrap end -->
+
+            <div class="view_wrap gb_lr">
+                <div class="gb_lr" style="padding: 10px 0;">
+                    <ul class="btn_type_table layer_btn">
+                        <li><button type="button" id="inputPasswordSubmitBtn" class="btn_type big purple save">확인</button></li>
+                    </ul>
+                    <div style="margin-top: 15px; color: #c8c8c8; font-size: 0.750em; font-weight: 700;">
+                        비밀번호가 기억나지 않으시면 우측 상단 톱니바퀴 모양을 눌러 <span class="txt_pink">로그아웃 후</span> 로그인 화면 우측 아래 <span class="txt_pink">비밀번호 찾기</span>를 이용해주세요.
+                    </div>
+                </div>
+                <!-- // .join_btn_box end -->
+            </div>
+            <!-- // .view_wrap end -->
+        </div>
+    </div>
+    
+<div class="share_wrap notranslate">
+    <div class="share_box">
+        <div class="share_title">전달하기</div>
+        <ul>
+            <li class="share_kakao"><a href="#"><span class="share_icon kakao">카카오</span>카카오톡<br>공유</a></li>
+            <li class="share_mail"><a href="#"><span class="share_icon email">이메일</span>이메일<br>보내기</a></li>
+            <li class="share_band"><a href="#"><span class="share_icon band">밴드</span>밴드로<br>보내기</a></li>
+            <li class="share_urlcopy share_urlCopy"><a href="#"><span class="share_icon link">링크</span>링크 주소<br>복사</a></li>
+        </ul>
+        <!--input type="text" class="gb_input" id="share_urlAdress" value="" aria-label="복사된 링크주소" style="display:none;"-->
+        <input type="text" class="gb_input" id="share_urlAdress" value="" aria-label="복사된 링크주소" style="position:absolute;top:0;left:0;width:1px;height:1px;margin:0;padding:0;border:0;">
+        <a class="share_close layer_close" href="#">취소</a>
+    </div>
+</div>
+<!-- // .new_wrap end -->
+<div class="bottom_fixed_docker notranslate">
+    <div class="bottom_fixed_docker_wrap" style="padding-bottom:0px;">
+        <ul>
+            <li><a href="#" onClick="event.preventDefault(); history.back()">이전</a></li>
+            <li><a href="/">홈</a></li>
+            <li><a href="#" onClick="event.preventDefault(); top.location='javascript:location.reload()'">새로고침</a></li>
+        </ul>
+    </div>
+</div>
+<script>
+
+</script>
+
+<div class="layer_pop_mask notranslate" style="height:100em;"></div>
+<div class="layer_wrap notranslate" id="layerCompany">
+    <div class="layer_top">
+        <div class="layer_title" onclick="titleClickEvnt()" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') titleClickEvnt();">이웃닷컴</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner"></div>
+    <div class="layer_bottom">
+        <ul class="btn_type_table">
+            <li><button type="button" class="btn_type big layer_close">닫기</button></li>
+        </ul>
+    </div>
+</div>
+<div class="layer_wrap notranslate" id="layerPrivacy">
+    <div class="layer_top">
+        <div class="layer_title">개인정보 처리방침</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner"></div>
+    <div class="layer_bottom">
+        <ul class="btn_type_table">
+            <li><button type="button" class="btn_type big layer_close">닫기</button></li>
+        </ul>
+    </div>
+</div>
+<div class="layer_wrap notranslate" id="layerPrivacyOrgList">
+    <div class="layer_top">
+        <div class="layer_title">개인정보 제3자 제공 기관 목록</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner"></div>
+    <div class="layer_bottom">
+        <ul class="btn_type_table">
+            <li><button type="button" class="btn_type big layer_close">닫기</button></li>
+        </ul>
+    </div>
+</div>
+<div class="layer_wrap notranslate" id="layerAgreement">
+    <div class="layer_top">
+        <div class="layer_title">이용약관</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner"></div>
+    <div class="layer_bottom">
+        <ul class="btn_type_table">
+            <li><button type="button" class="btn_type big layer_close">닫기</button></li>
+        </ul>
+    </div>
+</div>
+<div class="layer_wrap notranslate" id="layerPrivateSummaryoption">
+    <div class="layer_top">
+        <div class="layer_title">이용약관</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner"></div>
+    <div class="layer_bottom">
+        <ul class="btn_type_table">
+            <li><button type="button" class="btn_type big layer_close">닫기</button></li>
+        </ul>
+    </div>
+</div>
+<div class="layer_wrap notranslate" id="layerServerChangeCode">
+    <div class="layer_top">
+        <div class="layer_title">인증번호입력</div>
+        <div class="layer_title" style="position: absolute;right: 30px;top: -5px;width: 40px;height: 30px;" onclick="managerServerChange()" role="button" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') managerServerChange();"></div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner">
+        <input type="text" class="gb_input" id="ServerChangeCode" value="" placeholder="인증번호를 입력해주세요." aria-label="인증번호를 입력해주세요.">
+    </div>
+    <div class="layer_bottom">
+        <ul class="btn_type_table">
+            <li><button type="button" class="btn_type big layer_close">취소</button></li>
+            <li><button type="button" class="btn_type big purple" onclick="checkServerChangeCode()">인증하기</button></li>
+        </ul>
+    </div>
+</div>
+
+<div id="layerChating" class="notranslate" style="width:100%;height:100%;position:fixed;top:0px;left:0px;background-color:white;z-index:100000;display:none;">
+    <iframe style="width:100%;height:100%;background-color:white;opacity:1;"></iframe>
+</div>
+
+<div id="divPopupModule" class="notranslate"></div>
+<script>
+    function ShowPopupModule() {
+        $('[id^="notice_popup_layer_main"]').each(function (i, e) {
+            if (getCookie(e.id) != 'y') {
+                $(e).show();
+                $(e).center({ position: 'absolute', top: true, left: true });
+                $(e).find('.layer_close').bind('click', function () {
+                    event.preventDefault();
+                    $(e).hide();
+                });
+                $(e).find('.ClosePopupModule').bind('click', function () {
+                    event.preventDefault();
+                    $(e).hide();
+                    setCookie(e.id, 'y', $(e).find('select[name="ClosePopupModuleDay"]').val(), '/');
+                });
+            }
+        });
+
+    }
+    $(document).ready(function () {
+        ajaxHtml('/Common/PopupModule', function (html) {
+            $('#divPopupModule').append(html);
+            ShowPopupModule();
+        });
+    });
+    var agentString = navigator.userAgent;
+    var matchedIOSMobile = new RegExp('iphone|ipad|ios', 'ig');
+    if (matchedIOSMobile.test(agentString)) {
+        $('body').addClass('has_bottom_fixed_docker');
+    } else {
+        $('body').removeClass('has_bottom_fixed_docker');
+    }
+</script>
+
+<!-- Google Tag Manager -->
+<script>
+    (function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+            'gtm.start':
+                new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+                'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-W5Z859NG');</script>
+<!-- End Google Tag Manager -->
+
+<script src="/Content/js/Exceldown/confirmView.js?temp=1"></script>
+<div class="layer_wrap excelDownConfirmView notranslate">
+    <div class="layer_top">
+        <div class="layer_title">파일 다운로드 사유 입력</div>
+        <a href="#" class="layer_close"><img src="/Content/images/asset/layer_close.png" alt="닫기"></a>
+    </div>
+    <div class="layer_inner">
+        <div class="layer_desc">
+            개인정보가 포함된 파일을 다운받으시려면 사유를 입력하셔야 합니다.
+            아래 입력창에 파일 다운로드 사유를 입력 해 주세요.(최대 100byte)
+        </div>
+        <div class="data_view">
+            <input type="text" class="gb_input" name="comment" id="comment" placeholder="사유를 입력해주세요." aria-label="사유를 입력해주세요.">
+        </div>
+        <div class="layer_bottom">
+            <ul class="btn_type_table">
+                <li><button type="button" class="btn_type big layer_close">닫기</button></li>
+                <li><button type="button" class="btn_type big purple" name="callDownload" id="callDownload">저장</button></li>
+            </ul>
+        </div>
+    </div>
+</div>
+<!--스크린리더에서 읽어 주는 부분-->
+<div id="screenreaderNoti" aria-live="polite" class="screenreader-only"></div> 
+</body>
+</html>

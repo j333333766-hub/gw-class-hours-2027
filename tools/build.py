@@ -141,7 +141,7 @@ if os.path.exists(cpath):
         if r[4] and r[6]: CH.append([r[0], r[1], r[2], r[4].replace('-', ''), r[5], int(r[6]), r[7], r[8], r[9], r[11]])
 CPLAN = {g: {n: plans[g][1][n] for n in plans[g][0] if plans[g][2][n] in ('창체', '자유학기')} for g in '123'}
 idx = open(D('index.html'), encoding='utf-8').read()
-for k, v in (('__NAMES__', NAMES), ('__TT__', TT), ('__CH__', CH), ('__CPLAN__', CPLAN), ('__CAL__', SET), ('__SISU__', json.load(open(D('data', 'sisu.json'), encoding='utf-8')) if os.path.exists(D('data', 'sisu.json')) else None), ('__PLAN27__', json.load(open(D('data', 'plan_2027.json'), encoding='utf-8'))), ('__LINKS__', json.load(open(D('data', 'links.json'), encoding='utf-8')) if os.path.exists(D('data', 'links.json')) else None)):
+for k, v in (('__NAMES__', NAMES), ('__TT__', TT), ('__CH__', CH), ('__CPLAN__', CPLAN), ('__CAL__', SET), ('__SISU__', json.load(open(D('data', 'sisu.json'), encoding='utf-8')) if os.path.exists(D('data', 'sisu.json')) else None), ('__PLAN27__', json.load(open(D('data', 'plan_2027.json'), encoding='utf-8'))), ('__LINKS__', json.load(open(D('data', 'links.json'), encoding='utf-8')) if os.path.exists(D('data', 'links.json')) else None), ('__GUIDE__', json.load(open(D('data', 'guide.json'), encoding='utf-8')) if os.path.exists(D('data', 'guide.json')) else None)):
     idx = idx.replace(k, json.dumps(v, ensure_ascii=False, separators=(',', ':')))
 open(D('index.html'), 'w', encoding='utf-8').write(idx)
 # 예전 주소(chang.html)는 합친 페이지의 창체 탭으로 보냄

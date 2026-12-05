@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>인치 - 밀리미터 변환기</title>
+    <style>
+        body {
+            font-family: 'Malgun Gothic', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+        }
+        .converter-box {
+            background-color: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        input[type="number"] {
+            padding: 12px;
+            font-size: 16px;
+            width: 180px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="number"]:focus {
+            border-color: #007BFF;
+        }
+        .result {
+            font-size: 24px;
+            font-weight: bold;
+            color: #007BFF;
+            background-color: #e9f2ff;
+            padding: 15px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="converter-box">
+    <h2>인치 ➔ mm 변환기</h2>
+    <input type="number" id="inchInput" placeholder="인치(inch) 입력" step="any">
+    <div class="result">
+        <span id="mmOutput">0</span> mm
+    </div>
+</div>
+
+<script>
+    const inchInput = document.getElementById('inchInput');
+    const mmOutput = document.getElementById('mmOutput');
+
+    // 입력창에 값을 입력할 때마다 실시간으로 작동하는 함수
+    inchInput.addEventListener('input', function() {
+        const inchValue = parseFloat(this.value);
+        
+        // 입력값이 정상적인 숫자인 경우 계산 (1인치 = 25.4mm)
+        if (!isNaN(inchValue)) {
+            const mmValue = inchValue * 25.4;
+            
+            // 소수점 아래 자리가 너무 길어지는 것을 방지 (예: 소수점 4자리까지만 표시)
+            // Number.isInteger를 사용하여 정수일 경우 소수점을 표시하지 않음
+            mmOutput.textContent = Number.isInteger(mmValue) ? mmValue : mmValue.toFixed(4).replace(/\.?0+$/, ''); 
+        } else {
+            // 입력값이 없거나 숫자가 아니면 0으로 표시
+            mmOutput.textContent = '0';
+        }
+    });
+</script>
+
+</body>
+</html>
