@@ -307,12 +307,29 @@ header .tabs a.pt:before{content:"🔒";font-size:11px;margin-right:4px}
 .au td select{width:auto;padding:5px 8px}
 .au tr.wait{background:#fffbeb}
 .au .msg{margin-top:10px;font-size:13.5px;color:#b91c1c}.au .msg.ok{color:#047857}
+/* 머리말 한 줄(넓은 화면): 제목 · 탭(남는 너비, 넘치면 옆으로 밀기) · 로그인·동기화 */
+@media (min-width:901px){
+ header{flex-wrap:nowrap;gap:14px;padding:8px 18px}
+ header h1{flex:none;font-size:17px}
+ header .tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+ header .tabs::-webkit-scrollbar{display:none}
+ header .tabs a{padding:7px 11px;font-size:14px;flex:none}
+ header .hright{flex:none;margin-left:0;gap:8px}
+ header .hright .meta,#syncMsg:empty{display:none}
+ .sync{padding:6px 10px}
+ #authBox .who{max-width:90px;overflow:hidden;text-overflow:ellipsis}
+ #authBox button{padding:5px 11px;font-size:12.5px}
+}
+@media (min-width:901px) and (max-width:1280px){header h1 .htxt{display:none}}
+@media (min-width:901px) and (max-width:1600px){body.authed header h1 .htxt{display:none}}
+header h1{cursor:pointer}
+
 
 </style>
 </head>
 <body>
 <header>
-  <h1><svg class="school-logo" data-school-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205 1205" role="img" aria-label="구월중학교 교표"><title>구월중학교 교표</title><g transform="translate(-2200 -896)"><path d="M2200 1498.5C2200 1165.75 2469.75 896 2802.5 896 3135.25 896 3405 1165.75 3405 1498.5 3405 1831.25 3135.25 2101 2802.5 2101 2469.75 2101 2200 1831.25 2200 1498.5Z" fill="#EFD311" fill-rule="evenodd"/><path d="M2450.9 1499C2580.99 1499 2698.77 1551.69 2784.03 1636.87L2805.09 1660.02 2826.15 1636.87C2911.41 1551.69 3029.19 1499 3159.28 1499 3240.59 1499 3317.09 1519.58 3383.84 1555.81L3401 1566.23 3392.77 1620.14C3336.56 1894.57 3093.54 2101 2802.26 2101 2510.98 2101 2267.96 1894.57 2211.75 1620.14L2204 1569.37 2226.34 1555.81C2293.09 1519.58 2369.59 1499 2450.9 1499Z" fill="#3752A4" fill-rule="evenodd"/><path d="M2929.77 1204.2 2929.77 1245.08 3047.1 1245.08 3047.1 1204.2ZM2929.77 1134.48 2929.77 1175.36 3047.1 1175.36 3047.1 1134.48ZM2578.45 1071 2617.35 1071 2617.35 1105.65 2696.39 1105.65 2735.29 1105.65 2736.38 1105.65 2736.38 1134.48 2735.29 1134.48 2735.29 1307.49C2735.29 1339.34 2770.12 1365.16 2813.08 1365.16 2856.04 1365.16 2890.87 1339.34 2890.87 1307.49L2890.87 1105.65 2891.52 1105.65 2929.77 1105.65 3047.1 1105.65 3086 1105.65 3086 1134.48 3086 1175.36 3086 1204.2 3086 1245.08 3086 1273.91 3086 1394 3047.1 1394 3047.1 1273.91 2929.77 1273.91 2929.77 1307.49C2929.77 1355.27 2877.53 1394 2813.08 1394 2748.64 1394 2696.39 1355.27 2696.39 1307.49L2696.39 1134.48 2617.35 1134.48 2617.35 1290.49C2617.35 1335.95 2577.35 1373.88 2524.18 1382.65L2503.53 1384.33 2503.53 1352.97 2516.34 1351.93C2551.79 1346.08 2578.45 1320.8 2578.45 1290.49L2578.45 1134.48 2503 1134.48 2503 1105.65 2578.45 1105.65Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M2827.57 1745.18 2827.57 1936.01 2843.55 1934.44C2931.52 1917.9 3000.95 1849.25 3018.71 1761.93L3020.38 1745.18ZM2584.69 1745.18 2587.27 1766.44C2606.85 1853.37 2677.7 1920.55 2766 1935.25L2783.88 1936.63 2783.88 1745.18ZM3143.05 1487.09C3204.17 1485.91 3266.09 1496.32 3325.54 1519.15 3349.31 1528.28 3372.05 1539.15 3393.64 1551.59L3402 1557.31 3401.84 1560.44 3395.88 1599.45 3374.45 1584.8C3354.59 1573.36 3333.65 1563.35 3311.77 1554.94 3158.55 1496.1 2987.42 1526.89 2864.97 1630.6L2827.57 1667.66 2827.57 1701.52 3099.06 1701.52 3099.06 1745.18 3060.91 1745.18 3058.42 1770.03C3037.4 1873.39 2955.22 1954.65 2851.09 1974.23L2827.57 1976.54 2827.57 2099.73 2802.32 2101 2783.88 2100.07 2783.88 1977.08 2759.29 1975.19C2654.77 1957.79 2570.91 1878.27 2547.73 1775.37L2544.07 1745.18 2505.94 1745.18 2505.94 1701.52 2783.88 1701.52 2783.88 1667.88 2749.45 1633.13C2627.44 1527.94 2455.75 1495.83 2301.64 1554.2 2279.62 1562.53 2258.56 1572.49 2238.57 1583.9L2209.4 1603.68 2203 1561.81 2219.52 1550.61C2241.24 1538.21 2264.12 1527.4 2288.03 1518.34 2455.45 1454.94 2641.97 1489.82 2774.51 1604.09L2805.21 1635.07 2822.67 1616.9C2910.78 1534.61 3025.41 1489.37 3143.05 1487.09Z" fill="#FFFFFF" fill-rule="evenodd"/></g></svg>구월중학교 교직원 홈</h1>
+  <h1 onclick="location.hash='#home'" title="홈으로"><svg class="school-logo" data-school-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205 1205" role="img" aria-label="구월중학교 교표"><title>구월중학교 교표</title><g transform="translate(-2200 -896)"><path d="M2200 1498.5C2200 1165.75 2469.75 896 2802.5 896 3135.25 896 3405 1165.75 3405 1498.5 3405 1831.25 3135.25 2101 2802.5 2101 2469.75 2101 2200 1831.25 2200 1498.5Z" fill="#EFD311" fill-rule="evenodd"/><path d="M2450.9 1499C2580.99 1499 2698.77 1551.69 2784.03 1636.87L2805.09 1660.02 2826.15 1636.87C2911.41 1551.69 3029.19 1499 3159.28 1499 3240.59 1499 3317.09 1519.58 3383.84 1555.81L3401 1566.23 3392.77 1620.14C3336.56 1894.57 3093.54 2101 2802.26 2101 2510.98 2101 2267.96 1894.57 2211.75 1620.14L2204 1569.37 2226.34 1555.81C2293.09 1519.58 2369.59 1499 2450.9 1499Z" fill="#3752A4" fill-rule="evenodd"/><path d="M2929.77 1204.2 2929.77 1245.08 3047.1 1245.08 3047.1 1204.2ZM2929.77 1134.48 2929.77 1175.36 3047.1 1175.36 3047.1 1134.48ZM2578.45 1071 2617.35 1071 2617.35 1105.65 2696.39 1105.65 2735.29 1105.65 2736.38 1105.65 2736.38 1134.48 2735.29 1134.48 2735.29 1307.49C2735.29 1339.34 2770.12 1365.16 2813.08 1365.16 2856.04 1365.16 2890.87 1339.34 2890.87 1307.49L2890.87 1105.65 2891.52 1105.65 2929.77 1105.65 3047.1 1105.65 3086 1105.65 3086 1134.48 3086 1175.36 3086 1204.2 3086 1245.08 3086 1273.91 3086 1394 3047.1 1394 3047.1 1273.91 2929.77 1273.91 2929.77 1307.49C2929.77 1355.27 2877.53 1394 2813.08 1394 2748.64 1394 2696.39 1355.27 2696.39 1307.49L2696.39 1134.48 2617.35 1134.48 2617.35 1290.49C2617.35 1335.95 2577.35 1373.88 2524.18 1382.65L2503.53 1384.33 2503.53 1352.97 2516.34 1351.93C2551.79 1346.08 2578.45 1320.8 2578.45 1290.49L2578.45 1134.48 2503 1134.48 2503 1105.65 2578.45 1105.65Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M2827.57 1745.18 2827.57 1936.01 2843.55 1934.44C2931.52 1917.9 3000.95 1849.25 3018.71 1761.93L3020.38 1745.18ZM2584.69 1745.18 2587.27 1766.44C2606.85 1853.37 2677.7 1920.55 2766 1935.25L2783.88 1936.63 2783.88 1745.18ZM3143.05 1487.09C3204.17 1485.91 3266.09 1496.32 3325.54 1519.15 3349.31 1528.28 3372.05 1539.15 3393.64 1551.59L3402 1557.31 3401.84 1560.44 3395.88 1599.45 3374.45 1584.8C3354.59 1573.36 3333.65 1563.35 3311.77 1554.94 3158.55 1496.1 2987.42 1526.89 2864.97 1630.6L2827.57 1667.66 2827.57 1701.52 3099.06 1701.52 3099.06 1745.18 3060.91 1745.18 3058.42 1770.03C3037.4 1873.39 2955.22 1954.65 2851.09 1974.23L2827.57 1976.54 2827.57 2099.73 2802.32 2101 2783.88 2100.07 2783.88 1977.08 2759.29 1975.19C2654.77 1957.79 2570.91 1878.27 2547.73 1775.37L2544.07 1745.18 2505.94 1745.18 2505.94 1701.52 2783.88 1701.52 2783.88 1667.88 2749.45 1633.13C2627.44 1527.94 2455.75 1495.83 2301.64 1554.2 2279.62 1562.53 2258.56 1572.49 2238.57 1583.9L2209.4 1603.68 2203 1561.81 2219.52 1550.61C2241.24 1538.21 2264.12 1527.4 2288.03 1518.34 2455.45 1454.94 2641.97 1489.82 2774.51 1604.09L2805.21 1635.07 2822.67 1616.9C2910.78 1534.61 3025.41 1489.37 3143.05 1487.09Z" fill="#FFFFFF" fill-rule="evenodd"/></g></svg><span class="htxt">구월중학교 교직원 홈</span></h1>
   <nav class="tabs"><a href="#home" id="tabH">홈</a><a href="#guide" id="tabG">안내</a><a href="#cal" id="tabC">학사일정</a><a href="#chang" id="tabB">창체 활동</a><a href="#cur" id="tabD">교육과정</a><a href="#sisu" id="tabE">수업시수표</a><a href="#hours" id="tabA">학급별 교과 시수</a></nav>
   <div class="hright"><span class="meta"><span id="meta"></span><span id="ch_meta"></span></span><span id="authBox"></span><span id="syncMsg"></span><button class="sync" id="syncBtn" title="나이스 시간표를 다시 받아 이 페이지를 새로 만듭니다(2~3분)">⟳ 동기화</button></div>
 </header>
@@ -1098,7 +1115,7 @@ let ME=null, USER=null, ADM=null;
 const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 async function call(action,extra){const idToken=await USER.getIdToken();
   const r=await fetch(CALURL,{method:'POST',body:JSON.stringify({action,idToken,...(extra||{})})});return r.json()}
-function drawBox(){
+function drawBox(){document.body.classList.toggle('authed',!!USER);
   if(!USER){box.innerHTML='<button id="loginBtn" title="구글 계정으로 로그인하면 맡은 업무 메뉴가 더 보입니다">🔑 로그인</button>';
     document.getElementById('loginBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')alert('로그인하지 못했습니다: '+e.message)});return}
   const nm=(ME&&ME.name)||USER.displayName||USER.email;
@@ -1155,6 +1172,7 @@ async function loadMe(){try{const j=await call('auth_me');if(!j.ok)throw new Err
 onAuthStateChanged(auth,u=>{USER=u;ME=null;ADM=null;drawBox();
   if(u)loadMe();else window.drawAuth()});
 drawBox();window.drawAuth();
+{const sb=document.getElementById('syncBtn'),base=sb.title,mt=()=>{const t=[document.getElementById('meta'),document.getElementById('ch_meta')].map(x=>x&&x.textContent.trim()).filter(Boolean).join(' ');sb.title=(t?t+String.fromCharCode(10):"")+base};mt();['meta','ch_meta'].forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(mt).observe(el,{childList:true,characterData:true,subtree:true})})}
 </script>
 </body>
 </html>
