@@ -115,7 +115,7 @@ table{border-collapse:collapse}
     <div class="gw" id="gw"></div>
     <div id="exWrap" hidden><div class="exsum" id="exSum"></div><div id="ex"></div></div>
     <div class="legend" id="legend"></div>
-    <p class="help" id="helpAll"><b>기호</b> 1 교과 · 시 정기시험(교과에 포함) · 자 자율·자치 · 동 동아리(스 스포츠클럽 포함) · 진 진로(봉 봉사 포함) · 진A·진B·주A·주B 자유학기 · - 수업 없음(단축 등) · <b>월3</b>처럼 적으면 시간표 교체(그 칸은 월3 자리 교과로 셈)<br>
+    <p class="help" id="helpAll"><b>기호</b> 1 교과 · 시 정기시험(교과에 포함) · 자 자율·자치 · 동 동아리(스 스포츠클럽 포함) · 진 진로(봉 봉사 포함) · 주 자유학기 주제선택 · 진A·진B·주A·주B 자유학기 · - 수업 없음(단축 등) · <b>월3</b>처럼 적으면 시간표 교체(그 칸은 월3 자리 교과로 셈)<br>
     세 학년이 같으면 기호 하나, 다르면 1·2·3학년 순으로 붙여 씀(<b>1동1</b>), 두 글자 넘는 기호가 섞이면 가운뎃점(<b>진B·1·1</b>).<br>
     <span id="helpEdit"><b>고치기</b> 칸을 누르고 바로 입력 → Enter(아래로)·Tab(오른쪽) · 화살표로 이동 · Delete로 지우기 · 엑셀에서 복사한 칸을 Ctrl+V로 붙여 넣기. 고친 칸은 몇 초 안에 시트에 저장됩니다(주황 밑줄 = 저장 대기). 고친 기록은 시트 「수업시수표 변경기록」 탭.</span><span id="helpRo">수업계·교무기획부장은 오른쪽 위 「🔑 로그인」 뒤 이 표에서 바로 고칠 수 있습니다.</span></p>
   </div>
@@ -138,7 +138,7 @@ const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const W='월화수목금';
 const DATECOL=c=>c>=1&&(c-1)%8===0;                 // 0부터: 1,9,17,25,33 = 일 칸
 const slotOf=c=>({d:Math.floor((c-1)/8),p:(c-1)%8}); // c≥2, p 1~7
-const ONE=['1','시','자','동','진','봉','스','-'];
+const ONE=['1','시','자','동','진','봉','스','주','-'];
 const MULTI=['진A','진B','주A','주B'];
 const SWAP=/^([월화수목금])([1-7])$/;
 // 칸 기호 → 1·2·3학년 기호(틀리면 null)
@@ -148,7 +148,7 @@ function parse(v){v=String(v||'').trim(); if(v==='')return ['','',''];
   const ch=[...v]; if(ch.length===3&&ch.every(x=>ONE.includes(x)))return ch;
   return null}
 function ok1(x){return x===''||ONE.includes(x)||MULTI.includes(x)||SWAP.test(x)}
-function cat(x){if(x==='1'||x==='시'||SWAP.test(x))return 'gy';if(x==='자')return 'ja';if(x==='동'||x==='스')return 'dong';if(x==='진'||x==='봉')return 'jin';if(MULTI.includes(x))return 'free';return ''}
+function cat(x){if(x==='1'||x==='시'||SWAP.test(x))return 'gy';if(x==='자')return 'ja';if(x==='동'||x==='스')return 'dong';if(x==='진'||x==='봉')return 'jin';if(MULTI.includes(x)||x==='주')return 'free';return ''}
 function kcls(v){const a=parse(v); if(!a)return 'bad'; if(a.every(x=>x===''))return '';
   if(a[0]===a[1]&&a[1]===a[2]){const x=a[0];return x==='1'?'k1':x==='시'?'ksi':x==='-'?'kdash':SWAP.test(x)?'kswap':{ja:'kja',dong:'kdong',jin:'kjin',free:'kfree'}[cat(x)]||''}
   return 'kmix'}
@@ -200,7 +200,7 @@ let VIEW='grid';
 function setView(v){VIEW=v;$('vt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('gw').hidden=v!=='grid';$('gridTools').hidden=v!=='grid';$('exWrap').hidden=v!=='ex';$('exTools').hidden=v!=='ex';
   if(v==='ex')drawEx();else mark()}
-const LEG=[['k1','1 교과'],['ksi','시 정기시험'],['kja','자'],['kdong','동·스'],['kjin','진·봉'],['kfree','자유학기'],['kswap','시간표 교체'],['kdash','- 수업 없음'],['kmix','학년마다 다름']];
+const LEG=[['k1','1 교과'],['ksi','시 정기시험'],['kja','자'],['kdong','동·스'],['kjin','진·봉'],['kfree','주·자유학기'],['kswap','시간표 교체'],['kdash','- 수업 없음'],['kmix','학년마다 다름']];
 function td(r,c){return $('gw').querySelector(`td[data-r="${r}"][data-c="${c}"]`)}
 function mark(){$('gw').querySelectorAll('td.sel').forEach(x=>x.classList.remove('sel'));const t=td(SR,SC);if(t){t.classList.add('sel');t.scrollIntoView({block:'nearest',inline:'nearest'})}}
 function move(dr,dc){let r=SR+dr,c=SC+dc;while(c>1&&c<41&&DATECOL(c))c+=dc||1;
