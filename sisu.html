@@ -50,6 +50,7 @@ table{border-collapse:collapse}
 .t td,.t th{border:1px solid var(--line);padding:5px 9px;text-align:center;font-size:13px;white-space:nowrap}
 .t th{background:#f5f7fc;font-weight:700}
 .t td.big{font-weight:800;font-size:14px}
+.t td.low{background:#fee2e2;color:#b91c1c;font-weight:800}.t td.ok{color:#047857;font-weight:800}.t td.over{background:#fef3c7;color:#92400e;font-weight:800}
 .slot{overflow-x:auto}
 .slot td,.slot th{padding:4px 5px;font-size:12.5px}
 .slot td.low{background:#fee2e2;color:#b91c1c;font-weight:800}
@@ -153,15 +154,16 @@ function kcls(v){const a=parse(v); if(!a)return 'bad'; if(a.every(x=>x===''))ret
   if(a[0]===a[1]&&a[1]===a[2]){const x=a[0];return x==='1'?'k1':x==='시'?'ksi':x==='-'?'kdash':SWAP.test(x)?'kswap':{ja:'kja',dong:'kdong',jin:'kjin',free:'kfree'}[cat(x)]||''}
   return 'kmix'}
 function calc(){
-  const T=[0,1,2].map(()=>({gy:0,si:0,ja:0,dong:0,jin:0,free:0})), S=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))); let bad=0;
+  const T=[0,1,2].map(()=>({gy:0,si:0,ja:0,dong:0,jin:0,free:0,ju:0,jt:0})), S=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))); let bad=0;
   D.rows.forEach(r=>{for(let c=2;c<41;c++){if(DATECOL(c))continue;const a=parse(r[c]);if(!a){bad++;continue}
     const {d,p}=slotOf(c);
-    a.forEach((x,g)=>{const k=cat(x);if(!k)return;T[g][k]++;if(x==='시')T[g].si++;
+    a.forEach((x,g)=>{const k=cat(x);if(!k)return;T[g][k]++;if(x==='시')T[g].si++;if(x==='주'||x==='주A'||x==='주B')T[g].ju++;if(x==='진A'||x==='진B')T[g].jt++;
       if(k==='gy'){const m=x.match(SWAP);if(m)S[g][W.indexOf(m[1])][+m[2]]++;else S[g][d][p]++}})}});
   return {T,S,bad}}
 function drawTop(){const {T,S,bad}=calc();
-  $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>진로<br><small>(봉 포함)</small></th><th>자유학기</th><th>창체 계</th><th>총계</th></tr>'+
-    T.map((t,g)=>{const cc=t.ja+t.dong+t.jin;return `<tr><th>${g+1}학년</th><td class="big">${t.gy}</td><td>${t.si}</td><td>${t.ja}</td><td>${t.dong}</td><td>${t.jin}</td><td>${t.free}</td><td>${cc}</td><td class="big">${t.gy+cc+t.free}</td></tr>`}).join('');
+  $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>진로<br><small>(봉 포함)</small></th><th>창체 계</th><th>주제선택<br><small>(편성 68)</small></th><th>진로탐색<br><small>(편성 34)</small></th><th>자유학기 계</th><th>총계</th></tr>'+
+    T.map((t,g)=>{const cc=t.ja+t.dong+t.jin;const fr=(v,goal)=>t.free||g===0?`<td class="${v<goal?'low':v>goal?'over':'ok'}" title="편성 ${goal}시간과 ${v-goal>=0?'+':''}${v-goal}">${v}</td>`:'<td>-</td>';
+      return `<tr><th>${g+1}학년</th><td class="big">${t.gy}</td><td>${t.si}</td><td>${t.ja}</td><td>${t.dong}</td><td>${t.jin}</td><td>${cc}</td>${fr(t.ju,68)}${fr(t.jt,34)}<td>${t.free||(g===0?0:'-')}</td><td class="big">${t.gy+cc+t.free}</td></tr>`}).join('');
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
   let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+'<th rowspan="2">17 미만<br>자리</th></tr><tr>'+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
   h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p];if(p<=6&&v<17)low++;return `<td class="${p===7?'p7':v<17?'low':'ok'} ${p===1?'dl':''}" title="${g+1}학년 ${W[d]}${p}: ${v}차시">${v}</td>`}).join('')).join('');
@@ -248,7 +250,7 @@ async function load(){$('st').className='';$('st').textContent='불러오는 중
   SR=0;SC=2;drawTop();drawGrid();if(VIEW==='ex')drawEx();$('st').textContent=`${D.at} 기준`}
 $('gw').addEventListener('click',ev=>{const t=ev.target.closest('td.c');if(!t||EDIT)return;SR=+t.dataset.r;SC=+t.dataset.c;mark()});
 $('gw').addEventListener('dblclick',ev=>{const t=ev.target.closest('td.c');if(!t)return;SR=+t.dataset.r;SC=+t.dataset.c;startEdit()});
-const POPDEF={popTot:{y:70,w:640,h:230,right:20},popSlot:{y:320,w:980,h:230,right:20}};
+const POPDEF={popTot:{y:70,w:780,h:230,right:20},popSlot:{y:320,w:980,h:230,right:20}};
 function popState(id){try{return JSON.parse(localStorage.getItem('sisu_'+id))||{}}catch(e){return {}}}
 function popSave(id){const el=$(id),r=el.getBoundingClientRect();const o=popState(id);if(!el.hidden){o.x=r.left;o.y=r.top;o.w=r.width;o.h=r.height}o.open=!el.hidden;localStorage.setItem('sisu_'+id,JSON.stringify(o))}
 function popFit(el){const r=el.getBoundingClientRect();el.style.left=Math.min(Math.max(-r.width+80,r.left),Math.max(0,innerWidth-80))+'px';el.style.top=Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40))+'px'}
