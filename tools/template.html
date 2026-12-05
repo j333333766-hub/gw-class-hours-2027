@@ -337,14 +337,6 @@ header h1{cursor:pointer}
   <div id="tab-auth" class="au" hidden></div>
   <div id="tab-sisu" hidden>
     <iframe id="sisuFrame" title="2027 수업시수표" data-src="sisu.html?embed=1&v=__SISUV__" style="width:100%;border:0;height:calc(100vh - 96px);min-height:520px;display:block"></iframe>
-    <div hidden><!-- 옛 자동 수업시수표(일정·학사일정·정규편성 계산) 표시: 12/6부터 새 직접 입력 수업시수표(sisu.html)로 바꿈 -->
-    <div class="bar" style="margin:0 0 8px"><span class="seg" id="sisuseg"></span><span class="meta" id="sisumeta"></span></div>
-    <section><h2 id="sisutitle"></h2>
-      <p class="meta" style="margin-top:0">칸의 숫자 = 시간표에서 그 요일·교시에 주 1시간을 넣으면 그 학기에 실제로 확보되는 시수입니다(휴업·방학·단축·고사·창체 일정·시간표 교체를 뺀 날 수). <b style="color:#c00000">빨간 칸</b>은 17시간보다 적어, 주 1시간 과목을 그 칸에만 넣으면 편성 시수(17의 배수)에 모자랄 수 있습니다.</p>
-      <div class="sisug" id="sisugrid"></div></section>
-    <section><h2>학년별 합계와 편성 비교(참고)</h2><div class="wrap"><table id="sisusum"></table></div>
-      <p class="meta">확보 가능 시간 = 위 표의 합계(교과 수업이 드는 칸 수). 편성 = 교육과정 탭의 교과(자유학기 포함) + 학교스포츠클럽(정규 시간). 원본은 2027 계획 시트의 「수업시수표(1학기)」「수업시수표(2학기)」 탭(일정·학사일정·정규편성 탭에서 자동)입니다. 창체 일정 탭이 채워지면 숫자가 줄어듭니다.</p></section>
-    </div>
   </div>
   <div id="tab-cur" hidden>
     <section><h2>2027학년도 교육과정 편성(학년도 기준: 1학년=2027 입학생, 2학년=2026 입학생, 3학년=2025 입학생)</h2>
@@ -958,31 +950,7 @@ function drawCur(){
 }
 drawCur();
 fetch(CALURL+'?action=plan').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){PLAN27=j;drawCur()}}).catch(()=>{});
-// ---------- 수업시수표 탭 ----------
-let SISU=__SISU__, SISUSEM='1';
-function drawSisu(){
-  if(!SISU||!SISU.sem){document.getElementById('sisugrid').textContent='수업시수표를 읽지 못했습니다';return}
-  seg('sisuseg',[['1','1학기'],['2','2학기']],()=>SISUSEM,k=>{SISUSEM=k;drawSisu()});
-  document.getElementById('sisumeta').textContent=SISU.at?`시트 ${SISU.at} 기준`:'';
-  document.getElementById('sisutitle').textContent=`${SISUSEM}학기 요일·교시별 확보 시수`;
-  const G=SISU.sem[SISUSEM]||[], wd='월화수목금';
-  const maxP=Math.max(6,...G.flat(2).map((v,i)=>v?(i%7)+1:0));
-  document.getElementById('sisugrid').innerHTML=G.map((g,gi)=>{
-    let h=`<div><h3 style="font-size:15px;margin:0 0 6px">${gi+1}학년</h3><div class="wrap"><table><tr><th>교시</th>${[...wd].map(w=>`<th>${w}</th>`).join('')}<th>계</th></tr>`;
-    for(let p=0;p<maxP;p++){const row=g.map(d=>d[p]);h+=`<tr><th>${p+1}</th>${row.map(v=>`<td class="${!v?'z':v<17?'lo':''}">${v||'-'}</td>`).join('')}<td>${row.reduce((a,b)=>a+b,0)}</td></tr>`}
-    const col=g.map(d=>d.reduce((a,b)=>a+b,0));
-    return h+`<tr class="sum"><td>계</td>${col.map(v=>`<td>${v}</td>`).join('')}<td>${col.reduce((a,b)=>a+b,0)}</td></tr></table></div></div>`}).join('');
-  // 편성 비교
-  const P=PLAN27, k=s=>s, out=[];
-  [0,1,2].forEach(gi=>{const key=`${gi+1}-${SISUSEM}`; let pl=0;
-    if(P&&P.rows){P.rows.forEach(r=>pl+=+r.hours[key]||0); if((P.free_semester||'1-1')===key){[...P.rows,...P.ca].forEach(r=>{if(r.free)Object.values(r.free).forEach(v=>pl+=+v||0)})}
-      P.ca.forEach(r=>{if(r.label==='스포츠클럽-교과감축')pl+=+r.hours[key]||0})}
-    const have=(G[gi]||[]).flat().reduce((a,b)=>a+b,0);
-    out.push(`<tr><td class="t">${gi+1}학년</td><td>${have}</td><td>${pl}</td><td class="${have-pl<0?'lo':''}" style="${have-pl<0?'background:var(--low)':''}">${have-pl>0?'+':''}${have-pl}</td></tr>`)});
-  document.getElementById('sisusum').innerHTML='<tr><th>학년</th><th>확보 가능 시간</th><th>편성(교과·자유학기·스포츠 정규)</th><th>차이</th></tr>'+out.join('');
-}
-drawSisu();
-fetch(CALURL+'?action=sisu').then(r=>r.json()).then(j=>{if(j.ok&&j.sem){SISU=j;drawSisu()}}).catch(()=>{});
+// 수업시수표 탭은 sisu.html(iframe)이 맡음 — 옛 자동 계산 화면은 12/6 지움
 // ---------- 홈: 바로가기(시트 「바로가기」 탭) ----------
 let LINKS=__LINKS__;
 let GUIDE=__GUIDE__;
