@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>구월중 2027 교과 시수·창체 활동</title>
+<title>구월중학교 교직원 홈</title>
 <meta name="built" content="__BUILT__">
 <style>
 :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--grid:#d4d4d4;--plan:#fff2cc;--low:#ffc7ce;--high:#ddebf7;--accent:#1d4ed8;--bg:#f8fafc}
@@ -138,6 +138,13 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
 .home .dd{min-width:52px;font-weight:700;color:var(--accent)}.home .dd.near{color:#c00000}
 .home .wd{min-width:64px;color:var(--sub)}
 .home .exam{color:#7c2d12;font-weight:600}
+.lgrp{margin-bottom:12px}
+.lgrp h2{font-size:15px;margin:0 0 8px;color:#374151}
+.lcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.lcards a{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;text-decoration:none;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.lcards a:hover{border-color:var(--accent);box-shadow:0 1px 4px rgba(29,78,216,.15)}
+.lcards a b{display:block;font-size:14px;font-weight:600;line-height:1.35}
+.lcards a span{display:block;font-size:12px;color:var(--sub);margin-top:2px;line-height:1.35}
 /* 수업시수표 탭 */
 .sisug{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px}
 .sisug td{text-align:center}.sisug td.lo{background:var(--low);font-weight:700}.sisug td.z{color:#bbb}
@@ -148,8 +155,8 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
 </head>
 <body>
 <header>
-  <h1><svg class="school-logo" data-school-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205 1205" role="img" aria-label="구월중학교 교표"><title>구월중학교 교표</title><g transform="translate(-2200 -896)"><path d="M2200 1498.5C2200 1165.75 2469.75 896 2802.5 896 3135.25 896 3405 1165.75 3405 1498.5 3405 1831.25 3135.25 2101 2802.5 2101 2469.75 2101 2200 1831.25 2200 1498.5Z" fill="#EFD311" fill-rule="evenodd"/><path d="M2450.9 1499C2580.99 1499 2698.77 1551.69 2784.03 1636.87L2805.09 1660.02 2826.15 1636.87C2911.41 1551.69 3029.19 1499 3159.28 1499 3240.59 1499 3317.09 1519.58 3383.84 1555.81L3401 1566.23 3392.77 1620.14C3336.56 1894.57 3093.54 2101 2802.26 2101 2510.98 2101 2267.96 1894.57 2211.75 1620.14L2204 1569.37 2226.34 1555.81C2293.09 1519.58 2369.59 1499 2450.9 1499Z" fill="#3752A4" fill-rule="evenodd"/><path d="M2929.77 1204.2 2929.77 1245.08 3047.1 1245.08 3047.1 1204.2ZM2929.77 1134.48 2929.77 1175.36 3047.1 1175.36 3047.1 1134.48ZM2578.45 1071 2617.35 1071 2617.35 1105.65 2696.39 1105.65 2735.29 1105.65 2736.38 1105.65 2736.38 1134.48 2735.29 1134.48 2735.29 1307.49C2735.29 1339.34 2770.12 1365.16 2813.08 1365.16 2856.04 1365.16 2890.87 1339.34 2890.87 1307.49L2890.87 1105.65 2891.52 1105.65 2929.77 1105.65 3047.1 1105.65 3086 1105.65 3086 1134.48 3086 1175.36 3086 1204.2 3086 1245.08 3086 1273.91 3086 1394 3047.1 1394 3047.1 1273.91 2929.77 1273.91 2929.77 1307.49C2929.77 1355.27 2877.53 1394 2813.08 1394 2748.64 1394 2696.39 1355.27 2696.39 1307.49L2696.39 1134.48 2617.35 1134.48 2617.35 1290.49C2617.35 1335.95 2577.35 1373.88 2524.18 1382.65L2503.53 1384.33 2503.53 1352.97 2516.34 1351.93C2551.79 1346.08 2578.45 1320.8 2578.45 1290.49L2578.45 1134.48 2503 1134.48 2503 1105.65 2578.45 1105.65Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M2827.57 1745.18 2827.57 1936.01 2843.55 1934.44C2931.52 1917.9 3000.95 1849.25 3018.71 1761.93L3020.38 1745.18ZM2584.69 1745.18 2587.27 1766.44C2606.85 1853.37 2677.7 1920.55 2766 1935.25L2783.88 1936.63 2783.88 1745.18ZM3143.05 1487.09C3204.17 1485.91 3266.09 1496.32 3325.54 1519.15 3349.31 1528.28 3372.05 1539.15 3393.64 1551.59L3402 1557.31 3401.84 1560.44 3395.88 1599.45 3374.45 1584.8C3354.59 1573.36 3333.65 1563.35 3311.77 1554.94 3158.55 1496.1 2987.42 1526.89 2864.97 1630.6L2827.57 1667.66 2827.57 1701.52 3099.06 1701.52 3099.06 1745.18 3060.91 1745.18 3058.42 1770.03C3037.4 1873.39 2955.22 1954.65 2851.09 1974.23L2827.57 1976.54 2827.57 2099.73 2802.32 2101 2783.88 2100.07 2783.88 1977.08 2759.29 1975.19C2654.77 1957.79 2570.91 1878.27 2547.73 1775.37L2544.07 1745.18 2505.94 1745.18 2505.94 1701.52 2783.88 1701.52 2783.88 1667.88 2749.45 1633.13C2627.44 1527.94 2455.75 1495.83 2301.64 1554.2 2279.62 1562.53 2258.56 1572.49 2238.57 1583.9L2209.4 1603.68 2203 1561.81 2219.52 1550.61C2241.24 1538.21 2264.12 1527.4 2288.03 1518.34 2455.45 1454.94 2641.97 1489.82 2774.51 1604.09L2805.21 1635.07 2822.67 1616.9C2910.78 1534.61 3025.41 1489.37 3143.05 1487.09Z" fill="#FFFFFF" fill-rule="evenodd"/></g></svg>구월중학교 2027 창체·교과 시수</h1>
-  <nav class="tabs"><a href="#cal" id="tabC">학사일정</a><a href="#chang" id="tabB">창체 활동</a><a href="#cur" id="tabD">교육과정</a><a href="#sisu" id="tabE">수업시수표</a><a href="#hours" id="tabA">학급별 교과 시수</a></nav>
+  <h1><svg class="school-logo" data-school-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205 1205" role="img" aria-label="구월중학교 교표"><title>구월중학교 교표</title><g transform="translate(-2200 -896)"><path d="M2200 1498.5C2200 1165.75 2469.75 896 2802.5 896 3135.25 896 3405 1165.75 3405 1498.5 3405 1831.25 3135.25 2101 2802.5 2101 2469.75 2101 2200 1831.25 2200 1498.5Z" fill="#EFD311" fill-rule="evenodd"/><path d="M2450.9 1499C2580.99 1499 2698.77 1551.69 2784.03 1636.87L2805.09 1660.02 2826.15 1636.87C2911.41 1551.69 3029.19 1499 3159.28 1499 3240.59 1499 3317.09 1519.58 3383.84 1555.81L3401 1566.23 3392.77 1620.14C3336.56 1894.57 3093.54 2101 2802.26 2101 2510.98 2101 2267.96 1894.57 2211.75 1620.14L2204 1569.37 2226.34 1555.81C2293.09 1519.58 2369.59 1499 2450.9 1499Z" fill="#3752A4" fill-rule="evenodd"/><path d="M2929.77 1204.2 2929.77 1245.08 3047.1 1245.08 3047.1 1204.2ZM2929.77 1134.48 2929.77 1175.36 3047.1 1175.36 3047.1 1134.48ZM2578.45 1071 2617.35 1071 2617.35 1105.65 2696.39 1105.65 2735.29 1105.65 2736.38 1105.65 2736.38 1134.48 2735.29 1134.48 2735.29 1307.49C2735.29 1339.34 2770.12 1365.16 2813.08 1365.16 2856.04 1365.16 2890.87 1339.34 2890.87 1307.49L2890.87 1105.65 2891.52 1105.65 2929.77 1105.65 3047.1 1105.65 3086 1105.65 3086 1134.48 3086 1175.36 3086 1204.2 3086 1245.08 3086 1273.91 3086 1394 3047.1 1394 3047.1 1273.91 2929.77 1273.91 2929.77 1307.49C2929.77 1355.27 2877.53 1394 2813.08 1394 2748.64 1394 2696.39 1355.27 2696.39 1307.49L2696.39 1134.48 2617.35 1134.48 2617.35 1290.49C2617.35 1335.95 2577.35 1373.88 2524.18 1382.65L2503.53 1384.33 2503.53 1352.97 2516.34 1351.93C2551.79 1346.08 2578.45 1320.8 2578.45 1290.49L2578.45 1134.48 2503 1134.48 2503 1105.65 2578.45 1105.65Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M2827.57 1745.18 2827.57 1936.01 2843.55 1934.44C2931.52 1917.9 3000.95 1849.25 3018.71 1761.93L3020.38 1745.18ZM2584.69 1745.18 2587.27 1766.44C2606.85 1853.37 2677.7 1920.55 2766 1935.25L2783.88 1936.63 2783.88 1745.18ZM3143.05 1487.09C3204.17 1485.91 3266.09 1496.32 3325.54 1519.15 3349.31 1528.28 3372.05 1539.15 3393.64 1551.59L3402 1557.31 3401.84 1560.44 3395.88 1599.45 3374.45 1584.8C3354.59 1573.36 3333.65 1563.35 3311.77 1554.94 3158.55 1496.1 2987.42 1526.89 2864.97 1630.6L2827.57 1667.66 2827.57 1701.52 3099.06 1701.52 3099.06 1745.18 3060.91 1745.18 3058.42 1770.03C3037.4 1873.39 2955.22 1954.65 2851.09 1974.23L2827.57 1976.54 2827.57 2099.73 2802.32 2101 2783.88 2100.07 2783.88 1977.08 2759.29 1975.19C2654.77 1957.79 2570.91 1878.27 2547.73 1775.37L2544.07 1745.18 2505.94 1745.18 2505.94 1701.52 2783.88 1701.52 2783.88 1667.88 2749.45 1633.13C2627.44 1527.94 2455.75 1495.83 2301.64 1554.2 2279.62 1562.53 2258.56 1572.49 2238.57 1583.9L2209.4 1603.68 2203 1561.81 2219.52 1550.61C2241.24 1538.21 2264.12 1527.4 2288.03 1518.34 2455.45 1454.94 2641.97 1489.82 2774.51 1604.09L2805.21 1635.07 2822.67 1616.9C2910.78 1534.61 3025.41 1489.37 3143.05 1487.09Z" fill="#FFFFFF" fill-rule="evenodd"/></g></svg>구월중학교 교직원 홈</h1>
+  <nav class="tabs"><a href="#home" id="tabH">홈</a><a href="#cal" id="tabC">학사일정</a><a href="#chang" id="tabB">창체 활동</a><a href="#cur" id="tabD">교육과정</a><a href="#sisu" id="tabE">수업시수표</a><a href="#hours" id="tabA">학급별 교과 시수</a></nav>
   <div class="hright"><span class="meta"><span id="meta"></span><span id="ch_meta"></span></span><span id="syncMsg"></span><button class="sync" id="syncBtn" title="나이스 시간표를 다시 받아 이 페이지를 새로 만듭니다(2~3분)">⟳ 동기화</button></div>
 </header>
 <main>
@@ -169,8 +176,12 @@ tbody tr:hover>td{box-shadow:inset 0 0 0 999px rgba(33,115,70,.07)}
     <section><h2>학기별 점검</h2><div class="wrap"><table id="curchk"></table></div>
       <p class="meta">학기당 총 시수가 학년·학기마다 고르게 짜였는지, 창체·스포츠클럽 시간이 얼마인지 한눈에 봅니다.</p></section>
   </div>
-  <div id="tab-cal" hidden>
+  <div id="tab-home" hidden>
     <div class="home" id="home"></div>
+    <div id="links"></div>
+    <p class="meta" id="linksmeta"></p>
+  </div>
+  <div id="tab-cal" hidden>
     <div class="calsum" id="calsum"></div>
     <div class="bar" style="margin:0 0 8px"><span class="seg" id="calseg"></span><span class="meta" id="calmeta"></span></div>
     <div class="callegend"><i style="background:#fde8e8"></i>휴업일·공휴일 <i style="background:#f1f5f9"></i>방학 <span style="color:#7c2d12;font-weight:600;margin-left:10px">■ 고사</span> <span style="color:#6b7280;margin-left:10px">(학년) 일부 학년만</span></div>
@@ -776,7 +787,19 @@ function drawSisu(){
 }
 drawSisu();
 fetch(CALURL+'?action=sisu').then(r=>r.json()).then(j=>{if(j.ok&&j.sem){SISU=j;drawSisu()}}).catch(()=>{});
-function showTab(){const h=location.hash, c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=!c&&!a&&!u&&!e;
+// ---------- 홈: 바로가기(시트 「바로가기」 탭) ----------
+let LINKS=__LINKS__;
+function esc(x){return String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])}
+function drawLinks(){
+  const rows=(LINKS&&LINKS.rows)||[], order=[], g={};
+  rows.forEach(r=>{if(!/^https?:[/][/]/.test(r[2]))return; if(!g[r[0]]){g[r[0]]=[];order.push(r[0])} g[r[0]].push(r)});
+  document.getElementById('links').innerHTML=order.map(k=>`<section class="lgrp"><h2>${esc(k)}</h2><div class="lcards">${g[k].map(r=>`<a href="${esc(r[2])}" target="_blank" rel="noopener"><b>${esc(r[1])}</b>${r[3]?`<span>${esc(r[3])}</span>`:''}</a>`).join('')}</div></section>`).join('');
+  document.getElementById('linksmeta').textContent=LINKS&&LINKS.at?`바로가기는 2027 계획 시트의 「바로가기」 탭에서 고칩니다(표시 체크한 것만 보임). 시트 ${LINKS.at} 기준`:'';
+}
+drawLinks();
+fetch(CALURL+'?action=links').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){LINKS=j;drawLinks()}}).catch(()=>{});
+function showTab(){const h=location.hash, c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=h==='#chang', m=!c&&!a&&!u&&!e&&!b;
+document.getElementById('tab-home').hidden=!m;document.getElementById('tabH').className=m?'on':'';
 document.getElementById('tab-sisu').hidden=!e;document.getElementById('tabE').className=e?'on':'';
 document.getElementById('tab-cur').hidden=!u;document.getElementById('tabD').className=u?'on':'';
 document.getElementById('tab-cal').hidden=!c;document.getElementById('tab-hours').hidden=!a;document.getElementById('tab-chang').hidden=!b;
