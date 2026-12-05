@@ -40,7 +40,7 @@ header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:-.02em}
 .seg button.on{background:#fff;color:#2f3a41;font-weight:700}
 header .sp{flex:1}
 #st{font-size:12.5px;opacity:.9}#st.bad{color:#fecaca;font-weight:700}
-main{padding:14px 18px 60px;display:grid;gap:14px}
+main{padding:14px 18px 60px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(20,33,90,.07);padding:14px 16px}
 .card h2{font-size:15px;margin:0 0 10px;font-weight:800;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .card h2 small{font-weight:500;color:var(--sub);font-size:12.5px}
@@ -94,6 +94,14 @@ table{border-collapse:collapse}
 .exsum b{color:var(--ink)}
 .none{color:var(--sub);padding:14px 4px}
 .out{background:#fafafa}
+.g td.miss{box-shadow:inset 0 0 0 3px #f97316;background:#fff7ed!important;color:#9a3412!important}
+.g td.gain{box-shadow:inset 0 0 0 3px #16a34a}
+.g th.fcol{background:#f97316!important;color:#fff!important}
+.slot td[data-g]{cursor:pointer}.slot td[data-g]:hover{outline:2px solid var(--accent);outline-offset:-2px}
+.slot td.foc{outline:3px solid #f97316!important;outline-offset:-3px}
+#focusBar{display:flex;gap:10px;align-items:center;background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:7px 12px;margin:0 0 8px;font-size:13.5px;font-weight:600}
+#focusBar button{font:inherit;font-size:12.5px;border:1px solid #fdba74;background:#fff;border-radius:7px;padding:3px 10px;cursor:pointer;color:#9a3412}
+#focusBar .nav{margin-left:auto;display:flex;gap:6px}
 #gate{max-width:520px;margin:60px auto;background:#fff;border-radius:16px;padding:26px;box-shadow:0 10px 30px rgba(20,40,90,.12);line-height:1.7}
 .help{font-size:12.5px;color:var(--sub);line-height:1.7;margin:8px 0 0}
 .help b{color:var(--ink)}
@@ -113,6 +121,7 @@ table{border-collapse:collapse}
     <h2>주별 수업시수표 <span class="vt" id="vt"><button data-v="grid" class="on">주별 표</button><button data-v="ex">예외 칸만</button></span>
       <span class="tools" id="gridTools"><label><input type="checkbox" id="hide1"> 「1」 글자 숨기기</label></span>
       <span class="tools" id="exTools" hidden>종류 <select id="exF"><option value="">전체</option><option value="si">정기시험</option><option value="cc">창체·자유학기</option><option value="swap">시간표 교체</option><option value="off">수업 없음</option><option value="bad">알아볼 수 없음</option><option value="mix">학년마다 다른 칸만</option></select></span></h2>
+    <div id="focusBar" hidden></div>
     <div class="gw" id="gw"></div>
     <div id="exWrap" hidden><div class="exsum" id="exSum"></div><div id="ex"></div></div>
     <div class="legend" id="legend"></div>
@@ -166,17 +175,34 @@ function drawTop(){const {T,S,bad}=calc();
       return `<tr><th>${g+1}학년</th><td class="big">${t.gy}</td><td>${t.si}</td><td>${t.ja}</td><td>${t.dong}</td><td>${t.jin}</td><td>${cc}</td>${fr(t.ju,68)}${fr(t.jt,17)}<td>${t.free||(g===0?0:'-')}</td><td class="big">${t.gy+cc+t.free}</td></tr>`}).join('');
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
   let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+'<th rowspan="2">17 미만<br>자리</th></tr><tr>'+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
-  h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p];if(p<=6&&v<17)low++;return `<td class="${p===7?'p7':v<17?'low':'ok'} ${p===1?'dl':''}" title="${g+1}학년 ${W[d]}${p}: ${v}차시">${v}</td>`}).join('')).join('');
+  h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p];if(p<=6&&v<17)low++;return `<td class="${p===7?'p7':v<17?'low':'ok'} ${p===1?'dl':''} ${FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p?'foc':''}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: ${v}차시 — 누르면 빠진 주를 표에서 강조">${v}</td>`}).join('')).join('');
     LOW[g]=low;return `<tr><th>${g+1}학년</th>${tds}<td class="${low?'low':'ok'}">${low}</td></tr>`}).join('');
-  $('slot').innerHTML=h;$('lowBadge').textContent=LOW.some(x=>x)?`(17 미만 ${LOW.join('·')})`:'(모두 17 이상)'}
+  $('slot').innerHTML=h;$('slot').querySelectorAll('td[data-g]').forEach(t=>t.onclick=()=>focusSlot(+t.dataset.g,+t.dataset.d,+t.dataset.p));$('lowBadge').textContent=LOW.some(x=>x)?`(17 미만 ${LOW.join('·')})`:'(모두 17 이상)'}
 const LOW=[0,0,0];
+let FOCUS=null;
+const dayISO=(r,d)=>{const [y,m,dd]=D.mons[r].split('-').map(Number);const t=new Date(y,m-1,dd+d);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+// 이 칸이 강조 대상인가: miss = 그 학년이 이 자리 교과를 못 한 주, gain = 다른 칸에서 이 자리로 옮겨 온 교과
+function focusState(r,c){const {g,d,p}=FOCUS,a=parse(D.rows[r][c]);if(!a)return '';const x=a[g];
+  if(c===1+d*8+p){const date=dayISO(r,d);if(date<D.range[0]||date>D.range[1])return '';return (x==='1'||x==='시')?'':'miss'}
+  return x===W[d]+p?'gain':''}
+function focusSlot(g,d,p){FOCUS={g,d,p};setView('grid');drawTop();drawGrid();
+  const miss=[...$('gw').querySelectorAll('td.miss')],gain=$('gw').querySelectorAll('td.gain').length;let i=0;
+  const v=calc().S[g][d][p];
+  $('focusBar').innerHTML=`<span>🔎 ${g+1}학년 ${W[d]}${p}: <b>${v}차시</b> · 빠진 주 <b>${miss.length}</b>개(주황)${gain?` · 다른 칸에서 옮겨 온 수업 <b>${gain}</b>개(초록)`:''}</span><span class="nav"><button id="fPrev">◀ 이전</button><button id="fNext">다음 ▶</button><button id="fOff">강조 끄기</button></span>`;
+  $('focusBar').hidden=false;
+  const go=k=>{if(!miss.length)return;i=(i+k+miss.length)%miss.length;const t=miss[i];SR=+t.dataset.r;SC=+t.dataset.c;mark()};
+  $('fPrev').onclick=()=>go(-1);$('fNext').onclick=()=>go(1);$('fOff').onclick=focusOff;
+  if(miss.length){i=-1;go(1)}}
+function focusOff(){FOCUS=null;$('focusBar').hidden=true;drawTop();drawGrid()}
 function cellHTML(r,c){const v=D.rows[r][c];
   if(c===0)return `<td class="mo">${E(v)}</td>`;
   if(DATECOL(c))return `<td class="dt">${E(v)}</td>`;
-  const k=kcls(v), key=r+','+c;
+  let k=kcls(v);const key=r+','+c;
+  if(FOCUS){const fs=focusState(r,c);if(fs)k+=' '+fs}
   return `<td class="c ${k} ${PEND[key]!==undefined?'pend':''}" data-r="${r}" data-c="${c}" title="${E(D.head[c]+' · '+(v||'(빈 칸)'))}">${E(v)}</td>`}
 function drawGrid(){
-  let h='<table class="g" id="g"><thead><tr>'+D.head.map((x,c)=>`<th class="${c===0?'mo':DATECOL(c)?'dh':''}">${E(x)}</th>`).join('')+'</tr></thead><tbody>';
+  const fc=FOCUS?1+FOCUS.d*8+FOCUS.p:-1;
+  let h='<table class="g" id="g"><thead><tr>'+D.head.map((x,c)=>`<th class="${c===0?'mo':DATECOL(c)?'dh':''} ${c===fc?'fcol':''}">${E(x)}</th>`).join('')+'</tr></thead><tbody>';
   D.rows.forEach((row,r)=>{h+='<tr>'+row.map((_,c)=>cellHTML(r,c)).join('')+'</tr>'});
   $('gw').innerHTML=h+'</tbody></table>'; mark()}
 // 칸의 주된 종류: 시험이 하나라도 있으면 정기시험 > 시간표 교체 > 창체·자유학기 > 수업 없음 (학년마다 다르면 mix 표시를 따로)
