@@ -56,6 +56,7 @@ table{border-collapse:collapse}
 .slot td.low{background:#fee2e2;color:#b91c1c;font-weight:800}
 .slot td.ok{color:#047857;font-weight:700}
 .slot td.p7,.slot th.p7{color:#94a3b8;background:#fafafa}
+.slot td.fr{color:#94a3b8;background:#f1f5f9;font-weight:500}
 .slot th.dayh{border-left:2px solid #94a3b8}.slot td.dl{border-left:2px solid #94a3b8}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--sub);margin-top:8px}
 .legend i{display:inline-block;width:16px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #d1d5db}
@@ -96,6 +97,8 @@ table{border-collapse:collapse}
 .out{background:#fafafa}
 .g td.miss{box-shadow:inset 0 0 0 3px #f97316;background:#fff7ed!important;color:#9a3412!important}
 .g td.gain{box-shadow:inset 0 0 0 3px #16a34a}
+@keyframes rem{0%{background:#fde047}100%{}}
+.g td.remote{animation:rem 2.5s ease-out}
 .g th.fcol{background:#f97316!important;color:#fff!important}
 .slot td[data-g]{cursor:pointer}.slot td[data-g]:hover{outline:2px solid var(--accent);outline-offset:-2px}
 .slot td.foc{outline:3px solid #f97316!important;outline-offset:-3px}
@@ -127,12 +130,12 @@ table{border-collapse:collapse}
     <div class="legend" id="legend"></div>
     <p class="help" id="helpAll"><b>기호</b> 1 교과 · 시 정기시험(교과에 포함) · 자 자율·자치 · 동 동아리(스 스포츠클럽 포함) · 진 진로(봉 봉사 포함) · 주 자유학기 주제선택 · 진B 진로캠프 · 진A·주A·주B 자유학기 · - 수업 없음(단축 등) · <b>월3</b>처럼 적으면 시간표 교체(그 칸은 월3 자리 교과로 셈)<br>
     세 학년이 같으면 기호 하나, 다르면 1·2·3학년 순으로 붙여 씀(<b>1동1</b>), 두 글자 넘는 기호가 섞이면 가운뎃점(<b>진B·1·1</b>).<br>
-    <span id="helpEdit"><b>고치기</b> 칸을 누르고 바로 입력 → Enter(아래로)·Tab(오른쪽) · 화살표로 이동 · Delete로 지우기 · 엑셀에서 복사한 칸을 Ctrl+V로 붙여 넣기. 고친 칸은 몇 초 안에 시트에 저장됩니다(주황 밑줄 = 저장 대기). 고친 기록은 시트 「수업시수표 변경기록」 탭.</span><span id="helpRo">수업계·교무기획부장은 오른쪽 위 「🔑 로그인」 뒤 이 표에서 바로 고칠 수 있습니다.</span></p>
+    <span id="helpEdit"><b>고치기</b> 칸을 누르고 바로 입력 → Enter(아래로)·Tab(오른쪽) · 화살표로 이동 · Delete로 지우기 · 엑셀에서 복사한 칸을 Ctrl+V로 붙여 넣기. 고친 칸은 몇 초 안에 시트에 저장되고, 시트에서 직접 고친 칸도 15초 안에 이 표에 노랗게 깜빡이며 들어옵니다(주황 밑줄 = 저장 대기). 고친 기록은 시트 「수업시수표 변경기록」 탭.</span><span id="helpRo">수업계·교무기획부장은 오른쪽 위 「🔑 로그인」 뒤 이 표에서 바로 고칠 수 있습니다. 시트에서 고친 내용도 15초 안에 이 표에 나타납니다.</span></p>
   </div>
 </main>
 <section class="pop" id="popTot" hidden><div class="ph"><b>학기 총 시수</b><small id="rng"></small><button class="px" data-close="popTot" aria-label="닫기">×</button></div>
   <div class="pb"><table class="t" id="tot"></table><div id="badN" class="help"></div></div></section>
-<section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><small>1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 7교시 참고</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
+<section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><small>1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
   <div class="pb slot"><table class="t" id="slot"></table></div></section>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -163,19 +166,19 @@ function kcls(v){const a=parse(v); if(!a)return 'bad'; if(a.every(x=>x===''))ret
   if(a[0]===a[1]&&a[1]===a[2]){const x=a[0];return x==='1'?'k1':x==='시'?'ksi':x==='-'?'kdash':SWAP.test(x)?'kswap':{ja:'kja',dong:'kdong',jin:'kjin',free:'kfree'}[cat(x)]||''}
   return 'kmix'}
 function calc(){
-  const T=[0,1,2].map(()=>({gy:0,si:0,ja:0,dong:0,jin:0,free:0,ju:0,jt:0})), S=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))); let bad=0;
+  const T=[0,1,2].map(()=>({gy:0,si:0,ja:0,dong:0,jin:0,free:0,ju:0,jt:0})), S=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))), F=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))); let bad=0;
   D.rows.forEach(r=>{for(let c=2;c<41;c++){if(DATECOL(c))continue;const a=parse(r[c]);if(!a){bad++;continue}
     const {d,p}=slotOf(c);
-    a.forEach((x,g)=>{const k=cat(x);if(!k)return;T[g][k]++;if(x==='시')T[g].si++;if(x==='주'||x==='주A'||x==='주B')T[g].ju++;if(x==='진A'||x==='진B')T[g].jt++;
+    a.forEach((x,g)=>{const k=cat(x);if(!k)return;if(k==='free')F[g][d][p]++;T[g][k]++;if(x==='시')T[g].si++;if(x==='주'||x==='주A'||x==='주B')T[g].ju++;if(x==='진A'||x==='진B')T[g].jt++;
       if(k==='gy'){const m=x.match(SWAP);if(m)S[g][W.indexOf(m[1])][+m[2]]++;else S[g][d][p]++}})}});
-  return {T,S,bad}}
-function drawTop(){const {T,S,bad}=calc();
+  return {T,S,F,bad}}
+function drawTop(){const {T,S,F,bad}=calc();
   $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>진로<br><small>(봉 포함)</small></th><th>창체 계</th><th>주제선택<br><small>(편성 68)</small></th><th>진로캠프<br><small>(진B, 편성 17)</small></th><th>자유학기 계</th><th>총계</th></tr>'+
     T.map((t,g)=>{const cc=t.ja+t.dong+t.jin;const fr=(v,goal)=>t.free||g===0?`<td class="${v<goal?'low':v>goal?'over':'ok'}" title="편성 ${goal}시간과 ${v-goal>=0?'+':''}${v-goal}">${v}</td>`:'<td>-</td>';
       return `<tr><th>${g+1}학년</th><td class="big">${t.gy}</td><td>${t.si}</td><td>${t.ja}</td><td>${t.dong}</td><td>${t.jin}</td><td>${cc}</td>${fr(t.ju,68)}${fr(t.jt,17)}<td>${t.free||(g===0?0:'-')}</td><td class="big">${t.gy+cc+t.free}</td></tr>`}).join('');
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
   let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+'<th rowspan="2">17 미만<br>자리</th></tr><tr>'+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
-  h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p];if(p<=6&&v<17)low++;return `<td class="${p===7?'p7':v<17?'low':'ok'} ${p===1?'dl':''} ${FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p?'foc':''}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: ${v}차시 — 누르면 빠진 주를 표에서 강조">${v}</td>`}).join('')).join('');
+  h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p],fr=F[g][d][p]>v;if(p<=6&&v<17&&!fr)low++;return `<td class="${p===7?'p7':fr?'fr':v<17?'low':'ok'} ${p===1?'dl':''} ${FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p?'foc':''}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: 교과 ${v}차시${fr?' · 자유학기 자리(주제선택 등 '+F[g][d][p]+'차시, 17차시 목표에서 뺌)':''} — 누르면 빠진 주를 표에서 강조">${v}</td>`}).join('')).join('');
     LOW[g]=low;return `<tr><th>${g+1}학년</th>${tds}<td class="${low?'low':'ok'}">${low}</td></tr>`}).join('');
   $('slot').innerHTML=h;$('slot').querySelectorAll('td[data-g]').forEach(t=>t.onclick=()=>focusSlot(+t.dataset.g,+t.dataset.d,+t.dataset.p));$('lowBadge').textContent=LOW.some(x=>x)?`(17 미만 ${LOW.join('·')})`:'(모두 17 이상)'}
 const LOW=[0,0,0];
@@ -300,7 +303,20 @@ $('hide1').onchange=()=>$('gw').classList.toggle('hide1',$('hide1').checked);
 $('seg').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.s===SEM);b.onclick=async()=>{if(Object.keys(PEND).length){await flush()}
   SEM=+b.dataset.s;history.replaceState(null,'','?sem='+SEM);$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));try{await load()}catch(e){$('st').textContent=e.message}}});
 window.addEventListener('beforeunload',ev=>{if(Object.keys(PEND).length){ev.preventDefault();ev.returnValue=''}});
-let lastUid='?';
+let lastUid='?', polling=false;
+// 시트에서 직접 고친 내용을 15초마다 가져옴(이 화면에서 고치는 중·저장 대기 칸은 그대로 둠)
+async function poll(){if(!D||polling||saving||document.hidden)return;polling=true;
+  try{let j=null;
+    if(CAN){j=await call('sisu_grid',{sem:SEM});if(!j.ok)j=null}
+    if(!j)j=await (await fetch(API+'?action=sisugrid&sem='+SEM+'&t='+Date.now())).json();
+    if(!j||!j.ok||j.sem!==SEM)return;
+    if(j.rows.length!==D.rows.length){if(!Object.keys(PEND).length&&!EDIT)await load();return}
+    const ch=[];
+    j.rows.forEach((row,r)=>row.forEach((v,c)=>{const key=r+','+c;if(PEND[key]!==undefined||(EDIT&&EDIT.r===r&&EDIT.c===c))return;if(D.rows[r][c]!==v){D.rows[r][c]=v;ch.push([r,c])}}));
+    if(ch.length){ch.forEach(([r,c])=>{const t=td(r,c);if(t){t.outerHTML=cellHTML(r,c);const n=td(r,c);if(n)n.classList.add('remote')}});
+      drawTop();if(VIEW==='ex')drawEx();mark();const d=new Date();$('st').textContent=`시트에서 ${ch.length}칸 바뀜 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
+  }catch(e){}finally{polling=false}}
+setInterval(poll,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
 onAuthStateChanged(auth,async u=>{USER=u;const uid=u?u.uid:'';if(uid===lastUid)return;lastUid=uid;
   if(Object.keys(PEND).length)await flush();
   try{await load();const g=$('gate');if(g)g.remove();$('main').hidden=false}catch(e){const g=$('gate');if(g)g.innerHTML='열 수 없습니다: '+E(e.message)}});
