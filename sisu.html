@@ -50,6 +50,8 @@ table{border-collapse:collapse}
 .t td,.t th{border:1px solid var(--line);padding:5px 9px;text-align:center;font-size:13px;white-space:nowrap}
 .t th{background:#f5f7fc;font-weight:700}
 .t td.big{font-weight:800;font-size:14px}
+.t td.cmp b{font-size:14px}.t td.cmp small{color:#64748b;margin-left:1px}.t td.cmp i{display:block;font-style:normal;font-size:11.5px;font-weight:800}
+.t td.note{text-align:left;white-space:normal;font-size:12px;color:#64748b;background:#fafbfe}
 .t td.low{background:#fee2e2;color:#b91c1c;font-weight:800}.t td.ok{color:#047857;font-weight:800}.t td.over{background:#fef3c7;color:#92400e;font-weight:800}
 .slot{overflow-x:auto}
 .slot td,.slot th{padding:4px 5px;font-size:12.5px}
@@ -128,7 +130,7 @@ table{border-collapse:collapse}
     <div class="gw" id="gw"></div>
     <div id="exWrap" hidden><div class="exsum" id="exSum"></div><div id="ex"></div></div>
     <div class="legend" id="legend"></div>
-    <p class="help" id="helpAll"><b>기호</b> 1 교과 · 시 정기시험(교과에 포함) · 자 자율·자치 · 동 동아리(스 스포츠클럽 포함) · 진 진로(봉 봉사 포함) · 주 자유학기 주제선택 · 진B 진로캠프 · 진A·주A·주B 자유학기 · - 수업 없음(단축 등) · <b>월3</b>처럼 적으면 시간표 교체(그 칸은 월3 자리 교과로 셈)<br>
+    <p class="help" id="helpAll"><b>기호</b> 1 교과 · 시 정기시험(교과에 포함) · 자 자율·자치 · 동 동아리(스 스포츠클럽(창체 활용)) · 진 진로(봉 봉사 포함) · 주 자유학기 주제선택 · 진B 진로캠프 · 진A·주A·주B 자유학기 · - 수업 없음(단축 등) · <b>월3</b>처럼 적으면 시간표 교체(그 칸은 월3 자리 교과로 셈)<br>
     세 학년이 같으면 기호 하나, 다르면 1·2·3학년 순으로 붙여 씀(<b>1동1</b>), 두 글자 넘는 기호가 섞이면 가운뎃점(<b>진B·1·1</b>).<br>
     <span id="helpEdit"><b>고치기</b> 칸을 누르고 바로 입력 → Enter(아래로)·Tab(오른쪽) · 화살표로 이동 · Delete로 지우기 · 엑셀에서 복사한 칸을 Ctrl+V로 붙여 넣기. 고친 칸은 몇 초 안에 시트에 저장되고, 시트에서 직접 고친 칸도 15초 안에 이 표에 노랗게 깜빡이며 들어옵니다(주황 밑줄 = 저장 대기). 고친 기록은 시트 「수업시수표 변경기록」 탭.</span><span id="helpRo">수업계·교무기획부장은 오른쪽 위 「🔑 로그인」 뒤 이 표에서 바로 고칠 수 있습니다. 시트에서 고친 내용도 15초 안에 이 표에 나타납니다.</span></p>
   </div>
@@ -161,21 +163,25 @@ function parse(v){v=String(v||'').trim(); if(v==='')return ['','',''];
   const ch=[...v]; if(ch.length===3&&ch.every(x=>ONE.includes(x)))return ch;
   return null}
 function ok1(x){return x===''||ONE.includes(x)||MULTI.includes(x)||SWAP.test(x)}
-function cat(x){if(x==='1'||x==='시'||SWAP.test(x))return 'gy';if(x==='자')return 'ja';if(x==='동'||x==='스')return 'dong';if(x==='진'||x==='봉')return 'jin';if(MULTI.includes(x)||x==='주')return 'free';return ''}
+function cat(x){if(x==='1'||x==='시'||SWAP.test(x))return 'gy';if(x==='자')return 'ja';if(x==='동')return 'dong';if(x==='스')return 'seu';if(x==='진'||x==='봉')return 'jin';if(MULTI.includes(x)||x==='주')return 'free';return ''}
 function kcls(v){const a=parse(v); if(!a)return 'bad'; if(a.every(x=>x===''))return '';
-  if(a[0]===a[1]&&a[1]===a[2]){const x=a[0];return x==='1'?'k1':x==='시'?'ksi':x==='-'?'kdash':SWAP.test(x)?'kswap':{ja:'kja',dong:'kdong',jin:'kjin',free:'kfree'}[cat(x)]||''}
+  if(a[0]===a[1]&&a[1]===a[2]){const x=a[0];return x==='1'?'k1':x==='시'?'ksi':x==='-'?'kdash':SWAP.test(x)?'kswap':{ja:'kja',dong:'kdong',seu:'kdong',jin:'kjin',free:'kfree'}[cat(x)]||''}
   return 'kmix'}
 function calc(){
-  const T=[0,1,2].map(()=>({gy:0,si:0,ja:0,dong:0,jin:0,free:0,ju:0,jt:0})), S=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))), F=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))); let bad=0;
+  const T=[0,1,2].map(()=>({gy:0,si:0,ja:0,dong:0,seu:0,jin:0,free:0,ju:0,jt:0})), S=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))), F=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))); let bad=0;
   D.rows.forEach(r=>{for(let c=2;c<41;c++){if(DATECOL(c))continue;const a=parse(r[c]);if(!a){bad++;continue}
     const {d,p}=slotOf(c);
     a.forEach((x,g)=>{const k=cat(x);if(!k)return;if(k==='free')F[g][d][p]++;T[g][k]++;if(x==='시')T[g].si++;if(x==='주'||x==='주A'||x==='주B')T[g].ju++;if(x==='진A'||x==='진B')T[g].jt++;
       if(k==='gy'){const m=x.match(SWAP);if(m)S[g][W.indexOf(m[1])][+m[2]]++;else S[g][d][p]++}})}});
   return {T,S,F,bad}}
 function drawTop(){const {T,S,F,bad}=calc();
-  $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>진로<br><small>(봉 포함)</small></th><th>창체 계</th><th>주제선택<br><small>(편성 68)</small></th><th>진로캠프<br><small>(진B, 편성 17)</small></th><th>자유학기 계</th><th>총계</th></tr>'+
-    T.map((t,g)=>{const cc=t.ja+t.dong+t.jin;const fr=(v,goal)=>t.free||g===0?`<td class="${v<goal?'low':v>goal?'over':'ok'}" title="편성 ${goal}시간과 ${v-goal>=0?'+':''}${v-goal}">${v}</td>`:'<td>-</td>';
-      return `<tr><th>${g+1}학년</th><td class="big">${t.gy}</td><td>${t.si}</td><td>${t.ja}</td><td>${t.dong}</td><td>${t.jin}</td><td>${cc}</td>${fr(t.ju,68)}${fr(t.jt,17)}<td>${t.free||(g===0?0:'-')}</td><td class="big">${t.gy+cc+t.free}</td></tr>`}).join('');
+  const cell=(v,goal,big)=>{if(goal==null)return `<td class="${big?'big':''}">${v}</td>`;const df=v-goal;
+    return `<td class="cmp ${df<0?'low':df>0?'over':'ok'}" title="수업시수표 ${v} · 편성 ${goal} · 차이 ${df>0?'+':''}${df}"><b>${v}</b><small>/${goal}</small>${df?`<i>${df>0?'+':''}${df}</i>`:''}</td>`};
+  $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>스포츠클럽<br><small>(창체 활용)</small></th><th>진로<br><small>(봉 포함)</small></th><th>주제선택</th><th>진로캠프<br><small>(진B)</small></th><th>총계</th></tr>'+
+    T.map((t,g)=>{const P=planOf(g)||{},show=k=>P.tot!=null?P[k]:null,fr=k=>(P.free||t.free)?cell(t[k],show(k)):'<td>-</td>';
+      const all=t.gy+t.ja+t.dong+t.seu+t.jin+t.free;
+      return `<tr><th title="${P.note||''}">${g+1}학년</th>${cell(t.gy,show('gy'),1)}<td>${t.si}</td>${cell(t.ja,show('ja'))}${cell(t.dong,show('dong'))}${cell(t.seu,show('seu'))}${cell(t.jin,show('jin'))}${fr('ju')}${fr('jt')}${cell(all,show('tot'),1)}</tr>`}).join('')+
+    `<tr><td colspan="10" class="note">칸 = <b>수업시수표</b> / 편성(교육과정 편성표 「학년도」 탭) · 초록 같음 · 빨강 모자람 · 노랑 많음. 교과 편성 = 교과 + 스포츠클럽 교과감축${SEM===1?' + 1학년 자유학기 진로탐색A(주 1시간, 시간표에선 1)':''}. 학년 이름에 마우스를 올리면 계산이 보입니다.</td></tr>`;
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
   let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+'<th rowspan="2">17 미만<br>자리</th></tr><tr>'+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
   h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p],fr=F[g][d][p]>v;if(p<=6&&v<17&&!fr)low++;return `<td class="${p===7?'p7':fr?'fr':v<17?'low':'ok'} ${p===1?'dl':''} ${FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p?'foc':''}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: 교과 ${v}차시${fr?' · 자유학기 자리(주제선택 등 '+F[g][d][p]+'차시, 17차시 목표에서 뺌)':''} — 누르면 빠진 주를 표에서 강조">${v}</td>`}).join('')).join('');
@@ -210,7 +216,7 @@ function drawGrid(){
   $('gw').innerHTML=h+'</tbody></table>'; mark()}
 // 칸의 주된 종류: 시험이 하나라도 있으면 정기시험 > 시간표 교체 > 창체·자유학기 > 수업 없음 (학년마다 다르면 mix 표시를 따로)
 function kindOf(v){const a=parse(v);if(!a)return 'bad';if(a.every(x=>x===''||x==='1'))return a.some(x=>x==='')&&a.some(x=>x==='1')?'off':'';
-  if(a.some(x=>x==='시'))return 'si';if(a.some(x=>SWAP.test(x)))return 'swap';if(a.some(x=>['ja','dong','jin','free'].includes(cat(x))))return 'cc';
+  if(a.some(x=>x==='시'))return 'si';if(a.some(x=>SWAP.test(x)))return 'swap';if(a.some(x=>['ja','dong','seu','jin','free'].includes(cat(x))))return 'cc';
   if(a.some(x=>x==='-'||x===''))return 'off';return ''}
 const isMix=v=>{const a=parse(v);return !!a&&!(a[0]===a[1]&&a[1]===a[2])};
 const KN={si:'정기시험',cc:'창체·자유학기',swap:'시간표 교체',off:'수업 없음',bad:'알아볼 수 없음',mix:'학년마다 다름'};
@@ -279,7 +285,7 @@ async function load(){$('st').className='';$('st').textContent='불러오는 중
   SR=0;SC=2;drawTop();drawGrid();if(VIEW==='ex')drawEx();$('st').textContent=`${D.at} 기준`}
 $('gw').addEventListener('click',ev=>{const t=ev.target.closest('td.c');if(!t||EDIT)return;SR=+t.dataset.r;SC=+t.dataset.c;mark()});
 $('gw').addEventListener('dblclick',ev=>{const t=ev.target.closest('td.c');if(!t)return;SR=+t.dataset.r;SC=+t.dataset.c;startEdit()});
-const POPDEF={popTot:{y:70,w:780,h:230,right:20},popSlot:{y:320,w:980,h:230,right:20}};
+const POPDEF={popTot:{y:70,w:860,h:300,right:20},popSlot:{y:320,w:980,h:230,right:20}};
 function popState(id){try{return JSON.parse(localStorage.getItem('sisu_'+id))||{}}catch(e){return {}}}
 function popSave(id){const el=$(id),r=el.getBoundingClientRect();const o=popState(id);if(!el.hidden){o.x=r.left;o.y=r.top;o.w=r.width;o.h=r.height}o.open=!el.hidden;localStorage.setItem('sisu_'+id,JSON.stringify(o))}
 function popFit(el){const r=el.getBoundingClientRect();el.style.left=Math.min(Math.max(-r.width+80,r.left),Math.max(0,innerWidth-80))+'px';el.style.top=Math.min(Math.max(0,r.top),Math.max(0,innerHeight-40))+'px'}
@@ -303,7 +309,15 @@ $('hide1').onchange=()=>$('gw').classList.toggle('hide1',$('hide1').checked);
 $('seg').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.s===SEM);b.onclick=async()=>{if(Object.keys(PEND).length){await flush()}
   SEM=+b.dataset.s;history.replaceState(null,'','?sem='+SEM);$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));try{await load()}catch(e){$('st').textContent=e.message}}});
 window.addEventListener('beforeunload',ev=>{if(Object.keys(PEND).length){ev.preventDefault();ev.returnValue=''}});
-let lastUid='?', polling=false;
+let lastUid='?', polling=false, PLAN=null;
+fetch(API+'?action=plan&t='+Date.now()).then(r=>r.json()).then(j=>{if(j.ok){PLAN=j;if(D)drawTop()}}).catch(()=>{});
+// 교육과정 편성표(학년도 탭)에서 그 학년·학기 목표 시수
+function planOf(g){if(!PLAN)return null;const key=`${g+1}-${SEM}`,h=r=>+(r.hours&&r.hours[key])||0,ca=l=>{const r=(PLAN.ca||[]).find(x=>x.label===l);return r?h(r):0};
+  const isFree=(PLAN.free_semester||'1-1')===key, sumF=k=>isFree?(PLAN.rows||[]).reduce((a,r)=>a+(+(r.free&&r.free[k])||0),0):0;
+  const caF=(l,k)=>{const r=(PLAN.ca||[]).find(x=>x.label===l);return isFree&&r&&r.free?+r.free[k]||0:0};
+  const subj=(PLAN.rows||[]).reduce((a,r)=>a+h(r),0), sportCut=ca('스포츠클럽-교과감축'), jinA=sumF('진로탐색');
+  const p={gy:subj+sportCut+jinA,ja:ca('자율·자치활동'),dong:ca('창체동아리활동'),seu:ca('스포츠클럽-창체활용')+ca('스포츠클럽-창체순증'),jin:ca('진로활동'),ju:sumF('주제선택'),jt:caF('진로활동','진로탐색')};
+  p.free=p.ju+p.jt; p.tot=p.gy+p.ja+p.dong+p.seu+p.jin+p.free; p.note=`교과 ${subj} + 스포츠클럽 교과감축 ${sportCut}`+(jinA?` + 진로탐색A(주 1시간) ${jinA}`:'');return p}
 // 시트에서 직접 고친 내용을 15초마다 가져옴(이 화면에서 고치는 중·저장 대기 칸은 그대로 둠)
 async function poll(){if(!D||polling||saving||document.hidden)return;polling=true;
   try{let j=null;
