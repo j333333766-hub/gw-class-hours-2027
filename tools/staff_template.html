@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>구월중 교원현황표</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#1c2230;--sub:#5d6678;--line:#dde2ec;--head:#eef1f7;--blue:#1f6fd6;--blue-bg:#e6effc;
+--green:#17804a;--green-bg:#e3f4ea;--red:#c23a3a;--red-bg:#fbe7e7;--amber:#9a6400;--amber-bg:#fdf1d8;--gray-bg:#eceef2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151d;--card:#1a202b;--ink:#e6e9f0;--sub:#9aa3b5;--line:#2e3646;--head:#222a37;--blue:#6ea8ff;--blue-bg:#1d2b44;
+--green:#5fcf8f;--green-bg:#183324;--red:#ff8a8a;--red-bg:#3a1f22;--amber:#f0c060;--amber-bg:#3a2e14;--gray-bg:#262c37}}
+:root[data-theme="dark"]{--bg:#11151d;--card:#1a202b;--ink:#e6e9f0;--sub:#9aa3b5;--line:#2e3646;--head:#222a37;--blue:#6ea8ff;--blue-bg:#1d2b44;
+--green:#5fcf8f;--green-bg:#183324;--red:#ff8a8a;--red-bg:#3a1f22;--amber:#f0c060;--amber-bg:#3a2e14;--gray-bg:#262c37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-size:14px;line-height:1.5}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;max-width:1400px;margin:0 auto}
+h1{font-size:18px;margin:0}
+.meta{color:var(--sub);font-size:12px}
+nav{display:flex;gap:2px;overflow-x:auto;max-width:1400px;margin:10px auto 0}
+nav button{font:inherit;border:0;background:none;color:var(--sub);padding:8px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--blue);border-color:var(--blue);font-weight:700}
+main{max-width:1400px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{color:var(--sub);font-size:12px}.card .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.card .d{color:var(--sub);font-size:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+h2{font-size:15px;margin:0 0 10px}
+h3{font-size:14px;margin:14px 0 6px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+input[type=search],select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:4px 12px;cursor:pointer}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:top}
+th{background:var(--head);position:sticky;top:0;font-weight:600;cursor:pointer;user-select:none}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.w{white-space:normal;min-width:180px;max-width:360px}
+tbody tr:hover{background:var(--head)}
+tbody tr{cursor:pointer}
+.b{display:inline-block;font-size:12px;border-radius:6px;padding:1px 7px;font-weight:600}
+.g{background:var(--green-bg);color:var(--green)}.r{background:var(--red-bg);color:var(--red)}
+.a{background:var(--amber-bg);color:var(--amber)}.bl{background:var(--blue-bg);color:var(--blue)}.x{background:var(--gray-bg);color:var(--sub)}
+.muted{color:var(--sub)}
+ul.notes{margin:6px 0 0;padding-left:20px;color:var(--sub);font-size:13px}
+ul.notes li{margin:3px 0}
+dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.dh b{font-size:16px}.dh button{font:inherit;border:0;background:none;color:var(--sub);font-size:20px;cursor:pointer}
+dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;margin:0;padding:14px 16px}
+dt{color:var(--sub)}dd{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:800px){.two{grid-template-columns:1fr}}
+.theme{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:8px;padding:3px 8px;cursor:pointer}
+@media print{header{position:static}nav,.tools,.theme{display:none}section{display:block!important;break-after:page}.wrap{overflow:visible}th{position:static}}
+</style></head><body>
+<header>
+ <div class="top"><h1>구월중학교 교원현황표 <span class="muted" style="font-weight:400;font-size:13px">2026학년도</span></h1>
+ <div class="meta"><span id="meta"></span> <button class="theme" id="themeBtn">화면 밝기</button></div></div>
+ <nav id="nav"></nav>
+</header>
+<main>
+<section id="s-sum"></section>
+<section id="s-all"></section>
+<section id="s-mangi"></section>
+<section id="s-dm"></section>
+<section id="s-bonus"></section>
+<section id="s-ki"></section>
+<section id="s-leave"></section>
+<section id="s-check"></section>
+</main>
+<dialog id="dlg"><div class="dh"><b id="dlgT"></b><button onclick="dlg.close()" aria-label="닫기">×</button></div><dl id="dlgB"></dl></dialog>
+<script>
+const DATA=__DATA__;
+const P=DATA.people;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dot=s=>s?s.replace(/-/g,'.')+'.':'';
+const badge=(t)=>{if(!t)return '';const c=/^대상|가능|만기$|재직|근무중/.test(t)?'g':/초빙|예정|확인/.test(t)?'a':/제외|불가|휴직|종료|미달/.test(t)?(/미달|해당/.test(t)?'x':'r'):'x';return `<span class="b ${t==='해당 없음'?'x':c}">${esc(t)}</span>`};
+const reg=P.filter(p=>p.type==='정규'), ki=P.filter(p=>p.type==='기간제');
+const kiNow=ki.filter(p=>p.status==='근무중');
+
+$('#meta').textContent=`만든 날 ${dot(DATA.meta.made)} · 평정·성과급 기간 ${DATA.meta.period}`;
+
+const TABS=[['sum','요약'],['all','전체 명부'],['mangi','전보 만기'],['dm','다면평가·근평'],['bonus','성과급'],['ki','기간제'],['leave','휴직·결원'],['check','기준·확인']];
+$('#nav').innerHTML=TABS.map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');
+function show(k){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id==='s-'+k));try{localStorage.setItem('gwTab',k)}catch(e){}}
+$('#nav').onclick=e=>{if(e.target.dataset.k)show(e.target.dataset.k)};
+
+// 공통 표
+function table(el,cols,rows,opt={}){
+  let sortK=null,dir=1;
+  function draw(){
+    let r=rows.slice();
+    if(sortK!==null){const c=cols[sortK];r.sort((a,b)=>{const x=c.sv?c.sv(a):c.v(a),y=c.sv?c.sv(b):c.v(b);return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'ko'))*dir})}
+    el.innerHTML=`<div class="wrap"><table><thead><tr>${cols.map((c,i)=>`<th class="${c.n?'n':''}" data-i="${i}">${c.h}${sortK===i?(dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${
+      r.map((p,ri)=>`<tr data-name="${esc(p.name)}">${cols.map(c=>`<td class="${c.n?'n':''} ${c.w?'w':''}">${c.f?c.f(p,ri):esc(c.v(p))}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cols.length}" class="muted">해당 없음</td></tr>`}</tbody></table></div>`;
+    el.querySelectorAll('th').forEach(th=>th.onclick=()=>{const i=+th.dataset.i;dir=sortK===i?-dir:1;sortK=i;draw()});
+    el.querySelectorAll('tbody tr[data-name]').forEach(tr=>tr.onclick=()=>detail(tr.dataset.name));
+  }
+  draw();
+}
+const num=(i)=>({h:'연번',n:1,v:()=>0,f:(p,ri)=>ri+1});
+
+// 요약
+(function(){
+  const reg재직=reg.filter(p=>p.status==='재직').length, reg휴직=reg.filter(p=>p.status==='휴직').length;
+  const kinds=['휴직 대체','미발령 대체','한시적 기간제','한시적 정원외 기간제'];
+  const kc=k=>kiNow.filter(p=>p.kind===k).length;
+  const dmN=reg.filter(p=>p.geunpyeong==='대상').length;
+  const raterNeed=dmN>=36?8:dmN>=31?7:dmN>=26?6:dmN>=21?5:dmN>=16?4:3;
+  const mangiN=reg.filter(p=>p.mangi&&p.mangi.verdict==='만기').length;
+  const bonusN=P.filter(p=>p.bonus==='대상').length;
+  const card=(k,v,d='')=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  // 교과별
+  const areas=[...new Set(P.filter(p=>p.seat&&/^정원-/.test(p.seat)).map(p=>p.area))];
+  const seatsOf=a=>new Set(P.filter(p=>p.area===a&&/^정원-/.test(p.seat)).map(p=>p.seat)).size;
+  const rowA=a=>({a,seat:seatsOf(a),on:reg.filter(p=>p.area===a&&p.status==='재직').length,off:reg.filter(p=>p.area===a&&p.status==='휴직').length,
+    vac:kiNow.filter(p=>p.area===a&&p.kind==='미발령 대체').length,
+    han:kiNow.filter(p=>p.area===a&&p.kind==='한시적 기간제').length,out:kiNow.filter(p=>p.area===a&&p.kind==='한시적 정원외 기간제').length,
+    ki:kiNow.filter(p=>p.area===a).length});
+  const AR=[...areas,'사서'].map(rowA);
+  const T=AR.reduce((t,r)=>{for(const k in r)if(k!=='a')t[k]=(t[k]||0)+r[k];return t},{a:'계'});
+  $('#s-sum').innerHTML=`
+  <div class="cards">
+   ${card('교사 정원',seatsCount(),'교장·교감 제외')}
+   ${card('정규 재직',reg재직,'휴직 '+reg휴직+'명 별도')}
+   ${card('근무 중 기간제',kiNow.length,kinds.map(k=>k.replace(' 기간제','')+' '+kc(k)).join(' · '))}
+   ${card('실제 근무 교원',2+reg재직+kiNow.length,'교장·교감 + 정규 재직 + 기간제')}
+   ${card('2027.3.1.자 전보 만기',mangiN+'명','초빙기간 중 2명 별도')}
+   ${card('근평·다면평가 대상',dmN+'명',`정규 ${reg.length} − 제외 ${reg.length-dmN}`)}
+   ${card('다면평가자 최소 인원',raterNeed+'명',`대상 ${dmN}명 기준`)}
+   ${card('성과급 대상(예상)',bonusN+'명','정규 + 기간제, 실근무 2개월 이상')}
+  </div>
+  <div class="box"><h2>교과별 정원·현원</h2><div id="areaT"></div>
+  <ul class="notes"><li>미발령 = 정원 자리가 비어 기간제가 근무하는 자리입니다. 한시적 정원외(사서·특수)는 정원 밖입니다.</li><li>영어회화강사 1명은 교원 수에 넣지 않았습니다.</li></ul></div>`;
+  function seatsCount(){return new Set(P.filter(p=>/^정원-/.test(p.seat)).map(p=>p.seat)).size}
+  table($('#areaT'),[{h:'교과',v:r=>r.a},{h:'정원',n:1,v:r=>r.seat},{h:'정규 재직',n:1,v:r=>r.on},{h:'휴직',n:1,v:r=>r.off},{h:'미발령',n:1,v:r=>r.vac},
+    {h:'한시적 기간제',n:1,v:r=>r.han},{h:'한시적 정원외',n:1,v:r=>r.out},{h:'기간제 계',n:1,v:r=>r.ki}],[...AR,T].map(r=>({...r,name:''})));
+})();
+
+// 전체 명부
+(function(){
+  const el=$('#s-all');
+  el.innerHTML=`<div class="tools"><input type="search" id="q" placeholder="이름·교과·업무·담임 찾기" aria-label="찾기">
+   <span id="fchips"></span><span class="muted" id="cnt"></span></div><div id="allT"></div>
+   <ul class="notes"><li>줄을 누르면 한 사람의 모든 정보가 열립니다. 제목 칸을 누르면 정렬됩니다.</li><li>실근무일 = 2026.3.1.~2027.2.28.(365일) − 휴직 − 하루 단위 휴가(결재 끝난 것 + 신청 중인 것). 반일·조퇴·외출은 빼지 않습니다.</li></ul>`;
+  const F=['전체','정규','기간제','관리자','강사','휴직','담임','부장'];let f='전체';
+  $('#fchips').innerHTML=F.map(x=>`<button class="chip${x===f?' on':''}" data-f="${x}">${x}</button>`).join(' ');
+  const cols=[num(),{h:'성명',v:p=>p.name,f:p=>`<b>${esc(p.name)}</b>`},{h:'구분',v:p=>p.type+(p.kind?'·'+p.kind:'')},{h:'자리',v:p=>p.seat},{h:'교과',v:p=>p.subj},
+   {h:'상태',v:p=>p.status,f:p=>badge(p.status)},{h:'담임',v:p=>p.homeroom==='-'?'':p.homeroom},{h:'부장',v:p=>p.head},{h:'업무',w:1,v:p=>p.duty},
+   {h:'호봉',v:p=>p.step},{h:'경력(년)',n:1,v:p=>p.years??''},{h:'구월중 시작',v:p=>dot(p.mangi?.start||p.cs||'')},
+   {h:'실근무일',n:1,v:p=>p.workDays??''},{h:'근평',v:p=>p.geunpyeong,f:p=>badge(p.geunpyeong)},{h:'성과급',v:p=>p.bonus,f:p=>badge(p.bonus)},
+   {h:'전보',v:p=>p.mangi?.verdict||'',f:p=>badge(p.mangi?.verdict||'')}];
+  function draw(){
+    const q=$('#q').value.trim();
+    let r=P.filter(p=>f==='전체'||p.type===f||(f==='휴직'&&p.status==='휴직')||(f==='담임'&&p.homeroom&&p.homeroom!=='-')||(f==='부장'&&p.head));
+    if(f!=='기간제'&&f!=='전체')r=r.filter(p=>p.status!=='종료');
+    if(q)r=r.filter(p=>[p.name,p.subj,p.area,p.duty,p.homeroom,p.kind,p.seat].join(' ').includes(q));
+    $('#cnt').textContent=r.length+'명';table($('#allT'),cols,r);
+  }
+  $('#fchips').onclick=e=>{if(!e.target.dataset.f)return;f=e.target.dataset.f;$('#fchips').querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f===f));draw()};
+  $('#q').oninput=draw;draw();
+})();
+
+// 전보 만기
+(function(){
+  const r=reg.filter(p=>p.mangi).sort((a,b)=>(b.mangi.months||0)-(a.mangi.months||0));
+  const el=$('#s-mangi');
+  el.innerHTML=`<div class="box"><h2>2027. 3. 1.자 전보 만기 판정</h2>
+  <p class="muted" style="margin:0 0 10px">기준일 2027. 2. 28. · 현임교 근무 5년(휴직·파견 기간 제외, 남은 날이 15일 이상이면 1월) · 인사관리기준(중등)·동부 세부기준 제6조제2항제1호</p>
+  <div class="tools"><button class="chip on" data-m="all">전체</button> <button class="chip" data-m="만기">만기만</button> <button class="chip" data-m="soon">2028.2.말 만기 예정</button></div>
+  <div id="mT"></div>
+  <ul class="notes"><li data-note="n01"></li>
+  <li>2027.3.1.자 전보 계획 공문(작년 기준 구월중학교-17175·18217)이 오면 바뀐 조항을 다시 확인해야 합니다.</li>
+  <li>예상 만기는 앞으로 휴직이 더 없다고 보고 계산했습니다.</li></ul></div>`;
+  const cols=[num(),{h:'성명',v:p=>p.name,f:p=>`<b>${esc(p.name)}</b>`},{h:'과목',v:p=>p.subj},{h:'상태',v:p=>p.status,f:p=>badge(p.status)},
+   {h:'구월중 시작',v:p=>dot(p.mangi.start)},{h:'뺀 기간(휴직·파견)',v:p=>p.mangi.excl},{h:'2027.2.28. 근속',v:p=>p.mangi.tenure},
+   {h:'개월',n:1,v:p=>p.mangi.months},{h:'판정',v:p=>p.mangi.verdict,f:p=>badge(p.mangi.verdict)},{h:'예상 만기',v:p=>p.mangi.expect},{h:'비고',w:1,v:p=>p.mangi.note}];
+  let m='all';
+  const draw=()=>table($('#mT'),cols,r.filter(p=>m==='all'||(m==='만기'?p.mangi.verdict==='만기':p.mangi.expect==='2028.2.말')));
+  el.querySelector('.tools').onclick=e=>{if(!e.target.dataset.m)return;m=e.target.dataset.m;el.querySelectorAll('.tools .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===m));draw()};
+  draw();
+})();
+
+// 다면평가·근평
+(function(){
+  const tgt=reg.filter(p=>p.geunpyeong==='대상'), ex=reg.filter(p=>p.geunpyeong!=='대상');
+  const raters=reg.filter(p=>p.rater==='가능');
+  const n=tgt.length, need=n>=36?8:n>=31?7:n>=26?6:n>=21?5:n>=16?4:3;
+  const el=$('#s-dm');
+  el.innerHTML=`<div class="cards">
+   <div class="card"><div class="k">교사(A) 정규 전체</div><div class="v">${reg.length}</div><div class="d">재직 + 휴직</div></div>
+   <div class="card"><div class="k">평정 제외(B)</div><div class="v">${ex.length}</div><div class="d">실근무 2개월 미만</div></div>
+   <div class="card"><div class="k">평정·다면평가 대상</div><div class="v">${n}</div><div class="d">A − B</div></div>
+   <div class="card"><div class="k">다면평가자 후보</div><div class="v">${raters.length}</div><div class="d">최소 ${need}명 선정, 2배수 ${need*2}명 추천</div></div></div>
+  <div class="two"><div class="box"><h2>평정 제외(B)</h2><div id="exT"></div></div>
+  <div class="box"><h2>다면평가자 선정 기준</h2><ul class="notes" style="color:var(--ink)">
+   <li>평가일 현재(2027. 2. 28.) 구월중에서 실제 근무 10개월 이상인 정규교사</li>
+   <li>휴직·파견·직위해제·징계처분 중인 사람, 기간제 등 계약직은 평가자가 될 수 없음</li>
+   <li>위원장(교감)은 평가할 수 없음. 관리위원은 평가자가 될 수 있음</li>
+   <li>평가대상 36명 이상이면 8명 이상(31~35명 7명, 26~30명 6명)</li>
+   <li>교과·경력·업무부서·성별을 고려해 2배수 추천 → 교장이 최종 선정</li>
+   <li data-note="n02"></li></ul>
+   <p class="muted" style="font-size:12px;margin:8px 0 0">근거: 2026학년도 교사 다면평가 시행 계획(인천시교육청, 구월중학교-2490)</p></div></div>
+  <div class="box"><h2>평정·다면평가 대상자 명단 (${n}명)</h2>
+  <div class="tools"><select id="dmSort"><option value="subj">교과순</option><option value="name">이름순</option><option value="dept">업무부서순</option></select>
+  <label><input type="checkbox" id="onlyR"> 평가자 후보만</label></div><div id="dmT"></div>
+  <ul class="notes"><li>'12/7~10 휴가'는 다면평가 실시 예정 기간에 휴가가 잡힌 사람입니다. 평가자를 고를 때 참고하세요.</li><li>휴가 일수는 근무상황목록의 하루 단위 휴가(연가·병가·공가·특별휴가 등)를 더한 값입니다. 연수(교육공무원법 제41조)는 근무로 봅니다.</li></ul></div>`;
+  table($('#exT'),[{h:'성명',v:p=>p.name},{h:'교과',v:p=>p.subj},{h:'휴직',w:1,v:p=>(p.leaves||[]).map(l=>`${l.kind} ${dot(l.s)}~${dot(l.e)}`).join(' / ')},{h:'실근무일',n:1,v:p=>p.workDays}],ex);
+  const dept=p=>(p.duty||'').split('_')[0];
+  const cols=[num(),{h:'성명',v:p=>p.name,f:p=>`<b>${esc(p.name)}</b>`},{h:'교과',v:p=>p.subj},{h:'성별',v:p=>p.sex},{h:'경력(년)',n:1,v:p=>p.years},
+    {h:'업무부서',v:dept},{h:'부장',v:p=>p.head},{h:'담임',v:p=>p.homeroom==='-'?'':p.homeroom},{h:'구월중 시작',v:p=>dot(p.mangi?.start)},
+    {h:'휴가(일)',n:1,v:p=>p.vacDone+p.vacPlan},{h:'실근무일',n:1,v:p=>p.workDays},{h:'평가자 후보',v:p=>p.rater,f:p=>badge(p.rater)},
+    {h:'12/7~10 휴가',v:p=>p.dmAway||'',f:p=>p.dmAway?`<span class="b a">${esc(p.dmAway)}</span>`:''}];
+  function draw(){
+    let r=tgt.slice();if($('#onlyR').checked)r=r.filter(p=>p.rater==='가능');
+    const k=$('#dmSort').value;
+    r.sort((a,b)=>k==='name'?a.name.localeCompare(b.name,'ko'):k==='dept'?dept(a).localeCompare(dept(b),'ko')||a.name.localeCompare(b.name,'ko'):(a.seat||'').localeCompare(b.seat||''));
+    table($('#dmT'),cols,r);
+  }
+  $('#dmSort').onchange=draw;$('#onlyR').onchange=draw;draw();
+})();
+
+// 성과급
+(function(){
+  const r=P.filter(p=>p.type==='정규'||p.type==='기간제');
+  const el=$('#s-bonus');
+  const y=r.filter(p=>p.bonus==='대상');
+  el.innerHTML=`<div class="cards">
+   <div class="card"><div class="k">대상(예상)</div><div class="v">${y.length}</div><div class="d">정규 ${y.filter(p=>p.type==='정규').length} · 기간제 ${y.filter(p=>p.type==='기간제').length}</div></div>
+   <div class="card"><div class="k">제외(예상)</div><div class="v">${r.length-y.length}</div><div class="d">실근무 2개월(60일) 미만</div></div></div>
+  <div class="box"><h2>2026학년도 성과상여금 지급 대상 (평가기간 ${DATA.meta.period})</h2>
+  <div class="tools"><button class="chip on" data-b="all">전체</button> <button class="chip" data-b="대상">대상</button> <button class="chip" data-b="제외">제외</button> <button class="chip" data-b="ki">기간제만</button></div>
+  <div id="bT"></div>
+  <ul class="notes"><li>실제 근무 2개월 이상(휴직·직위해제·30일 이상 휴가 등을 빼고, 나뉜 기간을 합칠 때는 60일 = 2개월). 8시간 미만 휴가·지각·조퇴·외출은 빼지 않습니다.</li>
+  <li data-note="n03"></li>
+  <li>정량평가(학습지도 30·생활지도 30·전문성 개발 10·담당업무 30)는 다면평가 정량평가와 같은 기준입니다(2026 구월중 다면평가 정량평가 기준_최종).</li>
+  <li>육아휴직자에게 불리한 지표(감점, 비근무기간 감점)는 쓰지 않습니다.</li></ul></div>`;
+  const cols=[num(),{h:'성명',v:p=>p.name,f:p=>`<b>${esc(p.name)}</b>`},{h:'구분',v:p=>p.type+(p.kind?'·'+p.kind:'')},{h:'교과',v:p=>p.subj},{h:'상태',v:p=>p.status,f:p=>badge(p.status)},
+   {h:'근무 기간',v:p=>p.type==='기간제'?`${dot(p.cs)}~${dot(p.ce)}`:(p.leaves?.length?'휴직 있음':'학년도 전체')},
+   {h:'휴직(일)',n:1,v:p=>p.leaveDays||0},{h:'휴가(일)',n:1,v:p=>(p.vacDone||0)+(p.vacPlan||0)},{h:'실근무일',n:1,v:p=>p.workDays},
+   {h:'판정',v:p=>p.bonus,f:p=>badge(p.bonus)},{h:'비고',w:1,v:p=>p.vacLong||''}];
+  let b='all';
+  const draw=()=>table($('#bT'),cols,r.filter(p=>b==='all'||(b==='ki'?p.type==='기간제':p.bonus.startsWith(b))));
+  el.querySelector('.tools').onclick=e=>{if(!e.target.dataset.b)return;b=e.target.dataset.b;el.querySelectorAll('.tools .chip').forEach(c=>c.classList.toggle('on',c.dataset.b===b));draw()};
+  draw();
+})();
+
+// 기간제
+(function(){
+  const el=$('#s-ki');
+  el.innerHTML=`<div class="box"><h2>기간제교사 임용 현황 (근무 중 ${kiNow.length}명, 종료 ${ki.length-kiNow.length}명)</h2><div id="kT"></div>
+  <ul class="notes"><li>출처: 기간제교사 임용 내부기안·임용조서, 2026 기간제교원 현황 조사표(4.1. 기준).</li></ul></div>`;
+  table($('#kT'),[num(),{h:'성명',v:p=>p.name,f:p=>`<b>${esc(p.name)}</b>`},{h:'상태',v:p=>p.status,f:p=>badge(p.status)},{h:'교과',v:p=>p.subj},{h:'구분',v:p=>p.kind},
+   {h:'대체 대상',v:p=>p.replace},{h:'자격',v:p=>p.cert},{h:'호봉',n:1,v:p=>p.step},{h:'계약 기간',v:p=>`${dot(p.cs)}~${dot(p.ce)}`},{h:'최초 계약일',v:p=>dot(p.firstContract)},
+   {h:'담임',v:p=>p.homeroom==='-'?'':p.homeroom},{h:'근거 기안',v:p=>p.basis},{h:'비고',w:1,v:p=>p.note}],
+   ki.slice().sort((a,b)=>(a.status==='종료')-(b.status==='종료')));
+})();
+
+// 휴직·결원
+(function(){
+  const el=$('#s-leave');
+  const L=[];reg.forEach(p=>(p.leaves||[]).forEach(l=>L.push({...l,name:p.name,subj:p.subj,seat:p.seat,sub:p.sub})));
+  const V=kiNow.filter(p=>p.kind==='미발령 대체');
+  el.innerHTML=`<div class="box"><h2>정규교원 휴직 (2026학년도 발령분)</h2><div id="lT"></div></div>
+  <div class="box"><h2>미발령(공석) 자리</h2><div id="vT"></div></div>
+  <div class="box"><h2>한 번에 10일 이상 쓴 휴가</h2><div id="longT"></div>
+  <ul class="notes"><li data-note="n04"></li><li>휴직 종류는 법정 명칭까지만 적었습니다.</li></ul></div>`;
+  table($('#lT'),[{h:'성명',v:p=>p.name},{h:'교과',v:p=>p.subj},{h:'자리',v:p=>p.seat},{h:'종류',v:p=>p.kind},{h:'기간',v:p=>`${dot(p.s)}~${dot(p.e)}`},{h:'대체 기간제',v:p=>p.sub},{h:'발령 근거',w:1,v:p=>p.basis}],L);
+  table($('#vT'),[{h:'자리',v:p=>p.seat},{h:'교과',v:p=>p.subj},{h:'근무 기간제',v:p=>p.name},{h:'계약 기간',v:p=>`${dot(p.cs)}~${dot(p.ce)}`},{h:'비고',w:1,v:p=>p.note}],V);
+  table($('#longT'),[{h:'성명',v:p=>p.name},{h:'구분',v:p=>p.type},{h:'내용',w:1,v:p=>p.vacLong}],P.filter(p=>p.vacLong));
+})();
+
+// 기준·확인
+$('#s-check').innerHTML=`<div class="two"><div class="box"><h2>판정 기준</h2><ul class="notes" style="color:var(--ink)">
+<li><b>전보 만기</b>: 동일교 5년(휴직·파견 제외, 남은 15일 이상은 1월). 기준일 2027. 2. 28. 초빙은 초빙 이후 경력만.</li>
+<li><b>근평 교사(A)</b>: 정원 자리 정규교사 전원(재직·휴직·파견 포함). 교장·교감·기간제·강사 제외.</li>
+<li><b>평정 제외(B)</b>: 2026.3.1.~2027.2.28. 실근무 2개월 미만, 수석교사, 풀타임 근무시간 면제자. 2027.1.1. 이전 복직해 2개월을 채우면 B에서 빠짐.</li>
+<li><b>다면평가 대상</b>: 평정단위 학년도 실근무 2개월 이상 정규교사.</li>
+<li><b>다면평가자</b>: 2027.2.28. 현재 구월중 실근무 10개월 이상 정규교사(휴직 중·계약직 제외).</li>
+<li><b>성과급</b>: 평가기간 실근무 2개월 이상(정규·기간제). 세부는 2026학년도 지침으로 확인.</li></ul></div>
+<div class="box"><h2>확인 상태</h2><ul class="notes" style="color:var(--ink)">
+<li data-note="n05"></li>
+<li data-note="n06"></li>
+<li data-note="n07"></li>
+<li data-note="n08"></li>
+<li><span class="b a">남음</span> 2027.3.1.자 전보내신서 공문 접수 후 조항 재확인</li>
+<li><span class="b a">남음</span> 2027.1.1. 이전 복직 예정자가 생기면 근평 B 다시 계산</li>
+<li><span class="b a">남음</span> 기간제 성과급 산정(다른 학교 근무 합산, 계약 해지자) 지침 확인</li>
+<li data-note="n09"></li></ul></div></div>
+<div class="box"><h2>자료 출처</h2><ul class="notes">
+<li>구월중_2026_교원현황_정리.xlsx (2026.9.30. 기준, 기간제 임용 기안·휴복직 발령 공문으로 보정)</li>
+<li>NEIS 기관별 교원현황·휴직현황 (2026.10.14. 출력) — 호봉, 경력, 임용일</li>
+<li>구월중_2027.3.1.자_전보_만기자_현황.xlsx (2026.10.14.)</li>
+<li>NEIS 근무상황목록 2026 (하루 단위 휴가만 집계)</li>
+<li>2026학년도 교사 다면평가 시행 계획, 2026 구월중 다면평가 정량평가 기준_최종</li>
+<li>연락처·생년월일·개인번호는 싣지 않았습니다.</li></ul></div>`;
+
+// 상세
+const dlg=$('#dlg');
+function detail(name){
+  const p=P.find(x=>x.name===name);if(!p)return;
+  const rows=[['구분',p.type+(p.kind?' · '+p.kind:'')],['자리',p.seat],['교과',`${p.area||''} / ${p.subj||''}`],['상태',p.status],['성별',p.sex],['자격',p.cert],['호봉',p.step],
+   ['교육경력',p.years!==undefined&&p.years!==''?p.years+'년':''],['최초 임용',dot(p.first)],['담임',p.homeroom==='-'?'':p.homeroom],['부장',p.head],['업무',p.duty],
+   ['계약 기간',p.cs?`${dot(p.cs)}~${dot(p.ce)}`:''],['대체 대상',p.replace],['근거 기안',p.basis],['대체 기간제',p.sub],
+   ['휴직',(p.leaves||[]).map(l=>`${l.kind} ${dot(l.s)}~${dot(l.e)} (${l.basis})`).join('<br>')],
+   ['휴가',p.vacKinds?`${p.vacKinds} (결재 ${p.vacDone}일${p.vacPlan?', 신청 중 '+p.vacPlan+'일':''})`:''],
+   ['실근무일',p.workDays!==undefined?p.workDays+'일':''],['근평',p.geunpyeong],['다면평가자',p.rater],['성과급',p.bonus],
+   ['전보 만기',p.mangi?`${p.mangi.verdict} · ${p.mangi.tenure} (시작 ${dot(p.mangi.start)})${p.mangi.note?' · '+p.mangi.note:''}`:''],['비고',p.note]];
+  $('#dlgT').textContent=p.name;
+  $('#dlgB').innerHTML=rows.filter(r=>r[1]).map(([k,v])=>`<dt>${k}</dt><dd>${k==='휴직'?v:esc(v)}</dd>`).join('');
+  dlg.showModal();
+}
+// 테마
+$('#themeBtn').onclick=()=>{const r=document.documentElement,c=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=c==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('gwTheme',n)}catch(e){}};
+try{const t=localStorage.getItem('gwTheme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+let start='sum';try{start=localStorage.getItem('gwTab')||'sum'}catch(e){}
+show(TABS.some(t=>t[0]===start)?start:'sum');
+</script></body></html>
