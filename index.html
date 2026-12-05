@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>구월중학교 교직원 홈</title>
-<meta name="built" content="2026. 12. 05. 23:42">
+<meta name="built" content="2026. 12. 06. 01:04">
 <style>
 :root{--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--grid:#d4d4d4;--plan:#fff2cc;--low:#ffc7ce;--high:#ddebf7;--accent:#1d4ed8;--bg:#f8fafc}
 *{box-sizing:border-box}
@@ -275,15 +275,49 @@ header .tabs a.on{color:#2f3a41}
 .lgrp{border-radius:18px}
 @media (max-width:900px){.homeband{margin:-14px -12px 18px;padding:16px 12px}}
 @media (max-width:520px){.tiles{grid-template-columns:repeat(2,1fr);gap:18px 12px}.tile .nm{font-size:13.5px}}
+/* 로그인·권한 메뉴 */
+#authBox{display:flex;align-items:center;gap:8px}
+#authBox .who{color:#fff;font-size:13px;font-weight:600;opacity:.92;white-space:nowrap}
+#authBox button{font:inherit;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;white-space:nowrap}
+#authBox button:hover{background:rgba(255,255,255,.24)}
+#authBox a.apply{color:#ffe08a;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+header .tabs a.pt{position:relative}
+header .tabs a.pt:before{content:"🔒";font-size:11px;margin-right:4px}
+.au{max-width:980px}
+.au h2{font-size:24px;font-weight:800;letter-spacing:-.03em;color:#14215a;margin:0 0 6px}
+.au .lead{color:#6b7280;margin:0 0 18px;font-size:14px}
+.au .grp{margin:20px 0 10px;font-size:15px;font-weight:800;color:#334155;display:flex;align-items:center;gap:8px}
+.au .grp:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.au .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.au .pc{display:block;background:#fff;border-radius:14px;box-shadow:var(--card);padding:14px 16px;text-decoration:none;color:#1f2937;border:1px solid #eef1f7;transition:transform .15s}
+.au a.pc:hover{transform:translateY(-2px);border-color:#c7d2fe}
+.au .pc b{display:block;font-size:15px}.au .pc span{display:block;color:#6b7280;font-size:13px;margin-top:4px}
+.au .pc.note{background:#f8fafc;border-style:dashed}
+.au form{background:#fff;border-radius:14px;box-shadow:var(--card);padding:20px 22px;max-width:560px}
+.au label{display:block;font-size:13px;font-weight:700;color:#475569;margin:12px 0 5px}
+.au input,.au textarea,.au select{width:100%;font:inherit;font-size:14px;padding:9px 11px;border:1px solid #d6dbe6;border-radius:9px}
+.au textarea{min-height:80px}
+.au .btnp{margin-top:16px;font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;background:var(--accent);color:#fff;cursor:pointer}
+.au .stat{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;background:#fef3c7;color:#92400e}
+.au .stat.ok{background:#d1fae5;color:#065f46}.au .stat.no{background:#fee2e2;color:#991b1b}
+.au table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--card);font-size:13.5px}
+.au th,.au td{padding:9px 10px;border-bottom:1px solid #eef1f7;text-align:left;vertical-align:top}
+.au td .roles label{display:inline-flex;align-items:center;gap:4px;margin:0 10px 4px 0;font-weight:600;color:#1f2937}
+.au td .roles input{width:auto}
+.au td select{width:auto;padding:5px 8px}
+.au tr.wait{background:#fffbeb}
+.au .msg{margin-top:10px;font-size:13.5px;color:#b91c1c}.au .msg.ok{color:#047857}
+
 </style>
 </head>
 <body>
 <header>
   <h1><svg class="school-logo" data-school-logo xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1205 1205" role="img" aria-label="구월중학교 교표"><title>구월중학교 교표</title><g transform="translate(-2200 -896)"><path d="M2200 1498.5C2200 1165.75 2469.75 896 2802.5 896 3135.25 896 3405 1165.75 3405 1498.5 3405 1831.25 3135.25 2101 2802.5 2101 2469.75 2101 2200 1831.25 2200 1498.5Z" fill="#EFD311" fill-rule="evenodd"/><path d="M2450.9 1499C2580.99 1499 2698.77 1551.69 2784.03 1636.87L2805.09 1660.02 2826.15 1636.87C2911.41 1551.69 3029.19 1499 3159.28 1499 3240.59 1499 3317.09 1519.58 3383.84 1555.81L3401 1566.23 3392.77 1620.14C3336.56 1894.57 3093.54 2101 2802.26 2101 2510.98 2101 2267.96 1894.57 2211.75 1620.14L2204 1569.37 2226.34 1555.81C2293.09 1519.58 2369.59 1499 2450.9 1499Z" fill="#3752A4" fill-rule="evenodd"/><path d="M2929.77 1204.2 2929.77 1245.08 3047.1 1245.08 3047.1 1204.2ZM2929.77 1134.48 2929.77 1175.36 3047.1 1175.36 3047.1 1134.48ZM2578.45 1071 2617.35 1071 2617.35 1105.65 2696.39 1105.65 2735.29 1105.65 2736.38 1105.65 2736.38 1134.48 2735.29 1134.48 2735.29 1307.49C2735.29 1339.34 2770.12 1365.16 2813.08 1365.16 2856.04 1365.16 2890.87 1339.34 2890.87 1307.49L2890.87 1105.65 2891.52 1105.65 2929.77 1105.65 3047.1 1105.65 3086 1105.65 3086 1134.48 3086 1175.36 3086 1204.2 3086 1245.08 3086 1273.91 3086 1394 3047.1 1394 3047.1 1273.91 2929.77 1273.91 2929.77 1307.49C2929.77 1355.27 2877.53 1394 2813.08 1394 2748.64 1394 2696.39 1355.27 2696.39 1307.49L2696.39 1134.48 2617.35 1134.48 2617.35 1290.49C2617.35 1335.95 2577.35 1373.88 2524.18 1382.65L2503.53 1384.33 2503.53 1352.97 2516.34 1351.93C2551.79 1346.08 2578.45 1320.8 2578.45 1290.49L2578.45 1134.48 2503 1134.48 2503 1105.65 2578.45 1105.65Z" fill="#FFFFFF" fill-rule="evenodd"/><path d="M2827.57 1745.18 2827.57 1936.01 2843.55 1934.44C2931.52 1917.9 3000.95 1849.25 3018.71 1761.93L3020.38 1745.18ZM2584.69 1745.18 2587.27 1766.44C2606.85 1853.37 2677.7 1920.55 2766 1935.25L2783.88 1936.63 2783.88 1745.18ZM3143.05 1487.09C3204.17 1485.91 3266.09 1496.32 3325.54 1519.15 3349.31 1528.28 3372.05 1539.15 3393.64 1551.59L3402 1557.31 3401.84 1560.44 3395.88 1599.45 3374.45 1584.8C3354.59 1573.36 3333.65 1563.35 3311.77 1554.94 3158.55 1496.1 2987.42 1526.89 2864.97 1630.6L2827.57 1667.66 2827.57 1701.52 3099.06 1701.52 3099.06 1745.18 3060.91 1745.18 3058.42 1770.03C3037.4 1873.39 2955.22 1954.65 2851.09 1974.23L2827.57 1976.54 2827.57 2099.73 2802.32 2101 2783.88 2100.07 2783.88 1977.08 2759.29 1975.19C2654.77 1957.79 2570.91 1878.27 2547.73 1775.37L2544.07 1745.18 2505.94 1745.18 2505.94 1701.52 2783.88 1701.52 2783.88 1667.88 2749.45 1633.13C2627.44 1527.94 2455.75 1495.83 2301.64 1554.2 2279.62 1562.53 2258.56 1572.49 2238.57 1583.9L2209.4 1603.68 2203 1561.81 2219.52 1550.61C2241.24 1538.21 2264.12 1527.4 2288.03 1518.34 2455.45 1454.94 2641.97 1489.82 2774.51 1604.09L2805.21 1635.07 2822.67 1616.9C2910.78 1534.61 3025.41 1489.37 3143.05 1487.09Z" fill="#FFFFFF" fill-rule="evenodd"/></g></svg>구월중학교 교직원 홈</h1>
   <nav class="tabs"><a href="#home" id="tabH">홈</a><a href="#guide" id="tabG">안내</a><a href="#cal" id="tabC">학사일정</a><a href="#chang" id="tabB">창체 활동</a><a href="#cur" id="tabD">교육과정</a><a href="#sisu" id="tabE">수업시수표</a><a href="#hours" id="tabA">학급별 교과 시수</a></nav>
-  <div class="hright"><span class="meta"><span id="meta"></span><span id="ch_meta"></span></span><span id="syncMsg"></span><button class="sync" id="syncBtn" title="나이스 시간표를 다시 받아 이 페이지를 새로 만듭니다(2~3분)">⟳ 동기화</button></div>
+  <div class="hright"><span class="meta"><span id="meta"></span><span id="ch_meta"></span></span><span id="authBox"></span><span id="syncMsg"></span><button class="sync" id="syncBtn" title="나이스 시간표를 다시 받아 이 페이지를 새로 만듭니다(2~3분)">⟳ 동기화</button></div>
 </header>
 <main>
+  <div id="tab-auth" class="au" hidden></div>
   <div id="tab-sisu" hidden>
     <div class="bar" style="margin:0 0 8px"><span class="seg" id="sisuseg"></span><span class="meta" id="sisumeta"></span></div>
     <section><h2 id="sisutitle"></h2>
@@ -393,7 +427,7 @@ header .tabs a.on{color:#2f3a41}
 </main>
 <div id="toast"></div>
 <script>
-const D=[]; const M={"made":"2026. 12. 05. 23:42","first":"20270302","last":"20270302","loaded":"0000. 00. 00.","proj":"","excluded":[],"nodata":true,"planh":{"1":[["교과","국어",51,68],["교과","사회",34,51],["교과","수학",51,51],["교과","과학",34,51],["교과","기술･가정",34,51],["교과","정보",34,0],["교과","체육",51,68],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",34,51],["교과","진로와직업",17,17],["교과","문제해결과 프로그래밍",0,34],["자유학기","자유학기-주제선택",68,0],["자유학기","자유학기-진로탐색",34,0],["창체","자율·자치활동",20,21],["창체","진로활동",5,8],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,0],["창체","스포츠클럽(정규 시간 외)",9,8]],"2":[["교과","국어",68,68],["교과","역사",51,51],["교과","도덕",34,34],["교과","수학",68,68],["교과","과학",68,68],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","영어",68,68],["교과","한문",34,34],["교과","슬기로운 인공지능 윤리생활",17,17],["창체","자율·자치활동",22,21],["창체","진로활동",9,9],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]],"3":[["교과","국어",68,68],["교과","사회",34,34],["교과","역사",34,34],["교과","도덕",34,34],["교과","수학",51,51],["교과","과학",51,51],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",68,68],["창체","자율·자치활동",22,21],["창체","진로활동",9,12],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]]},"s1":"20270302","e1":"20270721","s2":"20270817","e2":"20280111"}; const SUBJ={"1":["국어","사회","수학","과학","기술･가정","정보","체육","음악","미술","영어","진로와직업","문제해결과 프로그래밍","자유학기-주제선택","자유학기-진로탐색","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"2":["국어","역사","도덕","수학","과학","기술･가정","체육","영어","한문","슬기로운 인공지능 윤리생활","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"3":["국어","사회","역사","도덕","수학","과학","기술･가정","체육","음악","미술","영어","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"]}; const KIND={"1":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","자유학기","자유학기","창체","창체","창체","창체","창체"],"2":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"],"3":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"]}; const DAYS={};
+const D=[]; const M={"made":"2026. 12. 06. 01:04","first":"20270302","last":"20270302","loaded":"0000. 00. 00.","proj":"","excluded":[],"nodata":true,"planh":{"1":[["교과","국어",51,68],["교과","사회",34,51],["교과","수학",51,51],["교과","과학",34,51],["교과","기술･가정",34,51],["교과","정보",34,0],["교과","체육",51,68],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",34,51],["교과","진로와직업",17,17],["교과","문제해결과 프로그래밍",0,34],["자유학기","자유학기-주제선택",68,0],["자유학기","자유학기-진로탐색",34,0],["창체","자율·자치활동",20,21],["창체","진로활동",5,8],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,0],["창체","스포츠클럽(정규 시간 외)",9,8]],"2":[["교과","국어",68,68],["교과","역사",51,51],["교과","도덕",34,34],["교과","수학",68,68],["교과","과학",68,68],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","영어",68,68],["교과","한문",34,34],["교과","슬기로운 인공지능 윤리생활",17,17],["창체","자율·자치활동",22,21],["창체","진로활동",9,9],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]],"3":[["교과","국어",68,68],["교과","사회",34,34],["교과","역사",34,34],["교과","도덕",34,34],["교과","수학",51,51],["교과","과학",51,51],["교과","기술･가정",34,34],["교과","체육",51,51],["교과","음악",34,34],["교과","미술",34,34],["교과","영어",68,68],["창체","자율·자치활동",22,21],["창체","진로활동",9,12],["창체","동아리활동",11,12],["창체","학교스포츠클럽(정규 시간)",17,17],["창체","스포츠클럽(정규 시간 외)",6,6]]},"s1":"20270302","e1":"20270721","s2":"20270817","e2":"20280111"}; const SUBJ={"1":["국어","사회","수학","과학","기술･가정","정보","체육","음악","미술","영어","진로와직업","문제해결과 프로그래밍","자유학기-주제선택","자유학기-진로탐색","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"2":["국어","역사","도덕","수학","과학","기술･가정","체육","영어","한문","슬기로운 인공지능 윤리생활","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"],"3":["국어","사회","역사","도덕","수학","과학","기술･가정","체육","음악","미술","영어","자율·자치활동","진로활동","동아리활동","학교스포츠클럽(정규 시간)","스포츠클럽(정규 시간 외)"]}; const KIND={"1":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","자유학기","자유학기","창체","창체","창체","창체","창체"],"2":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"],"3":["교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","교과","창체","창체","창체","창체","창체"]}; const DAYS={};
 // [학년,반,구분,과목,p1,a1,p2,a2now,e2,보강]
 const P={'1':['1학기',r=>r[4],r=>r[5]],'2n':['2학기 (지금까지)',r=>r[6],r=>r[7]],'2':['2학기 (예상)',r=>r[6],r=>r[8]],'y':['연간 (예상)',r=>r[4]+r[6],r=>r[5]+r[8]]};
 let G='1',PER='y';
@@ -1044,7 +1078,8 @@ function drawGuide(){
   document.getElementById('guidemeta').textContent=GUIDE.at?`안내 페이지는 2027 계획 시트의 「안내페이지」 탭에서 고칩니다(페이지·종류·내용·주소). 시트 ${GUIDE.at} 기준`:'';
 }
 fetch(CALURL+'?action=guide').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){GUIDE=j;drawLinks();if(location.hash.startsWith('#guide'))drawGuide()}}).catch(()=>{});
-function showTab(){const h=location.hash, g=h.startsWith('#guide'), c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=h==='#chang', m=!c&&!a&&!u&&!e&&!b&&!g;
+function showTab(){const h=location.hash, g=h.startsWith('#guide'), c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=h==='#chang', m=!c&&!a&&!u&&!e&&!b&&!g&&!h.startsWith('#m/');
+document.getElementById('tab-auth').hidden=!h.startsWith('#m/');if(window.drawAuth)window.drawAuth();
 document.getElementById('tab-guide').hidden=!g;document.getElementById('tabG').className=g?'on':'';if(g)drawGuide();
 document.getElementById('tab-home').hidden=!m;document.getElementById('tabH').className=m?'on':'';
 document.getElementById('tab-sisu').hidden=!e;document.getElementById('tabE').className=e?'on':'';
@@ -1052,6 +1087,63 @@ document.getElementById('tab-cur').hidden=!u;document.getElementById('tabD').cla
 document.getElementById('tab-cal').hidden=!c;document.getElementById('tab-hours').hidden=!a;document.getElementById('tab-chang').hidden=!b;
 document.getElementById('tabA').className=a?'on':'';document.getElementById('tabB').className=b?'on':'';document.getElementById('tabC').className=c?'on':''}
 window.addEventListener('hashchange',showTab);showTab();
+</script>
+<script type="module">
+// ---------- 로그인·권한(Firebase Auth 구글 로그인 → 연동 서버가 시트 「권한」 탭으로 역할 확인) ----------
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const app=initializeApp({apiKey:'AIzaSyDQCGNSR5iAl4Q83JXfF5sDXNCV357ox2I',authDomain:'guwol-staff-home.firebaseapp.com',projectId:'guwol-staff-home',appId:'1:276175836227:web:a54ad23197eab7c6f970f6'});
+const auth=getAuth(app); const box=document.getElementById('authBox'), pane=document.getElementById('tab-auth'), nav=document.querySelector('header .tabs');
+let ME=null, USER=null, ADM=null;
+const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+async function call(action,extra){const idToken=await USER.getIdToken();
+  const r=await fetch(CALURL,{method:'POST',body:JSON.stringify({action,idToken,...(extra||{})})});return r.json()}
+function drawBox(){
+  if(!USER){box.innerHTML='<button id="loginBtn" title="구글 계정으로 로그인하면 맡은 업무 메뉴가 더 보입니다">🔑 로그인</button>';
+    document.getElementById('loginBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')alert('로그인하지 못했습니다: '+e.message)});return}
+  const nm=(ME&&ME.name)||USER.displayName||USER.email;
+  box.innerHTML=`<span class="who">${E(nm)}</span>${ME&&ME.status!=='승인'?'<a class="apply" href="#m/apply">권한 신청 ›</a>':''}<button id="logoutBtn">로그아웃</button>`;
+  document.getElementById('logoutBtn').onclick=()=>signOut(auth);
+}
+function drawNav(){nav.querySelectorAll('a.pt').forEach(a=>a.remove());
+  ((ME&&ME.menus)||[]).forEach(m=>{const a=document.createElement('a');a.href='#m/'+m.key;a.className='pt';a.textContent=m.name;nav.appendChild(a)});
+  const h=location.hash; nav.querySelectorAll('a.pt').forEach(a=>a.className='pt'+(a.getAttribute('href')===h?' on':''))}
+function applyForm(){const st=ME?ME.status:'없음';
+  const badge=st==='대기'?'<span class="stat">승인 대기 중</span>':st==='거절'?'<span class="stat no">거절됨 · 다시 신청할 수 있습니다</span>':'';
+  return `<h2>권한 신청</h2><p class="lead">로그인한 구글 계정(${E(USER.email)})으로 맡은 업무 메뉴를 신청합니다. 관리자가 확인하고 역할을 정하면 메뉴가 나타납니다. ${badge}</p>
+  <form id="apF"><label>이름</label><input name="name" value="${E((ME&&ME.name)||USER.displayName||'')}" required>
+  <label>부서·맡은 업무 (예: 교무기획부 수업계, 교감)</label><textarea name="content" required>${E((ME&&ME.apply)||'')}</textarea>
+  <button class="btnp">${st==='대기'?'신청 내용 고치기':'신청하기'}</button><div class="msg" id="apMsg"></div></form>`}
+function menuPage(m){const g={};m.items.forEach(it=>{(g[it.group||'']=g[it.group||'']||[]).push(it)});
+  return `<h2>${E(m.name)}</h2><p class="lead">로그인한 담당자에게만 보이는 메뉴입니다. 내용은 2027 계획 시트의 「보호메뉴」 탭에서 고칩니다.</p>`+
+   Object.keys(g).map(k=>`${k?`<div class="grp">${E(k)}</div>`:''}<div class="cards">${g[k].map(it=>it.url?`<a class="pc" href="${E(it.url)}" target="_blank" rel="noopener"><b>${E(it.name)} ↗</b>${it.desc?`<span>${E(it.desc)}</span>`:''}</a>`:`<div class="pc note"><b>${E(it.name)}</b>${it.desc?`<span>${E(it.desc)}</span>`:''}</div>`).join('')}</div>`).join('')}
+function adminPage(){if(!ADM)return '<h2>권한 관리</h2><p class="lead">불러오는 중…</p>';
+  const rl=ADM.roleList||[];
+  const rows=ADM.rows.slice().sort((a,b)=>(a.status==='대기'?0:1)-(b.status==='대기'?0:1));
+  return `<h2>권한 관리</h2><p class="lead">권한 신청을 승인하고 역할을 정합니다. 역할별로 보이는 메뉴는 시트 「역할메뉴」 탭, 메뉴 내용은 「보호메뉴」 탭에서 고칩니다.</p>
+  <table><tr><th>이름·이메일</th><th>신청 내용</th><th>역할</th><th>상태</th><th></th></tr>${rows.map((r,i)=>`<tr class="${r.status==='대기'?'wait':''}" data-email="${E(r.email)}">
+   <td><b>${E(r.name)}</b><br><span class="meta">${E(r.email)}</span><br><span class="meta">${E(r.applied)}</span></td><td>${E(r.apply)}</td>
+   <td class="roles">${rl.map(x=>`<label><input type="checkbox" value="${E(x)}"${r.roles.split(/[,，/]/).map(s=>s.trim()).includes(x)?' checked':''}>${E(x)}</label>`).join('')}</td>
+   <td><select>${['승인','대기','거절'].map(s=>`<option${s===r.status?' selected':''}>${s}</option>`).join('')}</select></td>
+   <td><button class="btnp" style="margin:0;padding:6px 12px">저장</button><div class="msg"></div></td></tr>`).join('')}</table>`}
+window.drawAuth=function(){const h=location.hash; drawNav(); if(!h.startsWith('#m/'))return;
+  if(!USER){pane.innerHTML='<h2>로그인이 필요합니다</h2><p class="lead">오른쪽 위 「🔑 로그인」을 눌러 구글 계정으로 로그인해 주세요.</p>';return}
+  if(!ME){pane.innerHTML='<p class="lead">권한을 확인하는 중…</p>';return}
+  const k=h.slice(3);
+  if(k==='apply'||ME.status!=='승인'){pane.innerHTML=applyForm();
+    document.getElementById('apF').onsubmit=async ev=>{ev.preventDefault();const f=ev.target,msg=document.getElementById('apMsg');msg.className='msg';msg.textContent='보내는 중…';
+      try{const j=await call('auth_apply',{name:f.name.value,content:f.content.value});if(!j.ok)throw new Error(j.msg);msg.className='msg ok';msg.textContent='신청했습니다. 관리자가 승인하면 메뉴가 나타납니다.';await loadMe()}catch(e){msg.textContent=e.message}};return}
+  if(k==='admin'){pane.innerHTML=adminPage(); if(!ADM)call('auth_list').then(j=>{ADM=j.ok?j:{rows:[],roleList:[]};if(location.hash==='#m/admin')window.drawAuth()});
+    pane.querySelectorAll('tr[data-email]').forEach(tr=>{tr.querySelector('button').onclick=async()=>{const msg=tr.querySelector('.msg');msg.className='msg';msg.textContent='저장 중…';
+      const roles=[...tr.querySelectorAll('.roles input:checked')].map(x=>x.value), status=tr.querySelector('select').value;
+      try{const j=await call('auth_set',{email:tr.dataset.email,roles,status});if(!j.ok)throw new Error(j.msg);msg.className='msg ok';msg.textContent='저장됨';ADM=null;
+        if(tr.dataset.email===USER.email)await loadMe()}catch(e){msg.textContent=e.message}}});return}
+  const m=(ME.menus||[]).find(x=>x.key===k); pane.innerHTML=m?menuPage(m):'<h2>메뉴가 없습니다</h2><p class="lead">이 계정에 열린 메뉴가 아닙니다.</p>'};
+async function loadMe(){try{const j=await call('auth_me');if(!j.ok)throw new Error(j.msg);ME=j}catch(e){ME={status:'오류',menus:[],name:''};box.title=e.message;console.warn(e)}
+  drawBox();window.drawAuth();if(location.hash.startsWith('#m/'))showTab()}
+onAuthStateChanged(auth,u=>{USER=u;ME=null;ADM=null;drawBox();
+  if(u)loadMe();else window.drawAuth()});
+drawBox();window.drawAuth();
 </script>
 </body>
 </html>
