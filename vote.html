@@ -107,7 +107,7 @@ textarea{width:100%;min-height:62px;font:inherit;font-size:13.5px;border:1px sol
 <main>
   <div class="card intro">
     재량휴업일을 하루 지정할 때마다 정해진 수업일수를 채우느라 <b>그 학기의 방학식(종업식)이 하루씩 늦어지고 방학이 줄어듭니다</b>.
-    <b>학기별 수업일수</b>(합 192일, 학기마다 95~97일)도 고를 수 있습니다. 아래에서 쉬고 싶은 날을 골라 보면서 여름방학·겨울방학이 어떻게 바뀌는지 확인하고, <b>희망하는 날짜</b>, <b>학기별 희망 일수</b>, <b>수업일수 나누기</b>를 내 주세요.
+    <b>학기별 수업일수</b>(합 192일, 학기마다 95~97일)도 고를 수 있습니다. 아래에서 쉬고 싶은 날을 골라 보면서 여름방학·겨울방학이 어떻게 바뀌는지 확인하고, <b>희망하는 날짜</b>와 <b>수업일수 나누기</b>를 내 주세요(학기별 희망 일수는 선택).
     달력의 주황 테두리 날짜를 눌러도 고를 수 있습니다. 맨 아래에 <b>이름</b>을 적고 제출해 주세요. 결과는 교무기획부에서 학사일정을 정할 때 참고하며, 결과 화면에 이름은 나오지 않습니다.
   </div>
   <section class="sum">
@@ -214,10 +214,10 @@ function drawCal(R){const box=$('months');
 function drawSplit(){return `<div class="sem split"><h3>학기별 수업일수 <span class="cnt">합 192일 · 학기마다 95~97일</span></h3><div class="seg3">`+[95,96,97].map(d=>`<button type="button" data-d1="${d}" class="${D1===d?'on':''}">1학기 <b>${d}</b>일 · 2학기 <b>${TOTAL-d}</b>일${d===96?' (기본)':''}</button>`).join('')+`</div></div>`}
 function drawOpts(){
   const g=s=>CAND.filter(c=>c.s===s).map(c=>`<label class="opt ${SEL.has(c.d)?'on':''}" data-d="${c.d}"><input type="checkbox" ${SEL.has(c.d)?'checked':''}><div><div class="dt">${lab(c.d)}${c.cur?'<span class="tag cur">현재</span>':''}${c.warn?`<span class="tag warn">${E(c.warn)}</span>`:''}</div><div class="ds">${c.t}</div></div></label>`).join('');
-  const sel=(id,v)=>`<select id="${id}"><option value="">고르세요</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${v===n?'selected':''}>${n}일</option>`).join('')}</select>`;
+  const sel=(id,v)=>`<select id="${id}"><option value="">(선택 안 함)</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${v===n?'selected':''}>${n}일</option>`).join('')}</select>`;
   const n1=$('n1')?$('n1').value:'',n2=$('n2')?$('n2').value:'';
-  $('opts').innerHTML=drawSplit()+`<div class="sem"><h3>1학기 <span class="cnt" id="c1"></span></h3>${g(1)}<div class="want">1학기 재량휴업일은 ${sel('n1',n1===''?(MINE?MINE.n1:null):+n1)} 이 좋겠습니다.</div></div>
-    <div class="sem"><h3>2학기 <span class="cnt" id="c2"></span></h3>${g(2)}<div class="want">2학기 재량휴업일은 ${sel('n2',n2===''?(MINE?MINE.n2:null):+n2)} 이 좋겠습니다.</div></div>`;
+  $('opts').innerHTML=drawSplit()+`<div class="sem"><h3>1학기 <span class="cnt" id="c1"></span></h3>${g(1)}<div class="want"><span class="cnt">(선택)</span> 1학기 재량휴업일은 ${sel('n1',n1===''?(MINE?MINE.n1:null):+n1)} 이 좋겠습니다.</div></div>
+    <div class="sem"><h3>2학기 <span class="cnt" id="c2"></span></h3>${g(2)}<div class="want"><span class="cnt">(선택)</span> 2학기 재량휴업일은 ${sel('n2',n2===''?(MINE?MINE.n2:null):+n2)} 이 좋겠습니다.</div></div>`;
   $('opts').querySelectorAll('.seg3 button').forEach(b=>b.onclick=()=>{D1=+b.dataset.d1;$('opts').querySelectorAll('.seg3 button').forEach(x=>x.classList.toggle('on',x===b));render()});
   $('opts').querySelectorAll('.opt').forEach(o=>o.querySelector('input').onchange=()=>toggle(o.dataset.d));
   $('c1').textContent=`${[...SEL].filter(d=>d<S2).length}일 고름`;$('c2').textContent=`${[...SEL].filter(d=>d>=S2).length}일 고름`}
@@ -241,11 +241,11 @@ $('load').onclick=async()=>{if(NM().length<2){msg('이름을 적어 주세요.',
   catch(e){msg('불러오지 못했습니다: '+e.message,'err')}};
 $('submit').onclick=async()=>{
   if(NM().length<2){msg('이름을 적어 주세요.','err');$('nm').focus();return}
-  const n1=$('n1').value,n2=$('n2').value;if(n1===''||n2===''){msg('1학기·2학기 희망 일수를 골라 주세요.','err');return}
+  const n1=$('n1').value,n2=$('n2').value;
   $('submit').disabled=true;msg('저장하는 중…');
-  try{const j=await post('vote_set',{name:$('nm').value.trim(),dates:[...SEL].sort(),n1:+n1,n2:+n2,d1:D1,memo:$('memo').value});if(!j.ok)throw new Error(j.msg);
+  try{const j=await post('vote_set',{name:$('nm').value.trim(),dates:[...SEL].sort(),n1:n1===''?null:+n1,n2:n2===''?null:+n2,d1:D1,memo:$('memo').value});if(!j.ok)throw new Error(j.msg);
     try{localStorage.setItem('jaeryang_nm',$('nm').value.trim())}catch(e){}
-    MINE={n1:+n1,n2:+n2,d1:D1,dates:[...SEL],memo:$('memo').value};msg(`제출했습니다 (${j.at}). 같은 이름으로 다시 내면 고쳐집니다.`,'ok')}
+    MINE={n1:n1===''?null:+n1,n2:n2===''?null:+n2,d1:D1,dates:[...SEL],memo:$('memo').value};msg(`제출했습니다 (${j.at}). 같은 이름으로 다시 내면 고쳐집니다.`,'ok')}
   catch(e){msg('저장하지 못했습니다: '+e.message,'err')}finally{$('submit').disabled=false}};
 drawOpts();render();
 </script>
