@@ -127,7 +127,7 @@ table{border-collapse:collapse}
   <a class="back" href="./#sisu">← 교직원 홈</a>
   <h1>2027 수업시수표</h1>
   <span class="seg" id="seg"><button data-s="1" class="on">1학기</button><button data-s="2">2학기</button></span>
-  <span id="mode"></span><button class="pbtn" data-pop="popTot">📊 학기 총 시수</button><button class="pbtn" data-pop="popSlot">📊 자리별 교과 시수 <span id="lowBadge"></span></button><span class="sp"></span><span id="st">불러오는 중…</span><a id="sheet" href="#" target="_blank" rel="noopener" hidden>원본 시트 ↗</a>
+  <span id="mode"></span><button class="pbtn" data-pop="popTot">📊 학기 총 시수</button><button class="pbtn" data-pop="popSlot">📊 자리별 교과 시수 <span id="lowBadge"></span></button><button class="pbtn" type="button" onclick="openEv2026()" title="2026학년도 진로상담부·학년부 행사(내부 기안 근거)">📜 2026 행사</button><span class="sp"></span><span id="st">불러오는 중…</span><a id="sheet" href="#" target="_blank" rel="noopener" hidden>원본 시트 ↗</a>
 </header>
 <div id="gate">수업시수표를 불러오는 중입니다…</div>
 <main id="main" hidden>
@@ -149,6 +149,7 @@ table{border-collapse:collapse}
   <div class="pb"><div id="tot"></div><div id="badN" class="help"></div></div></section>
 <section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><span class="pseg"><button data-pv="1">1학기</button><button data-pv="2">2학기</button><button data-pv="all">1·2학기 함께</button></span><small id="slotNote">1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
   <div class="pb slot"><div id="slot"></div></div></section>
+<script src="ev2026.js?v=3"></script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';

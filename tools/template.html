@@ -360,7 +360,7 @@ header h1{cursor:pointer}
   </div>
   <div id="tab-cal" hidden>
     <div class="calsum" id="calsum"></div>
-    <div class="bar" style="margin:0 0 8px"><span class="seg" id="calseg"></span><span class="meta" id="calmeta"></span></div>
+    <div class="bar" style="margin:0 0 8px"><span class="seg" id="calseg"></span><span class="meta" id="calmeta"></span><button type="button" onclick="openEv2026()" style="margin-left:auto;font:inherit;font-size:13px;font-weight:700;border:1px solid #c7d2fe;background:#eef2ff;color:#14215a;border-radius:8px;padding:5px 12px;cursor:pointer" title="2026학년도 진로상담부·학년부 행사(내부 기안 근거)">📜 2026학년도 행사</button></div>
     <div class="callegend"><i style="background:#fde8e8"></i>휴업일·공휴일 <i style="background:#f1f5f9"></i>방학 <span style="color:#7c2d12;font-weight:600;margin-left:10px">■ 고사</span> <span style="color:#6b7280;margin-left:10px">(학년) 일부 학년만</span></div>
     <section id="calbox"><div class="months" id="months"></div></section>
     <section><h2>고사·학년별 주요 일정</h2><div class="wrap"><table id="callist"></table></div>
@@ -1150,5 +1150,6 @@ onAuthStateChanged(auth,u=>{USER=u;ME=null;ADM=null;drawBox();
 drawBox();window.drawAuth();
 {const sb=document.getElementById('syncBtn'),base=sb.title,mt=()=>{const t=[document.getElementById('meta'),document.getElementById('ch_meta')].map(x=>x&&x.textContent.trim()).filter(Boolean).join(' ');sb.title=(t?t+String.fromCharCode(10):"")+base};mt();['meta','ch_meta'].forEach(id=>{const el=document.getElementById(id);if(el)new MutationObserver(mt).observe(el,{childList:true,characterData:true,subtree:true})})}
 </script>
+<script src="ev2026.js?v=3"></script>
 </body>
 </html>
