@@ -124,13 +124,13 @@ textarea{width:100%;min-height:62px;font:inherit;font-size:13.5px;border:1px sol
   </div>
   <div class="cols">
     <section class="card">
-      <h2>재량휴업일 후보 <small>징검다리·연휴 잇기·수능 다음날 등 · 「현재」= 지금 학사일정 초안에 들어 있는 날</small></h2>
+      <h2>재량휴업일 후보 <small>징검다리·연휴 잇기·수능 다음날 등 · 「추천」= 교무기획부 추천 날짜</small></h2>
       <div id="opts"></div>
       <div class="sem"><h3>이름</h3><div class="want"><input id="nm" maxlength="20" placeholder="예: 홍길동" style="font:inherit;font-size:14px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;width:160px"> <button class="btn ghost" id="load" type="button" style="padding:6px 12px;font-size:13px">내 제출 불러오기</button><span class="hint">같은 이름으로 다시 내면 고쳐집니다.</span></div></div>
       <div class="sem"><h3>의견 <span class="cnt">(선택)</span></h3><textarea id="memo" maxlength="500" placeholder="예: 5월 연휴는 길게, 수능 다음날은 꼭 쉬었으면 좋겠습니다."></textarea></div>
       <div class="acts">
         <button class="btn" id="submit">제출하기</button>
-        <button class="btn ghost" id="preset" type="button">현재 학사일정 초안대로 보기</button>
+        <button class="btn ghost" id="preset" type="button">추천 날짜로 보기</button>
         <button class="btn ghost" id="clear" type="button">모두 지우기</button>
         <span id="msg"></span>
       </div>
@@ -163,7 +163,7 @@ const CAND=[
  {d:'2027-09-17',s:2,cur:1,t:'추석 연휴 뒤 → 9/14~9/19(일) 6일 · 9/13과 함께면 9일'},
  {d:'2027-10-01',s:2,t:'개천절 대체휴일(10/4 월)과 이어 → 10/1~10/4 <b>4일 연휴</b>'},
  {d:'2027-10-08',s:2,t:'한글날(10/9 토)·대체휴일(10/11 월)과 이어 → 10/8~10/11 <b>4일 연휴</b>'},
- {d:'2027-11-19',s:2,t:'수능(11/18 목, 휴업) 다음날 → 11/18~11/21 <b>4일 연휴</b>'},
+ {d:'2027-11-19',s:2,cur:1,t:'수능(11/18 목, 휴업) 다음날 → 11/18~11/21 <b>4일 연휴</b>'},
  {d:'2027-12-24',s:2,t:'성탄절(12/25 토)·대체휴일(12/27 월)과 이어 → 12/24~12/27 <b>4일 연휴</b>'},
  {d:'2027-12-31',s:2,t:'신정(1/1 토) 앞 → 12/31~1/2 <b>3일 연휴</b>'}];
 const CM={};CAND.forEach(c=>CM[c.d]=c);
@@ -213,7 +213,7 @@ function drawCal(R){const box=$('months');
   for(let m=0;m<12;m++){const y=m<10?2027:2028,mm=(m+2)%12+1;let n=0;box.querySelectorAll(`.c[data-d^="${y}-${String(mm).padStart(2,'0')}"]`).forEach(el=>{if(!/vac|hol|jae|we/.test(el.className))n++});const t=document.getElementById('ms'+y+mm);if(t)t.textContent=n?`수업 ${n}일`:'방학'}}
 function drawSplit(){return `<div class="sem split"><h3>학기별 수업일수 <span class="cnt">합 192일 · 학기마다 95~97일</span></h3><div class="seg3">`+[95,96,97].map(d=>`<button type="button" data-d1="${d}" class="${D1===d?'on':''}">1학기 <b>${d}</b>일 · 2학기 <b>${TOTAL-d}</b>일${d===96?' (기본)':''}</button>`).join('')+`</div></div>`}
 function drawOpts(){
-  const g=s=>CAND.filter(c=>c.s===s).map(c=>`<label class="opt ${SEL.has(c.d)?'on':''}" data-d="${c.d}"><input type="checkbox" ${SEL.has(c.d)?'checked':''}><div><div class="dt">${lab(c.d)}${c.cur?'<span class="tag cur">현재</span>':''}${c.warn?`<span class="tag warn">${E(c.warn)}</span>`:''}</div><div class="ds">${c.t}</div></div></label>`).join('');
+  const g=s=>CAND.filter(c=>c.s===s).map(c=>`<label class="opt ${SEL.has(c.d)?'on':''}" data-d="${c.d}"><input type="checkbox" ${SEL.has(c.d)?'checked':''}><div><div class="dt">${lab(c.d)}${c.cur?'<span class="tag cur">추천</span>':''}${c.warn?`<span class="tag warn">${E(c.warn)}</span>`:''}</div><div class="ds">${c.t}</div></div></label>`).join('');
   const sel=(id,v)=>`<select id="${id}"><option value="">(선택 안 함)</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${v===n?'selected':''}>${n}일</option>`).join('')}</select>`;
   const n1=$('n1')?$('n1').value:'',n2=$('n2')?$('n2').value:'';
   $('opts').innerHTML=drawSplit()+`<div class="sem"><h3>1학기 <span class="cnt" id="c1"></span></h3>${g(1)}<div class="want"><span class="cnt">(선택)</span> 1학기 재량휴업일은 ${sel('n1',n1===''?(MINE?MINE.n1:null):+n1)} 이 좋겠습니다.</div></div>
