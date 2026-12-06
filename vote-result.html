@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>재량휴업일 희망 조사 결과 · 구월중학교</title>
+<style>
+:root{--ink:#1f2937;--sub:#64748b;--line:#e5e7eb;--bg:#f4f6fb;--navy:#14215a;--accent:#2f5bea}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:10px 20px;display:flex;align-items:center;gap:12px}
+header h1{font-size:17px;margin:0}header .sp{flex:1}
+header button{font:inherit;font-size:13px;font-weight:700;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:5px 12px;cursor:pointer}
+main{max-width:1200px;margin:0 auto;padding:14px 18px 40px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(20,33,90,.07);padding:14px 16px;margin-bottom:12px}
+h2{font-size:15px;margin:0 0 10px;color:var(--navy)}h2 small{font-weight:600;color:var(--sub);font-size:12px;margin-left:6px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f5f7fc;white-space:nowrap}
+.bar{height:16px;background:#fed7aa;border-radius:4px;position:relative;min-width:2px;transition:width .8s}
+.bar b{position:absolute;left:6px;top:0;font-size:11.5px;color:#7c2d12;white-space:nowrap}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kp div{background:#f8fafc;border-radius:10px;padding:10px 12px;font-size:13px}
+.kp b{font-size:20px;color:var(--navy)}
+.memo{font-size:13px;border-left:3px solid #cbd5e1;padding:4px 10px;margin:6px 0;white-space:pre-wrap}
+.memo small{color:var(--sub)}
+#gate{text-align:center;padding:40px 10px;font-size:14px;color:#334155}
+</style>
+</head>
+<body>
+<header><h1>재량휴업일 희망 조사 결과</h1><span class="sp"></span><span id="who"></span><button id="refresh" hidden>↻ 새로 읽기</button><button id="loginBtn">🔑 로그인</button><button id="logoutBtn" hidden>로그아웃</button></header>
+<main>
+  <div class="card" id="gate">관리자 계정으로 로그인하면 결과가 보입니다.</div>
+  <div id="out" hidden>
+    <div class="card"><h2>응답 <small id="n"></small></h2><div class="kp" id="kp"></div></div>
+    <div class="card"><h2>날짜별 희망</h2><div id="dates"></div></div>
+    <div class="card"><h2>의견</h2><div id="memos"></div></div>
+    <div class="card"><h2>응답 목록 <small>관리자만 보이는 화면</small></h2><div id="list"></div></div>
+  </div>
+</main>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+const API='https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
+const auth=getAuth(initializeApp({apiKey:'AIzaSyDQCGNSR5iAl4Q83JXfF5sDXNCV357ox2I',authDomain:'guwol-staff-home.firebaseapp.com',projectId:'guwol-staff-home',appId:'1:276175836227:web:a54ad23197eab7c6f970f6'}));
+const $=id=>document.getElementById(id);
+const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const WD='일월화수목금토',lab=s=>{const [y,m,d]=s.split('-').map(Number);return `${m}/${d}(${WD[new Date(y,m-1,d).getDay()]})`};
+// vote.html의 후보와 같게
+const CAND=[['2027-05-04',1,'대체휴일·어린이날 사이(현재)'],['2027-05-06',1,'어린이날 다음날'],['2027-05-07',1,'5/6과 함께면 9일 연휴'],['2027-05-14',1,'부처님오신날 다음날(현재)'],['2027-07-16',1,'제헌절 대체휴일과 이어'],
+ ['2027-09-13',2,'추석 연휴 앞(현재)'],['2027-09-17',2,'추석 연휴 뒤(현재)'],['2027-10-01',2,'개천절 대체휴일과 이어'],['2027-10-08',2,'한글날 대체휴일과 이어'],['2027-11-19',2,'수능 다음날'],['2027-12-24',2,'성탄절 대체휴일과 이어'],['2027-12-31',2,'신정 앞']];
+let USER=null;
+async function load(){$('gate').textContent='불러오는 중…';
+  const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'vote_results',idToken:await USER.getIdToken()})});const j=await r.json();
+  if(!j.ok){$('out').hidden=true;$('gate').hidden=false;$('gate').textContent=j.msg||'볼 수 없습니다.';return}
+  $('gate').hidden=true;$('out').hidden=false;$('refresh').hidden=false;const R=j.rows,n=R.length;$('n').textContent=`${n}명`;
+  const avg=k=>{const a=R.map(r=>r[k]).filter(x=>x!=null);return a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'-'};
+  const dist=k=>[0,1,2,3,4,5].map(x=>`${x}일 ${R.filter(r=>r[k]===x).length}`).join(' · ');
+  $('kp').innerHTML=`<div>1학기 희망 일수 평균<br><b>${avg('n1')}일</b><br><small>${dist('n1')}</small></div><div>2학기 희망 일수 평균<br><b>${avg('n2')}일</b><br><small>${dist('n2')}</small></div>`+
+    `<div>수업일수 나누기<br>`+[95,96,97].map(d=>`1학기 ${d}·2학기 ${192-d}일 <b style="font-size:15px">${R.filter(r=>r.d1===d).length}</b>명`).join('<br>')+`</div>`;
+  const cnt={};R.forEach(r=>r.dates.forEach(d=>cnt[d]=(cnt[d]||0)+1));
+  $('dates').innerHTML='<table><tr><th>학기</th><th>날짜</th><th>내용</th><th style="width:40%">희망</th></tr>'+CAND.map(([d,s,t])=>{const v=cnt[d]||0,p=n?Math.round(v/n*100):0;
+    return `<tr><td>${s}학기</td><td><b>${lab(d)}</b></td><td>${E(t)}</td><td><div class="bar" style="width:${Math.max(p,1)}%"><b>${v}명 (${p}%)</b></div></td></tr>`}).join('')+'</table>';
+  const M=R.filter(r=>r.memo);$('memos').innerHTML=M.length?M.map(r=>`<div class="memo">${E(r.memo)} <small>— ${E(r.name)}</small></div>`).join(''):'<p style="color:#64748b">아직 없습니다.</p>';
+  $('list').innerHTML='<table><tr><th>이름</th><th>제출</th><th>1학기 희망</th><th>2학기 희망</th><th>수업일수(1·2학기)</th><th>고른 날짜</th></tr>'+R.map(r=>`<tr><td>${E(r.name)}</td><td>${E(r.at)}</td><td>${r.n1??'-'}일</td><td>${r.n2??'-'}일</td><td>${r.d1?`${r.d1}·${192-r.d1}`:'96·96'}</td><td>${r.dates.map(lab).join(', ')||'-'}</td></tr>`).join('')+'</table>'}
+$('loginBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')$('gate').textContent='로그인하지 못했습니다: '+e.message});
+$('logoutBtn').onclick=()=>signOut(auth);$('refresh').onclick=()=>load().catch(e=>$('gate').textContent=e.message);
+onAuthStateChanged(auth,u=>{USER=u;$('loginBtn').hidden=!!u;$('logoutBtn').hidden=!u;$('who').textContent=u?(u.displayName||u.email):'';
+  if(!u){$('out').hidden=true;$('refresh').hidden=true;$('gate').hidden=false;$('gate').textContent='관리자 계정으로 로그인하면 결과가 보입니다.';return}
+  load().catch(e=>{$('gate').hidden=false;$('gate').textContent='불러오지 못했습니다: '+e.message})});
+</script>
+</body>
+</html>
