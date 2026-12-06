@@ -21,6 +21,7 @@ header .tabs a{padding:8px 12px;display:flex;align-items:center}
 h1{font-size:17px;margin:0;display:flex;align-items:center;white-space:nowrap}
 .meta{color:var(--sub);font-size:13px}
 main{max-width:1280px;margin:0 auto;padding:10px 20px 40px}
+body.wide main{max-width:none}
 .bar{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:4px 0 14px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
 .seg button{border:0;background:#fff;padding:7px 14px;font:inherit;cursor:pointer;color:var(--ink);border-right:1px solid var(--line)}
@@ -1067,7 +1068,7 @@ function drawGuide(){
   document.getElementById('guidemeta').textContent=GUIDE.at?`안내 페이지는 2027 계획 시트의 「안내페이지」 탭에서 고칩니다(페이지·종류·내용·주소). 시트 ${GUIDE.at} 기준`:'';
 }
 fetch(CALURL+'?action=guide').then(r=>r.json()).then(j=>{if(j.ok&&j.rows){GUIDE=j;drawLinks();if(location.hash.startsWith('#guide'))drawGuide()}}).catch(()=>{});
-function showTab(){const h=location.hash, g=h.startsWith('#guide'), c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=h==='#chang', m=!c&&!a&&!u&&!e&&!b&&!g&&!h.startsWith('#m/');
+function showTab(){const h=location.hash, g=h.startsWith('#guide'), c=h==='#cal', a=h==='#hours', u=h==='#cur', e=h==='#sisu', b=h==='#chang', m=!c&&!a&&!u&&!e&&!b&&!g&&!h.startsWith('#m/');document.body.classList.toggle('wide',e);
 document.getElementById('tab-auth').hidden=!h.startsWith('#m/');if(window.drawAuth)window.drawAuth();
 document.getElementById('tab-guide').hidden=!g;document.getElementById('tabG').className=g?'on':'';if(g)drawGuide();
 document.getElementById('tab-home').hidden=!m;document.getElementById('tabH').className=m?'on':'';

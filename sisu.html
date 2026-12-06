@@ -21,6 +21,7 @@ body.embed .gw{max-height:calc(100vh - 150px)}
 .pop{position:fixed;z-index:50;background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(15,23,42,.28);border:1px solid #cbd5e1;display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:280px;min-height:140px}
 .pop .ph{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;background:#2f3a41;color:#fff;cursor:move;user-select:none;touch-action:none}
 .pop .ph b{font-size:14px}.pop .ph small{font-size:12px;opacity:.8;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pseg{display:inline-flex;background:rgba(255,255,255,.15);border-radius:8px;padding:2px;margin:0 8px;flex:none}.pseg button{font:inherit;font-size:12px;border:0;background:transparent;color:#fff;padding:2px 9px;border-radius:6px;cursor:pointer;font-weight:700}.pseg button.on{background:#fff;color:var(--navy)}
 .pop .px{border:0;background:rgba(255,255,255,.15);color:#fff;width:26px;height:26px;border-radius:7px;font-size:17px;cursor:pointer;flex:none}
 .pop .pb{padding:10px 12px;overflow:auto;flex:1}
 .pop.front{z-index:60}
@@ -65,11 +66,11 @@ table{border-collapse:collapse}
 .tools{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--sub);font-weight:500}
 .tools label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
 .gw{overflow:auto;max-height:calc(100vh - 120px);border:1px solid var(--line);border-radius:10px}
-.g{border-collapse:separate;border-spacing:0;font-size:13px}
-.g th,.g td{border-right:1px solid #eef0f4;border-bottom:1px solid #eef0f4;text-align:center;height:27px;min-width:38px;padding:0 2px}
+.g{border-collapse:separate;border-spacing:0;font-size:clamp(10.5px,.74vw,13px);width:100%;min-width:1080px;table-layout:fixed}
+.g th,.g td{border-right:1px solid #eef0f4;border-bottom:1px solid #eef0f4;text-align:center;height:27px;padding:0 1px;overflow:hidden;white-space:nowrap;text-overflow:clip}
 .g thead th{position:sticky;top:0;z-index:3;background:#eef2ff;color:var(--navy);font-weight:800;font-size:12px}
-.g th.dh,.g td.dt{border-left:2px solid #94a3b8;background:#f1f5f9;color:#64748b;min-width:28px;font-size:12px}
-.g td.mo{position:sticky;left:0;z-index:2;background:#f8fafc;color:#475569;font-weight:700;min-width:30px}
+.g th.dh,.g td.dt{border-left:2px solid #94a3b8;background:#f1f5f9;color:#64748b;font-size:11.5px}
+.g td.mo{position:sticky;left:0;z-index:2;background:#f8fafc;color:#475569;font-weight:700}
 .g thead th.mo{left:0;z-index:4}
 .g td.c{cursor:cell;white-space:nowrap}
 .g td.sel{outline:2px solid var(--accent);outline-offset:-2px;position:relative;z-index:1}
@@ -143,9 +144,9 @@ table{border-collapse:collapse}
   </div>
 </main>
 <div id="tip" hidden></div>
-<section class="pop" id="popTot" hidden><div class="ph"><b>학기 총 시수</b><small id="rng"></small><button class="px" data-close="popTot" aria-label="닫기">×</button></div>
+<section class="pop" id="popTot" hidden><div class="ph"><b>학기 총 시수</b><span class="pseg"><button data-pv="1">1학기</button><button data-pv="2">2학기</button><button data-pv="all">1·2학기 전체</button></span><small id="rng"></small><button class="px" data-close="popTot" aria-label="닫기">×</button></div>
   <div class="pb"><table class="t" id="tot"></table><div id="badN" class="help"></div></div></section>
-<section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><small>1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
+<section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><span class="pseg"><button data-pv="1">1학기</button><button data-pv="2">2학기</button><button data-pv="all">1·2학기 전체</button></span><small id="slotNote">1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
   <div class="pb slot"><table class="t" id="slot"></table></div></section>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -175,26 +176,39 @@ function cat(x){if(x==='1'||x==='시'||SWAP.test(x))return 'gy';if(x==='자')ret
 function kcls(v){const a=parse(v); if(!a)return 'bad'; if(a.every(x=>x===''))return '';
   if(a[0]===a[1]&&a[1]===a[2]){const x=a[0];return x==='1'?'k1':x==='시'?'ksi':x==='-'?'kdash':SWAP.test(x)?'kswap':{ja:'kja',dong:'kdong',seu:'kdong',jin:'kjin',free:'kfree'}[cat(x)]||''}
   return 'kmix'}
-function calc(){
+function calc(X){X=X||D;
   const T=[0,1,2].map(()=>({gy:0,si:0,ja:0,dong:0,seu:0,jin:0,free:0,ju:0,jt:0})), S=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))), F=[0,1,2].map(()=>[...Array(5)].map(()=>Array(8).fill(0))); let bad=0;
-  D.rows.forEach(r=>{for(let c=2;c<41;c++){if(DATECOL(c))continue;const a=parse(r[c]);if(!a){bad++;continue}
+  X.rows.forEach(r=>{for(let c=2;c<41;c++){if(DATECOL(c))continue;const a=parse(r[c]);if(!a){bad++;continue}
     const {d,p}=slotOf(c);
     a.forEach((x,g)=>{const k=cat(x);if(!k)return;if(k==='free')F[g][d][p]++;T[g][k]++;if(x==='시')T[g].si++;if(x==='주'||x==='주A'||x==='주B')T[g].ju++;if(x==='진A'||x==='진B')T[g].jt++;
       if(k==='gy'){const m=x.match(SWAP);if(m)S[g][W.indexOf(m[1])][+m[2]]++;else S[g][d][p]++}})}});
   return {T,S,F,bad}}
-function drawTop(){const {T,S,F,bad}=calc();
+let PV=null;const DS={};
+async function ensureSem(s,fresh){if(+s===SEM&&D){DS[SEM]=D;return D}if(DS[s]&&!fresh)return DS[s];
+  try{const j=await (await fetch(API+'?action=sisugrid&sem='+s+'&t='+Date.now())).json();if(j.ok)DS[s]=j}catch(e){}return DS[s]}
+function addR(a,b){const T=a.T.map((t,g)=>{const o={};for(const k in t)o[k]=t[k]+b.T[g][k];return o});
+  const m=(x,y)=>x.map((s,g)=>s.map((r,d)=>r.map((v,p)=>v+y[g][d][p])));return {T,S:m(a.S,b.S),F:m(a.F,b.F),bad:a.bad+b.bad}}
+function viewCalc(){const v=PV||String(SEM);
+  if(v==='all'){if(!DS[1]||!DS[2]){Promise.all([ensureSem(1),ensureSem(2)]).then(()=>{if(DS[1]&&DS[2])drawTop()});return calc(D)}return addR(calc(+SEM===1?D:DS[1]),calc(+SEM===2?D:DS[2]))}
+  if(+v===SEM)return calc(D);if(!DS[v]){ensureSem(v).then(x=>{if(x)drawTop()});return calc(D)}return calc(DS[v])}
+function viewSem(){const v=PV||String(SEM);return v==='all'?'all':+v}
+function drawTop(){const {T,S,F,bad}=viewCalc(),VS=viewSem();
+  document.querySelectorAll('.pseg button').forEach(b=>b.classList.toggle('on',b.dataset.pv===String(VS)));
+  {const A=DS[1]||(SEM===1?D:null),B=DS[2]||(SEM===2?D:null),R=VS==='all'?(A&&B?[A.range[0],B.range[1],A.rows.length+B.rows.length]:null):(VS===SEM?D:DS[VS])?[(VS===SEM?D:DS[VS]).range[0],(VS===SEM?D:DS[VS]).range[1],(VS===SEM?D:DS[VS]).rows.length]:null;
+   if(R)$('rng').textContent=`${R[0]} ~ ${R[1]} · ${R[2]}주`}
   const cell=(v,goal,big)=>{if(goal==null)return `<td class="${big?'big':''}">${v}</td>`;const df=v-goal;
     return `<td class="cmp ${df<0?'low':df>0?'over':'ok'}" title="수업시수표 ${v} · 편성 ${goal} · 차이 ${df>0?'+':''}${df}"><b>${v}</b><small>/${goal}</small>${df?`<i>${df>0?'+':''}${df}</i>`:''}</td>`};
   $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>스포츠클럽<br><small>(창체 활용)</small></th><th>진로<br><small>(봉 포함)</small></th><th>주제선택</th><th>진로캠프<br><small>(진B)</small></th><th>총계</th></tr>'+
-    T.map((t,g)=>{const P=planOf(g)||{},show=k=>P.tot!=null?P[k]:null,fr=k=>(P.free||t.free)?cell(t[k],show(k)):'<td>-</td>';
+    T.map((t,g)=>{const P=planOfV(g,VS)||{},show=k=>P.tot!=null?P[k]:null,fr=k=>(P.free||t.free)?cell(t[k],show(k)):'<td>-</td>';
       const all=t.gy+t.ja+t.dong+t.seu+t.jin+t.free;
       return `<tr><th title="${P.note||''}">${g+1}학년</th>${cell(t.gy,show('gy'),1)}<td>${t.si}</td>${cell(t.ja,show('ja'))}${cell(t.dong,show('dong'))}${cell(t.seu,show('seu'))}${cell(t.jin,show('jin'))}${fr('ju')}${fr('jt')}${cell(all,show('tot'),1)}</tr>`}).join('')+
-    `<tr><td colspan="10" class="note">칸 = <b>수업시수표</b> / 편성(교육과정 편성표 「학년도」 탭) · 초록 같음 · 빨강 모자람 · 노랑 많음. 교과 편성 = 교과 + 스포츠클럽 교과감축${SEM===1?' + 1학년 자유학기 진로탐색A(주 1시간, 시간표에선 1)':''}. 학년 이름에 마우스를 올리면 계산이 보입니다.</td></tr>`;
+    `<tr><td colspan="10" class="note">칸 = <b>수업시수표</b> / 편성(교육과정 편성표 「학년도」 탭) · 초록 같음 · 빨강 모자람 · 노랑 많음. 교과 편성 = 교과 + 스포츠클럽 교과감축${VS!==2?' + 1학년 자유학기 진로탐색A(주 1시간, 시간표에선 1)':''}${VS==='all'?' · 1·2학기를 더한 값':''}. 학년 이름에 마우스를 올리면 계산이 보입니다.</td></tr>`;
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
-  let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+'<th rowspan="2">17 미만<br>자리</th></tr><tr>'+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
-  h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p],fr=F[g][d][p]>v;if(p<=6&&v<17&&!fr)low++;return `<td class="${p===7?'p7':fr?'fr':v<17?'low':'ok'} ${p===1?'dl':''} ${FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p?'foc':''}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: 교과 ${v}차시${fr?' · 자유학기 자리(주제선택 등 '+F[g][d][p]+'차시, 17차시 목표에서 뺌)':''} — 누르면 빠진 주를 표에서 강조">${v}</td>`}).join('')).join('');
+  const GOAL=VS==='all'?34:17;$('slotNote').textContent=`1~6교시 ${VS==='all'?'1·2학기 합계 34차시(학기마다 17)':'17차시'} 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리`;
+  let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+`<th rowspan="2">${GOAL} 미만<br>자리</th></tr><tr>`+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
+  h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p],fr=F[g][d][p]>v;if(p<=6&&v<GOAL&&!fr)low++;return `<td class="${p===7?'p7':fr?'fr':v<GOAL?'low':'ok'} ${p===1?'dl':''} ${FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p?'foc':''}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: 교과 ${v}차시${fr?' · 자유학기 자리(주제선택 등 '+F[g][d][p]+'차시, 17차시 목표에서 뺌)':''} ${VS==='all'?' (1·2학기 합계)':' — 누르면 빠진 주를 표에서 강조'}">${v}</td>`}).join('')).join('');
     LOW[g]=low;return `<tr><th>${g+1}학년</th>${tds}<td class="${low?'low':'ok'}">${low}</td></tr>`}).join('');
-  $('slot').innerHTML=h;$('slot').querySelectorAll('td[data-g]').forEach(t=>t.onclick=()=>focusSlot(+t.dataset.g,+t.dataset.d,+t.dataset.p));$('lowBadge').textContent=LOW.some(x=>x)?`(17 미만 ${LOW.join('·')})`:'(모두 17 이상)'}
+  $('slot').innerHTML=h;$('slot').querySelectorAll('td[data-g]').forEach(t=>t.onclick=async()=>{if(VS==='all')return;if(VS!==SEM)await switchSem(VS);focusSlot(+t.dataset.g,+t.dataset.d,+t.dataset.p)});$('lowBadge').textContent=(VS==='all'?'전체 ':'')+(LOW.some(x=>x)?`(${GOAL} 미만 ${LOW.join('·')})`:`(모두 ${GOAL} 이상)`)}
 const LOW=[0,0,0];
 let FOCUS=null;
 const dayISO=(r,d)=>{const [y,m,dd]=D.mons[r].split('-').map(Number);const t=new Date(y,m-1,dd+d);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
@@ -219,7 +233,7 @@ function cellHTML(r,c){const v=D.rows[r][c];
   return `<td class="c ${k} ${PEND[key]!==undefined?'pend':''}" data-r="${r}" data-c="${c}" title="${E(D.head[c]+' · '+(v||'(빈 칸)'))}">${E(v)}</td>`}
 function drawGrid(){
   const fc=FOCUS?1+FOCUS.d*8+FOCUS.p:-1;
-  let h='<table class="g" id="g"><thead><tr>'+D.head.map((x,c)=>`<th class="${c===0?'mo':DATECOL(c)?'dh':''} ${c===fc?'fcol':''}">${E(x)}</th>`).join('')+'</tr></thead><tbody>';
+  let h='<table class="g" id="g"><colgroup>'+D.head.map((x,c)=>`<col style="${c===0?'width:28px':DATECOL(c)?'width:24px':(c-1)%8===7?'width:2.1%':''}">`).join('')+'</colgroup><thead><tr>'+D.head.map((x,c)=>`<th class="${c===0?'mo':DATECOL(c)?'dh':''} ${c===fc?'fcol':''}">${E(x)}</th>`).join('')+'</tr></thead><tbody>';
   D.rows.forEach((row,r)=>{h+='<tr>'+row.map((_,c)=>cellHTML(r,c)).join('')+'</tr>'});
   $('gw').innerHTML=h+'</tbody></table>'; mark()}
 // 칸의 주된 종류: 시험이 하나라도 있으면 정기시험 > 시간표 교체 > 창체·자유학기 > 수업 없음 (학년마다 다르면 mix 표시를 따로)
@@ -287,10 +301,10 @@ async function load(){$('st').className='';$('st').textContent='불러오는 중
   if(USER){try{j=await call('sisu_grid',{sem:SEM});if(j.ok)can=true}catch(e){}}
   if(!can){j=await (await fetch(API+'?action=sisugrid&sem='+SEM+'&t='+Date.now())).json()}
   if(!j.ok)throw new Error(j.msg);if(my!==LSEQ)return;   // 더 늦게 시작한 불러오기가 이김(로그인 전 보기 → 로그인 뒤 편집)
-  CAN=can;D=j;PEND={};
+  CAN=can;D=j;DS[SEM]=j;PEND={};
   document.body.classList.toggle('ro',!CAN);$('mode').textContent=CAN?'✏️ 편집 가능':'👀 보기 전용';$('mode').className=CAN?'edit':'';
   $('helpEdit').hidden=!CAN;$('helpRo').hidden=CAN;
-  if(CAN&&D.sheetUrl){$('sheet').href=D.sheetUrl;$('sheet').hidden=false}else $('sheet').hidden=true;$('rng').textContent=`${D.range[0]} ~ ${D.range[1]} · ${D.rows.length}주`;
+  if(CAN&&D.sheetUrl){$('sheet').href=D.sheetUrl;$('sheet').hidden=false}else $('sheet').hidden=true;
   $('legend').innerHTML=LEG.map(([c,t])=>`<span><i class="${c}"></i>${t}</span>`).join('');
   SR=0;SC=2;drawTop();drawGrid();if(VIEW==='ex')drawEx();$('st').textContent=`${D.at} 기준`}
 $('gw').addEventListener('click',ev=>{const t=ev.target.closest('td.c');if(!t||EDIT)return;SR=+t.dataset.r;SC=+t.dataset.c;mark()});
@@ -316,8 +330,11 @@ window.addEventListener('resize',()=>document.querySelectorAll('.pop:not([hidden
 $('vt').querySelectorAll('button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 $('exF').onchange=drawEx;
 $('hide1').onchange=()=>$('gw').classList.toggle('hide1',$('hide1').checked);
-$('seg').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.s===SEM);b.onclick=async()=>{if(Object.keys(PEND).length){await flush()}
-  SEM=+b.dataset.s;history.replaceState(null,'','?sem='+SEM);$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));try{await load()}catch(e){$('st').textContent=e.message}}});
+async function switchSem(s){if(s===SEM)return;if(Object.keys(PEND).length){await flush()}
+  SEM=s;if(PV!=='all')PV=null;history.replaceState(null,'','?sem='+SEM+(EMBED?'&embed=1':''));$('seg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.s===SEM));try{await load()}catch(e){$('st').textContent=e.message}}
+$('seg').querySelectorAll('button').forEach(b=>{b.classList.toggle('on',+b.dataset.s===SEM);b.onclick=()=>switchSem(+b.dataset.s)});
+document.querySelectorAll('.pseg button').forEach(b=>b.onclick=async ev=>{ev.stopPropagation();const v=b.dataset.pv;PV=v==='all'?'all':(+v===SEM?null:v);
+  if(v==='all'){await Promise.all([ensureSem(1,true),ensureSem(2,true)])}else if(+v!==SEM){await ensureSem(+v,true)}drawTop()});
 window.addEventListener('beforeunload',ev=>{if(Object.keys(PEND).length){ev.preventDefault();ev.returnValue=''}});
 let lastUid='', polling=false, PLAN=null, CALX={};
 // 학사일정 탭(공개 읽기 action=settings)을 날짜별로 펼쳐 둠 → 날짜 칸에 마우스를 올리면 보임
@@ -335,7 +352,8 @@ document.addEventListener('mouseover',ev=>{const t=ev.target.closest&&ev.target.
 document.addEventListener('scroll',()=>{$('tip').hidden=true},true);
 fetch(API+'?action=plan&t='+Date.now()).then(r=>r.json()).then(j=>{if(j.ok){PLAN=j;if(D)drawTop()}}).catch(()=>{});
 // 교육과정 편성표(학년도 탭)에서 그 학년·학기 목표 시수
-function planOf(g){if(!PLAN)return null;const key=`${g+1}-${SEM}`,h=r=>+(r.hours&&r.hours[key])||0,ca=l=>{const r=(PLAN.ca||[]).find(x=>x.label===l);return r?h(r):0};
+function planOfV(g,v){if(v!=='all')return planOf(g,v);const a=planOf(g,1),b=planOf(g,2);if(!a||!b)return null;const o={};for(const k in a)o[k]=typeof a[k]==='number'?a[k]+b[k]:a[k];o.note='1학기 '+a.note+' / 2학기 '+b.note;return o}
+function planOf(g,sem){if(!PLAN)return null;const key=`${g+1}-${sem||SEM}`,h=r=>+(r.hours&&r.hours[key])||0,ca=l=>{const r=(PLAN.ca||[]).find(x=>x.label===l);return r?h(r):0};
   const isFree=(PLAN.free_semester||'1-1')===key, sumF=k=>isFree?(PLAN.rows||[]).reduce((a,r)=>a+(+(r.free&&r.free[k])||0),0):0;
   const caF=(l,k)=>{const r=(PLAN.ca||[]).find(x=>x.label===l);return isFree&&r&&r.free?+r.free[k]||0:0};
   const subj=(PLAN.rows||[]).reduce((a,r)=>a+h(r),0), sportCut=ca('스포츠클럽-교과감축'), jinA=sumF('진로탐색');
