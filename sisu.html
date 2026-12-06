@@ -52,6 +52,7 @@ table{border-collapse:collapse}
 .t th{background:#f5f7fc;font-weight:700}
 .t td.big{font-weight:800;font-size:14px}
 .t td.cmp b{font-size:14px}.t td.cmp small{color:#64748b;margin-left:1px}.t td.cmp i{display:block;font-style:normal;font-size:11.5px;font-weight:800}
+.ptl{margin:12px 0 5px;font-size:13.5px;color:var(--navy)}.ptl:first-child{margin-top:0}
 .t td.note{text-align:left;white-space:normal;font-size:12px;color:#64748b;background:#fafbfe}
 .t td.low{background:#fee2e2;color:#b91c1c;font-weight:800}.t td.ok{color:#047857;font-weight:800}.t td.over{background:#fef3c7;color:#92400e;font-weight:800}
 .slot{overflow-x:auto}
@@ -145,9 +146,9 @@ table{border-collapse:collapse}
 </main>
 <div id="tip" hidden></div>
 <section class="pop" id="popTot" hidden><div class="ph"><b>학기 총 시수</b><span class="pseg"><button data-pv="1">1학기</button><button data-pv="2">2학기</button><button data-pv="all">1·2학기 전체</button></span><small id="rng"></small><button class="px" data-close="popTot" aria-label="닫기">×</button></div>
-  <div class="pb"><table class="t" id="tot"></table><div id="badN" class="help"></div></div></section>
-<section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><span class="pseg"><button data-pv="1">1학기</button><button data-pv="2">2학기</button><button data-pv="all">1·2학기 전체</button></span><small id="slotNote">1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
-  <div class="pb slot"><table class="t" id="slot"></table></div></section>
+  <div class="pb"><div id="tot"></div><div id="badN" class="help"></div></div></section>
+<section class="pop" id="popSlot" hidden><div class="ph"><b>자리별 교과 시수</b><span class="pseg"><button data-pv="1">1학기</button><button data-pv="2">2학기</button><button data-pv="all">1·2학기 함께</button></span><small id="slotNote">1~6교시 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리</small><button class="px" data-close="popSlot" aria-label="닫기">×</button></div>
+  <div class="pb slot"><div id="slot"></div></div></section>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
 import { getAuth, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
@@ -192,23 +193,40 @@ function viewCalc(){const v=PV||String(SEM);
   if(v==='all'){if(!DS[1]||!DS[2]){Promise.all([ensureSem(1),ensureSem(2)]).then(()=>{if(DS[1]&&DS[2])drawTop()});return calc(D)}return addR(calc(+SEM===1?D:DS[1]),calc(+SEM===2?D:DS[2]))}
   if(+v===SEM)return calc(D);if(!DS[v]){ensureSem(v).then(x=>{if(x)drawTop()});return calc(D)}return calc(DS[v])}
 function viewSem(){const v=PV||String(SEM);return v==='all'?'all':+v}
-function drawTop(){const {T,S,F,bad}=viewCalc(),VS=viewSem();
-  document.querySelectorAll('.pseg button').forEach(b=>b.classList.toggle('on',b.dataset.pv===String(VS)));
-  {const A=DS[1]||(SEM===1?D:null),B=DS[2]||(SEM===2?D:null),R=VS==='all'?(A&&B?[A.range[0],B.range[1],A.rows.length+B.rows.length]:null):(VS===SEM?D:DS[VS])?[(VS===SEM?D:DS[VS]).range[0],(VS===SEM?D:DS[VS]).range[1],(VS===SEM?D:DS[VS]).rows.length]:null;
-   if(R)$('rng').textContent=`${R[0]} ~ ${R[1]} · ${R[2]}주`}
+// 보기 학기(1·2) 또는 전체: 전체면 1학기·2학기·합계 세 덩어리를 차례로 보여 줌
+function semCalc(s){const X=s===SEM?D:DS[s];if(!X){ensureSem(s).then(x=>{if(x)drawTop()});return null}return calc(X)}
+const VLABEL=v=>v==='all'?'1·2학기 합계':v+'학기';
+function totHTML(R,VS,note){const {T}=R;
   const cell=(v,goal,big)=>{if(goal==null)return `<td class="${big?'big':''}">${v}</td>`;const df=v-goal;
     return `<td class="cmp ${df<0?'low':df>0?'over':'ok'}" title="수업시수표 ${v} · 편성 ${goal} · 차이 ${df>0?'+':''}${df}"><b>${v}</b><small>/${goal}</small>${df?`<i>${df>0?'+':''}${df}</i>`:''}</td>`};
-  $('tot').innerHTML='<tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>스포츠클럽<br><small>(창체 활용)</small></th><th>진로<br><small>(봉 포함)</small></th><th>주제선택</th><th>진로캠프<br><small>(진B)</small></th><th>총계</th></tr>'+
+  return '<table class="t"><tr><th>학년</th><th>교과<br><small>(시험 포함)</small></th><th>그중<br>정기시험</th><th>자율·자치</th><th>동아리</th><th>스포츠클럽<br><small>(창체 활용)</small></th><th>진로<br><small>(봉 포함)</small></th><th>주제선택</th><th>진로캠프<br><small>(진B)</small></th><th>총계</th></tr>'+
     T.map((t,g)=>{const P=planOfV(g,VS)||{},show=k=>P.tot!=null?P[k]:null,fr=k=>(P.free||t.free)?cell(t[k],show(k)):'<td>-</td>';
       const all=t.gy+t.ja+t.dong+t.seu+t.jin+t.free;
       return `<tr><th title="${P.note||''}">${g+1}학년</th>${cell(t.gy,show('gy'),1)}<td>${t.si}</td>${cell(t.ja,show('ja'))}${cell(t.dong,show('dong'))}${cell(t.seu,show('seu'))}${cell(t.jin,show('jin'))}${fr('ju')}${fr('jt')}${cell(all,show('tot'),1)}</tr>`}).join('')+
-    `<tr><td colspan="10" class="note">칸 = <b>수업시수표</b> / 편성(교육과정 편성표 「학년도」 탭) · 초록 같음 · 빨강 모자람 · 노랑 많음. 교과 편성 = 교과 + 스포츠클럽 교과감축${VS!==2?' + 1학년 자유학기 진로탐색A(주 1시간, 시간표에선 1)':''}${VS==='all'?' · 1·2학기를 더한 값':''}. 학년 이름에 마우스를 올리면 계산이 보입니다.</td></tr>`;
+    (note?`<tr><td colspan="10" class="note">칸 = <b>수업시수표</b> / 편성(교육과정 편성표 「학년도」 탭) · 초록 같음 · 빨강 모자람 · 노랑 많음. 교과 편성 = 교과 + 스포츠클럽 교과감축${VS!==2?' + 1학년 자유학기 진로탐색A(주 1시간, 시간표에선 1)':''}. 학년 이름에 마우스를 올리면 계산이 보입니다.</td></tr>`:'')+'</table>'}
+function slotHTML(R,VS,low){const {S,F}=R,GOAL=VS==='all'?34:17;
+  let h='<table class="t"><tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+`<th rowspan="2">${GOAL} 미만<br>자리</th></tr><tr>`+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
+  h+=S.map((s,g)=>{let n=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p],fr=F[g][d][p]>v;if(p<=6&&v<GOAL&&!fr)n++;
+      const foc=VS===SEM&&FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p;
+      return `<td class="${p===7?'p7':fr?'fr':v<GOAL?'low':'ok'} ${p===1?'dl':''} ${foc?'foc':''}" data-v="${VS}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: 교과 ${v}차시${fr?' · 자유학기 자리(주제선택 등 '+F[g][d][p]+'차시, 목표에서 뺌)':''}${VS==='all'?' (1·2학기 합계)':' — 누르면 빠진 주를 표에서 강조'}">${v}</td>`}).join('')).join('');
+    low[g]=n;return `<tr><th>${g+1}학년</th>${tds}<td class="${n?'low':'ok'}">${n}</td></tr>`}).join('');
+  return h+'</table>'}
+function drawTop(){const VS=viewSem();
+  document.querySelectorAll('.pseg button').forEach(b=>b.classList.toggle('on',b.dataset.pv===String(VS)));
+  {const A=DS[1]||(SEM===1?D:null),B=DS[2]||(SEM===2?D:null),X=VS==='all'?null:(VS===SEM?D:DS[VS]),R=VS==='all'?(A&&B?[A.range[0],B.range[1],A.rows.length+B.rows.length]:null):X?[X.range[0],X.range[1],X.rows.length]:null;
+   if(R)$('rng').textContent=`${R[0]} ~ ${R[1]} · ${R[2]}주`}
+  let parts;
+  if(VS==='all'){const r1=semCalc(1),r2=semCalc(2);parts=r1&&r2?[[1,r1],[2,r2],['all',addR(r1,r2)]]:[[SEM,calc(D)]]}
+  else{const r=semCalc(VS);parts=[[r?VS:SEM,r||calc(D)]]}
+  const multi=parts.length>1,cap=v=>multi?`<h4 class="ptl">${VLABEL(v)}</h4>`:'';
+  $('tot').innerHTML=parts.map(([v,R],i)=>cap(v)+totHTML(R,v,i===parts.length-1)).join('');
+  const bad=parts[parts.length-1][1].bad;
   $('badN').innerHTML=bad?`<span class="warn">기호를 알아볼 수 없는 칸 ${bad}개</span>(표에서 빨간 점선) — 셈에서 빠졌습니다.`:'';
-  const GOAL=VS==='all'?34:17;$('slotNote').textContent=`1~6교시 ${VS==='all'?'1·2학기 합계 34차시(학기마다 17)':'17차시'} 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리`;
-  let h='<tr><th rowspan="2">학년</th>'+[0,1,2,3,4].map(d=>`<th colspan="7" class="dayh">${W[d]}</th>`).join('')+`<th rowspan="2">${GOAL} 미만<br>자리</th></tr><tr>`+[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>`<th class="${p===7?'p7':''} ${p===1?'dayh':''}">${p}</th>`).join('')).join('')+'</tr>';
-  h+=S.map((s,g)=>{let low=0;const tds=[0,1,2,3,4].map(d=>[1,2,3,4,5,6,7].map(p=>{const v=s[d][p],fr=F[g][d][p]>v;if(p<=6&&v<GOAL&&!fr)low++;return `<td class="${p===7?'p7':fr?'fr':v<GOAL?'low':'ok'} ${p===1?'dl':''} ${FOCUS&&FOCUS.g===g&&FOCUS.d===d&&FOCUS.p===p?'foc':''}" data-g="${g}" data-d="${d}" data-p="${p}" title="${g+1}학년 ${W[d]}${p}: 교과 ${v}차시${fr?' · 자유학기 자리(주제선택 등 '+F[g][d][p]+'차시, 17차시 목표에서 뺌)':''} ${VS==='all'?' (1·2학기 합계)':' — 누르면 빠진 주를 표에서 강조'}">${v}</td>`}).join('')).join('');
-    LOW[g]=low;return `<tr><th>${g+1}학년</th>${tds}<td class="${low?'low':'ok'}">${low}</td></tr>`}).join('');
-  $('slot').innerHTML=h;$('slot').querySelectorAll('td[data-g]').forEach(t=>t.onclick=async()=>{if(VS==='all')return;if(VS!==SEM)await switchSem(VS);focusSlot(+t.dataset.g,+t.dataset.d,+t.dataset.p)});$('lowBadge').textContent=(VS==='all'?'전체 ':'')+(LOW.some(x=>x)?`(${GOAL} 미만 ${LOW.join('·')})`:`(모두 ${GOAL} 이상)`)}
+  $('slotNote').textContent=`1~6교시 학기마다 17차시 이상 목표 · 빨강 = 모자람 · 회색 = 7교시·자유학기 자리`;
+  const lows={};$('slot').innerHTML=parts.filter(([v])=>v!=='all').map(([v,R])=>{lows[v]=[0,0,0];return cap(v)+slotHTML(R,v,lows[v])}).join('');
+  $('slot').querySelectorAll('td[data-g]').forEach(t=>t.onclick=async()=>{const v=t.dataset.v;if(v==='all')return;if(+v!==SEM)await switchSem(+v);focusSlot(+t.dataset.g,+t.dataset.d,+t.dataset.p)});
+  const L=lows[SEM]||lows[parts[0][0]];L.forEach((x,g)=>LOW[g]=x);
+  $('lowBadge').textContent=LOW.some(x=>x)?`(${SEM}학기 17 미만 ${LOW.join('·')})`:`(${SEM}학기 모두 17 이상)`}
 const LOW=[0,0,0];
 let FOCUS=null;
 const dayISO=(r,d)=>{const [y,m,dd]=D.mons[r].split('-').map(Number);const t=new Date(y,m-1,dd+d);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
