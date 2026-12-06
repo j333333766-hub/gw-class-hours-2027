@@ -102,7 +102,7 @@ textarea{width:100%;min-height:62px;font:inherit;font-size:13.5px;border:1px sol
 <body>
 <header>
   <div><h1>2027학년도 재량휴업일 희망 조사</h1><div class="sub">구월중학교 교직원 · 1학기 3/2 개학 · 2학기 8/17 개학 · 수업일수 합 192일(학기마다 95~97일)</div></div>
-  <span class="sp"></span><span id="who"></span><button id="resBtn" hidden>📊 결과 보기</button><button id="loginBtn" title="결과는 교무기획부(관리자)만 볼 수 있습니다">관리자</button><button id="logoutBtn" hidden>로그아웃</button>
+  
 </header>
 <main>
   <div class="card intro">
@@ -142,13 +142,9 @@ textarea{width:100%;min-height:62px;font:inherit;font-size:13.5px;border:1px sol
       <div id="months"></div>
     </section>
   </div>
-  <section class="card" id="res" hidden><h2>📊 결과 <small id="resN"></small></h2><div id="resBody"></div></section>
 </main>
 <script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 const API='https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
-const auth=getAuth(initializeApp({apiKey:'AIzaSyDQCGNSR5iAl4Q83JXfF5sDXNCV357ox2I',authDomain:'guwol-staff-home.firebaseapp.com',projectId:'guwol-staff-home',appId:'1:276175836227:web:a54ad23197eab7c6f970f6'}));
 const $=id=>document.getElementById(id);
 const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const WD='일월화수목금토';
@@ -231,10 +227,9 @@ function toggle(d){SEL.has(d)?SEL.delete(d):SEL.add(d);
   $('c1').textContent=`${[...SEL].filter(x=>x<S2).length}일 고름`;$('c2').textContent=`${[...SEL].filter(x=>x>=S2).length}일 고름`;render()}
 $('preset').onclick=()=>{SEL=new Set(CAND.filter(c=>c.cur).map(c=>c.d));drawOpts();render()};
 $('clear').onclick=()=>{SEL=new Set();drawOpts();render()};
-// 이름으로 저장(사용자 결정 12/6: 직원들이 나이스 개인번호를 모름) · 결과는 관리자 구글 로그인
-let USER=null,MINE=null;
+// 이름으로 저장(사용자 결정 12/6: 직원들이 나이스 개인번호를 모름)
+let MINE=null;
 async function post(action,extra){const r=await fetch(API,{method:'POST',body:JSON.stringify({action,...(extra||{})})});return r.json()}
-async function call(action,extra){return post(action,{idToken:await USER.getIdToken(),...(extra||{})})}
 function msg(t,c){$('msg').textContent=t;$('msg').className=c||''}
 const NM=()=>$('nm').value.replace(/\s+/g,'');
 try{const k=localStorage.getItem('jaeryang_nm');if(k)$('nm').value=k}catch(e){}
@@ -244,8 +239,6 @@ $('load').onclick=async()=>{if(NM().length<2){msg('이름을 적어 주세요.',
     MINE=j.mine;if([95,96,97].includes(j.mine.d1))D1=j.mine.d1;SEL=new Set(j.mine.dates.filter(d=>CM[d]));$('memo').value=j.mine.memo||'';drawOpts();
     if(j.mine.n1!=null)$('n1').value=j.mine.n1;if(j.mine.n2!=null)$('n2').value=j.mine.n2;render();msg(`${j.mine.at}에 낸 내용을 불러왔습니다.`,'ok')}
   catch(e){msg('불러오지 못했습니다: '+e.message,'err')}};
-$('loginBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')alert('로그인하지 못했습니다: '+e.message)});
-$('logoutBtn').onclick=()=>signOut(auth);
 $('submit').onclick=async()=>{
   if(NM().length<2){msg('이름을 적어 주세요.','err');$('nm').focus();return}
   const n1=$('n1').value,n2=$('n2').value;if(n1===''||n2===''){msg('1학기·2학기 희망 일수를 골라 주세요.','err');return}
@@ -254,18 +247,6 @@ $('submit').onclick=async()=>{
     try{localStorage.setItem('jaeryang_nm',$('nm').value.trim())}catch(e){}
     MINE={n1:+n1,n2:+n2,d1:D1,dates:[...SEL],memo:$('memo').value};msg(`제출했습니다 (${j.at}). 같은 이름으로 다시 내면 고쳐집니다.`,'ok')}
   catch(e){msg('저장하지 못했습니다: '+e.message,'err')}finally{$('submit').disabled=false}};
-onAuthStateChanged(auth,async u=>{USER=u;$('loginBtn').hidden=!!u;$('logoutBtn').hidden=!u;$('resBtn').hidden=true;$('who').textContent=u?(u.displayName||u.email):'';
-  if(!u)return;
-  try{const j=await call('vote_admin');if(!j.ok)throw new Error(j.msg);$('resBtn').hidden=!j.admin;if(!j.admin)$('who').textContent+=' (결과 보기 권한 없음)'}catch(e){$('who').textContent=e.message}});
-$('resBtn').onclick=async()=>{const box=$('res');box.hidden=false;$('resBody').textContent='불러오는 중…';box.scrollIntoView({behavior:'smooth'});
-  try{const j=await call('vote_results');if(!j.ok)throw new Error(j.msg);const n=j.n||0;$('resN').textContent=`응답 ${n}명`;
-    const cnt={};j.rows.forEach(r=>r.dates.forEach(d=>cnt[d]=(cnt[d]||0)+1));
-    const dist=k=>{const c={};j.rows.forEach(r=>{if(r[k]!=null)c[r[k]]=(c[r[k]]||0)+1});return [0,1,2,3,4,5].map(x=>`${x}일 <b>${c[x]||0}</b>`).join(' · ')};
-    const avg=k=>{const a=j.rows.map(r=>r[k]).filter(x=>x!=null);return a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'-'};
-    $('resBody').innerHTML=`<table><tr><th>날짜</th><th>내용</th><th style="width:38%">희망</th></tr>`+CAND.map(c=>{const v=cnt[c.d]||0,p=n?Math.round(v/n*100):0;return `<tr><td><b>${lab(c.d)}</b>${c.cur?'<span class="tag cur">현재</span>':''}</td><td>${c.t}</td><td><div class="bar" style="width:${Math.max(p,1)}%"><b>${v}명 (${p}%)</b></div></td></tr>`}).join('')+'</table>'+
-      `<p><b>1학기 희망 일수</b> 평균 ${avg('n1')}일 — ${dist('n1')}<br><b>2학기 희망 일수</b> 평균 ${avg('n2')}일 — ${dist('n2')}<br><b>수업일수 나누기</b> — `+[95,96,97].map(d=>`1학기 ${d}·2학기 ${192-d}일 <b>${j.rows.filter(r=>r.d1===d).length}</b>`).join(' · ')+`</p>`+
-      (j.rows.filter(r=>r.memo).length?'<h3 style="font-size:14px">의견</h3>'+j.rows.filter(r=>r.memo).map(r=>`<div class="memo">${E(r.memo)}</div>`).join(''):'')}
-  catch(e){$('resBody').textContent='결과를 볼 수 없습니다: '+e.message}};
 drawOpts();render();
 </script>
 </body>
