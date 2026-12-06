@@ -53,6 +53,7 @@ h2 small{font-weight:600;color:var(--sub);font-size:12px}
 .opt .ds{font-size:12.5px;color:#475569;margin-top:2px;line-height:1.5}
 .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
 .tag.cur{background:#e0e7ff;color:#3730a3}.tag.new{background:#dcfce7;color:#166534}.tag.warn{background:#fef3c7;color:#92400e}
+.seg3{display:flex;gap:6px;flex-wrap:wrap}.seg3 button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer}.seg3 button.on{border-color:var(--accent);background:#eef2ff;color:#14215a;font-weight:700}
 .want{display:flex;align-items:center;gap:8px;font-size:13.5px;margin:6px 0 2px;flex-wrap:wrap}
 .want select{font:inherit;font-size:13.5px;padding:4px 8px;border:1px solid #cbd5e1;border-radius:8px}
 .hint{font-size:12px;color:var(--sub)}
@@ -100,13 +101,13 @@ textarea{width:100%;min-height:62px;font:inherit;font-size:13.5px;border:1px sol
 </head>
 <body>
 <header>
-  <div><h1>2027학년도 재량휴업일 희망 조사</h1><div class="sub">구월중학교 교직원 · 1학기 3/2 개학 · 2학기 8/17 개학 · 학기마다 수업일수 96일</div></div>
+  <div><h1>2027학년도 재량휴업일 희망 조사</h1><div class="sub">구월중학교 교직원 · 1학기 3/2 개학 · 2학기 8/17 개학 · 수업일수 합 192일(학기마다 95~97일)</div></div>
   <span class="sp"></span><span id="who"></span><button id="resBtn" hidden>📊 결과 보기</button><button id="loginBtn" title="결과는 교무기획부(관리자)만 볼 수 있습니다">관리자</button><button id="logoutBtn" hidden>로그아웃</button>
 </header>
 <main>
   <div class="card intro">
-    재량휴업일을 하루 지정할 때마다 수업일수 96일을 채우느라 <b>그 학기의 방학식(종업식)이 하루씩 늦어지고 방학이 줄어듭니다</b>.
-    아래에서 쉬고 싶은 날을 골라 보면서 여름방학·겨울방학이 어떻게 바뀌는지 확인하고, <b>희망하는 날짜</b>와 <b>학기별 희망 일수</b>를 내 주세요.
+    재량휴업일을 하루 지정할 때마다 정해진 수업일수를 채우느라 <b>그 학기의 방학식(종업식)이 하루씩 늦어지고 방학이 줄어듭니다</b>.
+    <b>학기별 수업일수</b>(합 192일, 학기마다 95~97일)도 고를 수 있습니다. 아래에서 쉬고 싶은 날을 골라 보면서 여름방학·겨울방학이 어떻게 바뀌는지 확인하고, <b>희망하는 날짜</b>, <b>학기별 희망 일수</b>, <b>수업일수 나누기</b>를 내 주세요.
     달력의 주황 테두리 날짜를 눌러도 고를 수 있습니다. 맨 아래에 <b>이름</b>을 적고 제출해 주세요. 결과는 교무기획부에서 학사일정을 정할 때 참고하며, 결과 화면에 이름은 나오지 않습니다.
   </div>
   <section class="sum">
@@ -126,7 +127,7 @@ textarea{width:100%;min-height:62px;font:inherit;font-size:13.5px;border:1px sol
       <h2>재량휴업일 후보 <small>징검다리·연휴 잇기·수능 다음날 등 · 「현재」= 지금 학사일정 초안에 들어 있는 날</small></h2>
       <div id="opts"></div>
       <div class="sem"><h3>이름</h3><div class="want"><input id="nm" maxlength="20" placeholder="예: 홍길동" style="font:inherit;font-size:14px;padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;width:160px"> <button class="btn ghost" id="load" type="button" style="padding:6px 12px;font-size:13px">내 제출 불러오기</button><span class="hint">같은 이름으로 다시 내면 고쳐집니다.</span></div></div>
-      <div class="sem"><h3>의견 <span class="cnt">(선택)</span></h3><textarea id="memo" maxlength="500" placeholder="예: 1학기 재량휴업일은 1일로 하고, 수업일수를 1학기 95일·2학기 97일로 나눠 7월 16일(금)에 여름방학식을 했으면 좋겠습니다."></textarea></div>
+      <div class="sem"><h3>의견 <span class="cnt">(선택)</span></h3><textarea id="memo" maxlength="500" placeholder="예: 5월 연휴는 길게, 수능 다음날은 꼭 쉬었으면 좋겠습니다."></textarea></div>
       <div class="acts">
         <button class="btn" id="submit">제출하기</button>
         <button class="btn ghost" id="preset" type="button">현재 학사일정 초안대로 보기</button>
@@ -155,7 +156,7 @@ const WD='일월화수목금토';
 const HOL={'2027-03-01':'삼일절','2027-05-03':'대체휴일','2027-05-05':'어린이날','2027-05-13':'부처님오신날','2027-06-06':'현충일','2027-07-17':'제헌절','2027-07-19':'제헌절 대체휴일','2027-08-15':'광복절','2027-08-16':'광복절 대체휴일',
  '2027-09-14':'추석 연휴','2027-09-15':'추석','2027-09-16':'추석 연휴','2027-10-03':'개천절','2027-10-04':'개천절 대체휴일','2027-10-09':'한글날','2027-10-11':'한글날 대체휴일','2027-11-18':'대학수학능력시험(휴업)','2027-12-25':'성탄절','2027-12-27':'성탄절 대체휴일',
  '2028-01-01':'신정','2028-01-25':'설 연휴','2028-01-26':'설날','2028-01-27':'설 연휴'};
-const S1='2027-03-02',S2='2027-08-17',DAYS=96,YEND='2028-02-29';
+const S1='2027-03-02',S2='2027-08-17',TOTAL=192,YEND='2028-02-29';let D1=96;   // 1학기 수업일수(95~97), 2학기 = 192 − D1
 const CAND=[
  {d:'2027-05-04',s:1,cur:1,t:'5/3(월) 대체휴일과 5/5(수) 어린이날 사이 → 5/1(토)~5/5(수) <b>5일 연휴</b>'},
  {d:'2027-05-06',s:1,t:'어린이날 다음날 · 5/7과 함께 쉬면 5/1(토)~5/9(일) <b>9일 연휴</b>'},
@@ -164,7 +165,7 @@ const CAND=[
  {d:'2027-07-16',s:1,t:'제헌절(7/17 토)·대체휴일(7/19 월)과 이어 → 7/16~7/19 <b>4일 연휴</b>'},
  {d:'2027-09-13',s:2,cur:1,t:'추석 연휴(9/14~16) 앞 → 9/11(토)~9/16 6일 · 9/17과 함께면 <b>9일 연휴</b>'},
  {d:'2027-09-17',s:2,cur:1,t:'추석 연휴 뒤 → 9/14~9/19(일) 6일 · 9/13과 함께면 9일'},
- {d:'2027-10-01',s:2,warn:'체육행사 날짜 옮겨야 함',t:'개천절 대체휴일(10/4 월)과 이어 → 10/1~10/4 <b>4일 연휴</b>'},
+ {d:'2027-10-01',s:2,t:'개천절 대체휴일(10/4 월)과 이어 → 10/1~10/4 <b>4일 연휴</b>'},
  {d:'2027-10-08',s:2,t:'한글날(10/9 토)·대체휴일(10/11 월)과 이어 → 10/8~10/11 <b>4일 연휴</b>'},
  {d:'2027-11-19',s:2,t:'수능(11/18 목, 휴업) 다음날 → 11/18~11/21 <b>4일 연휴</b>'},
  {d:'2027-12-24',s:2,t:'성탄절(12/25 토)·대체휴일(12/27 월)과 이어 → 12/24~12/27 <b>4일 연휴</b>'},
@@ -178,15 +179,16 @@ const span=(a,b)=>Math.round((P(b)-P(a))/864e5)+1;
 let SEL=new Set();
 function isSchool(s,sel){const w=P(s).getDay();return w>0&&w<6&&!HOL[s]&&!sel.has(s)}
 function nth(start,n,sel){let s=start,c=0;for(let k=0;k<400;k++){if(isSchool(s,sel)&&++c===n)return s;s=add(s,1)}return s}
-function calc(sel){const e1=nth(S1,DAYS,sel),e2=nth(S2,DAYS,sel);return {e1,e2,sum:span(add(e1,1),add(S2,-1)),win:span(add(e2,1),YEND),k1:[...sel].filter(d=>d<S2).length,k2:[...sel].filter(d=>d>=S2).length}}
-const BASE=calc(new Set());let PREV=null;
+function calc(sel,d1){d1=d1||D1;const e1=nth(S1,d1,sel),e2=nth(S2,TOTAL-d1,sel);return {e1,e2,sum:span(add(e1,1),add(S2,-1)),win:span(add(e2,1),YEND),k1:[...sel].filter(d=>d<S2).length,k2:[...sel].filter(d=>d>=S2).length}}
+const BASE=calc(new Set(),96);let PREV=null;
 // 숫자 부드럽게
 function tween(el,from,to,fmt){const t0=performance.now(),D=600;cancelAnimationFrame(el._r);const st=t=>{const k=Math.max(0,Math.min(1,(t-t0)/D)),e=1-Math.pow(1-k,3);el.innerHTML=fmt(Math.round(from+(to-from)*e));if(k<1)el._r=requestAnimationFrame(st)};el._r=requestAnimationFrame(st)}
 function bump(id){const el=$(id);el.classList.remove('chg');void el.offsetWidth;el.classList.add('chg')}
 function dl(n){return n?`<span class="delta ${n<0?'m':'p'}">${n>0?'+':''}${n}일</span>`:''}
+function mv(a,b){if(a===b)return '';const n=b>a?span(a,b)-1:span(b,a)-1;return ` → <b>${n}일 ${b>a?'늦어짐':'빨라짐'}</b>`}
 function drawSum(R){
-  $('v1').textContent=lab(R.e1);$('d1').innerHTML=`재량휴업 없을 때 ${lab(BASE.e1)}`+(R.e1!==BASE.e1?` → <b>${span(BASE.e1,R.e1)-1}일 늦어짐</b>`:'');
-  $('v3').textContent=lab(R.e2);$('d3').innerHTML=`재량휴업 없을 때 ${lab(BASE.e2)}`+(R.e2!==BASE.e2?` → <b>${span(BASE.e2,R.e2)-1}일 늦어짐</b>`:'');
+  $('v1').textContent=lab(R.e1);$('d1').innerHTML=`기본(96일·재량휴업 없음) ${lab(BASE.e1)}`+mv(BASE.e1,R.e1);
+  $('v3').textContent=lab(R.e2);$('d3').innerHTML=`기본(96일·재량휴업 없음) ${lab(BASE.e2)}`+mv(BASE.e2,R.e2);
   const ps=PREV?PREV.sum:R.sum,pw=PREV?PREV.win:R.win;
   tween($('v2'),ps,R.sum,n=>`${n}<small>일</small>`);$('d2').innerHTML=`${lab(add(R.e1,1))} ~ 8/16(월)${dl(R.sum-BASE.sum)}`;
   tween($('v4'),pw,R.win,n=>`${n}<small>일</small>`);$('d4').innerHTML=`${lab(add(R.e2,1))} ~ 2/29(화)${dl(R.win-BASE.win)}`;
@@ -213,12 +215,14 @@ function drawCal(R){const box=$('months');
     if(el.className!==full){const was=el.className;el.className=full;if(PREV&&was!=='c')el.classList.add('flash'),setTimeout(()=>el.classList.remove('flash'),900)}});
   // 달마다 수업일 수
   for(let m=0;m<12;m++){const y=m<10?2027:2028,mm=(m+2)%12+1;let n=0;box.querySelectorAll(`.c[data-d^="${y}-${String(mm).padStart(2,'0')}"]`).forEach(el=>{if(!/vac|hol|jae|we/.test(el.className))n++});const t=document.getElementById('ms'+y+mm);if(t)t.textContent=n?`수업 ${n}일`:'방학'}}
+function drawSplit(){return `<div class="sem split"><h3>학기별 수업일수 <span class="cnt">합 192일 · 학기마다 95~97일</span></h3><div class="seg3">`+[95,96,97].map(d=>`<button type="button" data-d1="${d}" class="${D1===d?'on':''}">1학기 <b>${d}</b>일 · 2학기 <b>${TOTAL-d}</b>일${d===96?' (기본)':''}</button>`).join('')+`</div></div>`}
 function drawOpts(){
   const g=s=>CAND.filter(c=>c.s===s).map(c=>`<label class="opt ${SEL.has(c.d)?'on':''}" data-d="${c.d}"><input type="checkbox" ${SEL.has(c.d)?'checked':''}><div><div class="dt">${lab(c.d)}${c.cur?'<span class="tag cur">현재</span>':''}${c.warn?`<span class="tag warn">${E(c.warn)}</span>`:''}</div><div class="ds">${c.t}</div></div></label>`).join('');
   const sel=(id,v)=>`<select id="${id}"><option value="">고르세요</option>${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${v===n?'selected':''}>${n}일</option>`).join('')}</select>`;
   const n1=$('n1')?$('n1').value:'',n2=$('n2')?$('n2').value:'';
-  $('opts').innerHTML=`<div class="sem"><h3>1학기 <span class="cnt" id="c1"></span></h3>${g(1)}<div class="want">1학기 재량휴업일은 ${sel('n1',n1===''?(MINE?MINE.n1:null):+n1)} 이 좋겠습니다.</div></div>
+  $('opts').innerHTML=drawSplit()+`<div class="sem"><h3>1학기 <span class="cnt" id="c1"></span></h3>${g(1)}<div class="want">1학기 재량휴업일은 ${sel('n1',n1===''?(MINE?MINE.n1:null):+n1)} 이 좋겠습니다.</div></div>
     <div class="sem"><h3>2학기 <span class="cnt" id="c2"></span></h3>${g(2)}<div class="want">2학기 재량휴업일은 ${sel('n2',n2===''?(MINE?MINE.n2:null):+n2)} 이 좋겠습니다.</div></div>`;
+  $('opts').querySelectorAll('.seg3 button').forEach(b=>b.onclick=()=>{D1=+b.dataset.d1;$('opts').querySelectorAll('.seg3 button').forEach(x=>x.classList.toggle('on',x===b));render()});
   $('opts').querySelectorAll('.opt').forEach(o=>o.querySelector('input').onchange=()=>toggle(o.dataset.d));
   $('c1').textContent=`${[...SEL].filter(d=>d<S2).length}일 고름`;$('c2').textContent=`${[...SEL].filter(d=>d>=S2).length}일 고름`}
 function render(){const R=calc(SEL);drawSum(R);drawCal(R);PREV=R}
@@ -237,7 +241,7 @@ try{const k=localStorage.getItem('jaeryang_nm');if(k)$('nm').value=k}catch(e){}
 $('load').onclick=async()=>{if(NM().length<2){msg('이름을 적어 주세요.','err');$('nm').focus();return}msg('불러오는 중…');
   try{const j=await post('vote_get',{name:NM()});if(!j.ok)throw new Error(j.msg);
     if(!j.mine){msg('아직 제출한 내용이 없습니다.','');return}
-    MINE=j.mine;SEL=new Set(j.mine.dates.filter(d=>CM[d]));$('memo').value=j.mine.memo||'';drawOpts();
+    MINE=j.mine;if([95,96,97].includes(j.mine.d1))D1=j.mine.d1;SEL=new Set(j.mine.dates.filter(d=>CM[d]));$('memo').value=j.mine.memo||'';drawOpts();
     if(j.mine.n1!=null)$('n1').value=j.mine.n1;if(j.mine.n2!=null)$('n2').value=j.mine.n2;render();msg(`${j.mine.at}에 낸 내용을 불러왔습니다.`,'ok')}
   catch(e){msg('불러오지 못했습니다: '+e.message,'err')}};
 $('loginBtn').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>{if(e.code!=='auth/popup-closed-by-user')alert('로그인하지 못했습니다: '+e.message)});
@@ -246,9 +250,9 @@ $('submit').onclick=async()=>{
   if(NM().length<2){msg('이름을 적어 주세요.','err');$('nm').focus();return}
   const n1=$('n1').value,n2=$('n2').value;if(n1===''||n2===''){msg('1학기·2학기 희망 일수를 골라 주세요.','err');return}
   $('submit').disabled=true;msg('저장하는 중…');
-  try{const j=await post('vote_set',{name:$('nm').value.trim(),dates:[...SEL].sort(),n1:+n1,n2:+n2,memo:$('memo').value});if(!j.ok)throw new Error(j.msg);
+  try{const j=await post('vote_set',{name:$('nm').value.trim(),dates:[...SEL].sort(),n1:+n1,n2:+n2,d1:D1,memo:$('memo').value});if(!j.ok)throw new Error(j.msg);
     try{localStorage.setItem('jaeryang_nm',$('nm').value.trim())}catch(e){}
-    MINE={n1:+n1,n2:+n2,dates:[...SEL],memo:$('memo').value};msg(`제출했습니다 (${j.at}). 같은 이름으로 다시 내면 고쳐집니다.`,'ok')}
+    MINE={n1:+n1,n2:+n2,d1:D1,dates:[...SEL],memo:$('memo').value};msg(`제출했습니다 (${j.at}). 같은 이름으로 다시 내면 고쳐집니다.`,'ok')}
   catch(e){msg('저장하지 못했습니다: '+e.message,'err')}finally{$('submit').disabled=false}};
 onAuthStateChanged(auth,async u=>{USER=u;$('loginBtn').hidden=!!u;$('logoutBtn').hidden=!u;$('resBtn').hidden=true;$('who').textContent=u?(u.displayName||u.email):'';
   if(!u)return;
@@ -259,7 +263,7 @@ $('resBtn').onclick=async()=>{const box=$('res');box.hidden=false;$('resBody').t
     const dist=k=>{const c={};j.rows.forEach(r=>{if(r[k]!=null)c[r[k]]=(c[r[k]]||0)+1});return [0,1,2,3,4,5].map(x=>`${x}일 <b>${c[x]||0}</b>`).join(' · ')};
     const avg=k=>{const a=j.rows.map(r=>r[k]).filter(x=>x!=null);return a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'-'};
     $('resBody').innerHTML=`<table><tr><th>날짜</th><th>내용</th><th style="width:38%">희망</th></tr>`+CAND.map(c=>{const v=cnt[c.d]||0,p=n?Math.round(v/n*100):0;return `<tr><td><b>${lab(c.d)}</b>${c.cur?'<span class="tag cur">현재</span>':''}</td><td>${c.t}</td><td><div class="bar" style="width:${Math.max(p,1)}%"><b>${v}명 (${p}%)</b></div></td></tr>`}).join('')+'</table>'+
-      `<p><b>1학기 희망 일수</b> 평균 ${avg('n1')}일 — ${dist('n1')}<br><b>2학기 희망 일수</b> 평균 ${avg('n2')}일 — ${dist('n2')}</p>`+
+      `<p><b>1학기 희망 일수</b> 평균 ${avg('n1')}일 — ${dist('n1')}<br><b>2학기 희망 일수</b> 평균 ${avg('n2')}일 — ${dist('n2')}<br><b>수업일수 나누기</b> — `+[95,96,97].map(d=>`1학기 ${d}·2학기 ${192-d}일 <b>${j.rows.filter(r=>r.d1===d).length}</b>`).join(' · ')+`</p>`+
       (j.rows.filter(r=>r.memo).length?'<h3 style="font-size:14px">의견</h3>'+j.rows.filter(r=>r.memo).map(r=>`<div class="memo">${E(r.memo)}</div>`).join(''):'')}
   catch(e){$('resBody').textContent='결과를 볼 수 없습니다: '+e.message}};
 drawOpts();render();
