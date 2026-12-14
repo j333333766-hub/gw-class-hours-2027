@@ -121,6 +121,7 @@ html = open(D('tools', 'template.html'), encoding='utf-8').read().replace('__BUI
 # 수업시수표(iframe) 캐시 깨기: sisu.html 내용이 바뀌면 주소의 v도 바뀜
 import hashlib
 html = html.replace('__SISUV__', hashlib.md5(open(D('sisu.html'), 'rb').read()).hexdigest()[:8])
+html = html.replace('__GONGMOV__', hashlib.md5(open(D('gongmo.html'), 'rb').read() + open(D('data', 'gongmo_2027.json'), 'rb').read()).hexdigest()[:8])
 for k, v in (('__SUM__', SUM), ('__SUBJ__', SUBJ), ('__KIND__', KIND), ('__DAYS__', DAYS), ('__META__', META)):
     html = html.replace(k, json.dumps(v, ensure_ascii=False, separators=(',', ':')))
 open(D('index.html'), 'w', encoding='utf-8').write(html)
