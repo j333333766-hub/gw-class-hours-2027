@@ -74,13 +74,13 @@ tr.det td{background:#fbfcff;padding:10px 16px 14px 60px;font-size:13px;line-hei
 <main>
   <div class="card">
     <div class="top">
-      <div class="kp cap" id="kCap"><div class="l">상한제 적용 사업 (학교당 5개 이내)</div><b id="capN">0</b><small> / 5</small><div class="sub" id="capSub"></div></div>
+      <div class="kp cap" id="kCap"><div class="l">상한제 적용 사업 (학교당 6개 이내)</div><b id="capN">0</b><small> / 6</small><div class="sub" id="capSub"></div></div>
       <div class="kp"><div class="l">신청 희망</div><b id="hopeN">0</b><small>개</small><div class="sub" id="hopeSub"></div></div>
       <div class="kp"><div class="l">신청</div><b id="appN">0</b><small>개</small><div class="sub" id="appSub"></div></div>
       <div class="kp"><div class="l">결과</div><b id="okN">0</b><small> 선정</small> · <b id="noN" style="font-size:18px;color:#64748b">0</b><small> 미선정</small><div class="sub" id="resSub"></div></div>
     </div>
     <div class="rule">
-      <b>상한제</b>: 상한제 적용 사업(관리번호 「상한」, 모두 계수 1)은 학교당 <b>5개 이내</b>만 운영할 수 있고, <b>이미 선정되어 이어 운영하는 사업(기선정)도 개수에 들어갑니다</b>. 5개를 채우면 학기 중 공모하는 상한제 사업에는 응모할 수 없습니다.
+      <b>상한제</b>: 상한제 적용 사업(관리번호 「상한」, 모두 계수 1)은 학교당 <b>6개 이내</b>(2027학년도, 교육청 공문 기준)만 운영할 수 있고, <b>이미 선정되어 이어 운영하는 사업(기선정)도 개수에 들어갑니다</b>. 6개를 채우면 학기 중 공모하는 상한제 사업에는 응모할 수 없습니다.
       동아리·학급형·기타 사업은 상한제가 없습니다. 공모단위가 「학교」인 사업은 전 교원 토론·숙의와 무기명 투표를 거쳐 신청합니다.
       <span class="legend">(근거: 2025 공모사업 혁신운영제 시행계획. 2027 시행계획 공지는 아직 없음 — 바뀌면 고칩니다.)</span>
       <br>위 상한제 칸은 <b>신청</b>에 체크했거나 결과가 <b>선정</b>인 상한제 사업을 셉니다.
@@ -133,7 +133,7 @@ function counts(){
   const hope=rows.filter(r=>r.hope), app=rows.filter(r=>r.apply), ok=rows.filter(r=>r.result==='선정'), no=rows.filter(r=>r.result==='미선정');
   $('capN').textContent=cap.length;$('kCap').classList.toggle('over',cap.length>5);
   const hc=hope.filter(r=>r.pid.startsWith('상한')).length;
-  $('capSub').textContent=cap.length>5?`⚠ ${cap.length-5}개 넘음`:(hc?`희망 중 상한제 ${hc}개`:'');
+  $('capSub').textContent=cap.length>6?`⚠ ${cap.length-6}개 넘음`:(hc?`희망 중 상한제 ${hc}개`:'');
   const nm=a=>a.map(r=>r.pid).join(', ');
   $('hopeN').textContent=hope.length;$('hopeSub').textContent=nm(hope);
   $('appN').textContent=app.length;$('appSub').textContent=nm(app);
@@ -167,7 +167,7 @@ function det(it){const r=ST[it.pid]||{};
    <a href="https://ibiz.allim2.kr/mv/${E(it.id)}" target="_blank" rel="noopener">공모사업 홈페이지에서 보기 ↗</a> <span class="legend">(첨부 내려받기는 그 홈페이지에서 학교 계정으로 로그인)</span>
    ${r.at?`<div class="legend" style="margin-top:4px">마지막 수정: ${E(r.at)} ${E(r.by)}</div>`:''}</td></tr>`}
 function draw(){const L=LIST.filter(pass);let h='',g='';
-  for(const it of L){if(it.grp!==g){g=it.grp;const n=L.filter(x=>x.grp===g).length;h+=`<tr class="grp"><td colspan="7">${GN[g]} <span style="font-weight:600;color:#64748b">${n}개</span>${g==='상한'?' <span style="font-weight:600;color:#64748b">· 학교당 5개 이내</span>':''}</td></tr>`}h+=row(it)}
+  for(const it of L){if(it.grp!==g){g=it.grp;const n=L.filter(x=>x.grp===g).length;h+=`<tr class="grp"><td colspan="7">${GN[g]} <span style="font-weight:600;color:#64748b">${n}개</span>${g==='상한'?' <span style="font-weight:600;color:#64748b">· 학교당 6개 이내</span>':''}</td></tr>`}h+=row(it)}
   $('tb').innerHTML=h||'<tr><td colspan="7" class="empty">조건에 맞는 사업이 없습니다.</td></tr>';counts()}
 
 async function save(pid,field,value,el){
