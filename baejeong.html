@@ -47,8 +47,13 @@ header button.on{background:#fff;color:var(--deep);font-weight:700}#save{font-si
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17231f;color:#fff;border-radius:9px;padding:10px 18px;max-width:90vw;z-index:20}
 dialog{border:0;border-radius:12px;padding:20px;width:min(520px,94vw)}dialog::backdrop{background:#0006}dialog label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}dialog input,dialog textarea,dialog select{width:100%}dialog .row{padding:16px 0 0}
 #paper{display:none}
+/* 좌석 배치도 */
+#paper.land{page:land}#paper.land h1{margin-bottom:2pt}#paper.land p{text-align:center;font-size:8.5pt;margin-bottom:4pt}#paper.land .fl{padding:4pt 0;gap:5pt;border-top:1.2pt solid #000;break-inside:avoid}#paper.land .fl>b{width:26pt;font-size:11pt}#paper.land .zs{gap:5pt}#paper.land .zn{padding:2pt 3pt 3pt;border-color:#777;border-radius:3pt}#paper.land .zn h2{font-size:7.5pt;margin-bottom:1.5pt}#paper.land .sg{gap:2pt;grid-auto-rows:minmax(33pt,auto)}#paper.land .s{width:50pt;font-size:6.6pt;padding:1.5pt 2.5pt;border-radius:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}#paper.land .s b{font-size:9pt}#paper.land .s small{font-size:6.6pt;color:#222}#paper.fit{display:block;visibility:hidden;position:absolute;left:0;top:0;width:281mm}
+.fl{display:flex;gap:10px;align-items:stretch;border-top:2px solid var(--deep);padding:9px 0}.fl>b{flex:none;width:42px;font-size:17px;text-align:center;background:var(--soft);border-radius:8px;display:flex;align-items:center;justify-content:center}.zs{display:flex;flex-wrap:wrap;gap:9px;flex:1;min-width:0;align-items:flex-start}
+.zn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px 6px 6px}.zn h2{font-size:13.5px;margin-bottom:4px;display:flex;justify-content:space-between;gap:8px;align-items:center}.zn h2 button{font-size:12px;padding:0 6px;color:var(--sub);border-color:var(--line)}.sg{display:grid;gap:4px;grid-auto-rows:minmax(62px,auto)}
+.s{width:104px;text-align:left;padding:3px 6px;border-radius:6px;line-height:1.27;font-size:12px;border:1px solid #8fa39b;background:#fff;display:flex;flex-direction:column}.s b{font-size:14.5px}.s small{font-size:11.5px;color:var(--sub);margin-top:auto}.s .o{color:#8a9791}.s.bs{background:#dcefe7;border-color:var(--pri)}.s.fx{background:#f1f1ec;border-color:#cfcfc4}.s.em{border-style:dashed;background:#fbfcfb}.s.on{box-shadow:0 0 0 3px #e39b12}.s.ov{box-shadow:0 0 0 3px #7fb8a5}
 @media(max-width:1000px){#app{display:block;height:auto}#right,#mid{border:0;overflow:visible}.gr{grid-template-columns:1fr}#right{position:fixed;inset:auto 0 0 0;max-height:62vh;overflow:auto;border-top:3px solid var(--pri);z-index:10}#right.empty{display:none}th{position:static}#mid{overflow-x:auto}}
-@media print{body{background:#fff;font-size:10pt}header,#app,#toast,dialog{display:none!important}#paper{display:block}#paper h1{font-size:15pt;text-align:center;margin-bottom:8pt}#paper table{font-size:9.5pt}#paper th{position:static}#paper tr{break-inside:avoid}@page{size:A4;margin:12mm}}
+@media print{body{background:#fff;font-size:10pt}header,#app,#toast,dialog{display:none!important}#paper{display:block}#paper h1{font-size:15pt;text-align:center;margin-bottom:8pt}#paper table{font-size:9.5pt}#paper th{position:static}#paper tr{break-inside:avoid}@page{size:A4;margin:12mm}@page land{size:A4 landscape;margin:8mm}}
 </style></head><body>
 <header><h1>2027 업무배정</h1><span id="tabs" role="group" aria-label="화면 고르기"></span><span class="sp"></span><span id="save" role="status"></span><button id="retry" hidden>다시 저장</button><button id="undo" disabled>되돌리기</button><button id="re" hidden>새로 읽기</button><button id="home">교직원 홈</button></header>
 <div id="gate">로그인을 확인하고 있습니다…</div>
@@ -58,7 +63,7 @@ dialog{border:0;border-radius:12px;padding:20px;width:min(520px,94vw)}dialog::ba
 import {solve,broken,subj} from './damim.js?v=1';
 const API=window.BJ_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-let token=async()=>'',D=null,TAB='duty',SEL='',DUTY='',BOTH=false,QS='',FLT='todo',AI={text:'',none:false,no:false,seen:[],rules:null,out:'',busy:false},Q=[],BUSY=false,FAILED=false,UNDO=[],timer=0,TT=0,arm='';
+let token=async()=>'',D=null,TAB='duty',SEL='',DUTY='',SEAT='',MOVE=false,WEXT=false,DRAG='',BOTH=false,QS='',FLT='todo',AI={text:'',none:false,no:false,seen:[],rules:null,out:'',busy:false},Q=[],BUSY=false,FAILED=false,UNDO=[],timer=0,TT=0,arm='';
 const call=async b=>{try{return await (await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:await token()})})).json()}catch(e){return{ok:false,st:'net',msg:'서버에 연결하지 못했습니다.'}}};
 const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('toast').hidden=true,5500)};
 const status=(t,bad)=>{$('save').textContent=t;$('save').className=bad?'bad':''};
@@ -93,8 +98,9 @@ const gHope=(p,g)=>{const h=p.hope;return h?[h.h1,h.h2,h.h3].indexOf(g+'학년')
 function apply(o){if(o.t==='who'){const d=D.duties.find(x=>x.id===o.id);if(!d)return;d.who=d.who.filter(n=>n!==o.name);if(o.on)d.who.push(o.name)}
   if(o.t==='p'){const p=P(o.name);if(p)p[o.f]=o.v}
   if(o.t==='hrs')for(const n in o.set){const p=P(n);if(p)[p.hr,p.cls]=o.set[n]}
+  if(o.t==='seat'){const s=D.seats.find(x=>x.id===o.id);if(s)s[o.f]=o.v}
   if(o.t==='cls')D.cls[o.g-1]=+o.v}
-const inv=o=>o.t==='hrs'?{...o,set:o.old,old:o.set,note:'AI 담임 배정 되돌림'}:o.t==='who'?{...o,on:!o.on}:o.t==='p'?{...o,v:o.old,old:o.v}:o.t==='cls'?{...o,v:o.was,was:o.v}:null;
+const inv=o=>o.t==='hrs'?{...o,set:o.old,old:o.set,note:'AI 담임 배정 되돌림'}:o.t==='who'?{...o,on:!o.on}:o.t==='p'||o.t==='seat'?{...o,v:o.old,old:o.v}:o.t==='cls'?{...o,v:o.was,was:o.v}:null;
 function doOps(ops,o={}){ops=ops.filter(Boolean);if(!ops.length)return;if(!o.undo)UNDO.push(ops.map(inv).reverse());if(UNDO.length>60)UNDO.shift();
   ops.forEach(apply);Q.push(...ops);$('undo').disabled=!UNDO.length;if(!o.quiet)draw();status('저장 중…');clearTimeout(timer);timer=setTimeout(flush,450)}
 async function flush(){if(BUSY||!Q.length)return;BUSY=true;const ops=Q.splice(0,150),r=await call({action:'bj_set',ops});BUSY=false;
@@ -170,8 +176,25 @@ duty(){const ds=[...new Set(D.duties.map(d=>d.dept))],cols=[];let room=0;
   <section class="sec"><h2>배정 안 저장 <small>업무와 담임 배정을 이름 붙여 저장해 두고, 나중에 그 상태로 되돌립니다</small></h2><div class="row"><input id="sn" placeholder="예: 1차 안" aria-label="안 이름"><button class="pri" data-act="snap">지금 배정 저장</button></div>${D.snaps.map(s=>`<div class="ck"><b>${E(s.name)}</b><span class="note">${E(s.at.slice(5,16))} ${E(s.by)}</span> <button data-act="load" data-id="${E(s.id)}" style="padding:1px 9px;font-size:13px">불러오기</button></div>`).join('')}</section>
   <section class="sec"><h2>내보내기</h2><div class="row"><button data-act="print">업무분장표 인쇄</button><button data-act="csv1">업무분장표 엑셀용(CSV)</button><button data-act="csv2">선생님별 전체 엑셀용(CSV)</button></div></section>
   <section class="sec"><h2>고친 기록 <small>최근 60개</small></h2>${D.log.map(l=>`<div class="ck" style="padding:4px 12px"><span class="note">${E(l[0].slice(5,16))} ${E(l[1])}</span> ${E(l[2])}</div>`).join('')||'<div class="ck ok">아직 없습니다.</div>'}</section>`}};
+/* ---------- 좌석 배치도: 자리에 업무를 연결해 두고, 이름은 그 업무의 담당에서 저절로 온다 ---------- */
+const seatOp=(s,f,v)=>s[f]!==v?{t:'seat',id:s.id,f,v,old:s[f]}:null,dById=id=>D.duties.find(d=>d.id===id);
+const short=d=>boss(d)?d.dept+'장':d.name;
+const sName=s=>s.who||(dById(s.duty)?.who.join(', ')||''),sLab=s=>s.label||(dById(s.duty)?short(dById(s.duty)):''),was=d=>d?D.people.filter(p=>key26(p.duty26)===d.key).map(p=>p.name).join(', '):'';
+function seatTile(s,pr){const d=dById(s.duty),n=sName(s),p=P(n),h=p&&/[123]/.test(p.hr)?(p.cls?p.hr+'-'+p.cls:p.hr+'학년 담임'):'',o=!n&&d&&!pr?was(d):'',c='s'+(d?boss(d)?' bs':'':s.who||s.label?' fx':' em')+(d&&!n?' em':'')+(s.id===SEAT&&!pr?' on':''),in_=`<span>${E(sLab(s))||(pr?'':'<span class="o">빈 자리</span>')}</span>${n?`<b>${E(n)}</b>`:o?`<span class="o">2026 ${E(o)}</span>`:''}<small>${E([p?.subj,h].filter(Boolean).join(' '))}${s.ext?` <span>${E(s.ext)}</span>`:''}</small>`,at=`class="${c}" style="grid-area:${s.y}/${s.x}"`;
+  return pr?`<div ${at}>${in_}</div>`:`<button ${at} data-seat="${s.id}" draggable="true">${in_}</button>`}
+const floors=pr=>[4,3,2,1].map(f=>{const Z=[...new Set(D.seats.filter(s=>s.fl===f).map(s=>s.zone))];return Z.length?`<div class="fl"><b>${f}층</b><div class="zs">${Z.map(z=>`<section class="zn"><h2>${E(z)}${pr?'':`<button data-act="seatAdd" data-z="${E(z)}" data-fl="${f}" title="이 구역에 자리 더하기" aria-label="${E(z)}에 자리 더하기">＋</button>`}</h2><div class="sg">${D.seats.filter(s=>s.fl===f&&s.zone===z).map(s=>seatTile(s,pr)).join('')}</div></section>`).join('')}</div></div>`:''}).join('');
+VIEW.seat=()=>{const no=D.duties.filter(d=>!D.seats.some(s=>s.duty===d.id));return `<div class="bar"><b>2027 교직원 좌석배치도</b><span class="note" style="flex:1 1 260px">2026학년도 자리를 업무 기준으로 옮겼습니다. 업무를 배정하면 이름이 저절로 들어옵니다. 자리를 끌어서 다른 자리에 놓으면 서로 바뀝니다.</span><button data-act="zoneAdd">구역 더하기</button><button data-act="seatPrint">인쇄</button></div>${MOVE?'<p class="now k0" role="status" style="margin:0 0 9px">바꿀 자리를 누르세요. <button data-act="moveOff">그만두기</button></p>':''}${no.length?`<p class="note" style="margin-bottom:8px"><b style="color:var(--bad)">자리 없는 업무 ${no.length}</b> ${no.map(d=>E(label(d))).join(' / ')} (빈 자리를 누르고 업무를 고르세요)</p>`:''}${floors()}`};
+function swap(a,b){const A=D.seats.find(s=>s.id===a),B=D.seats.find(s=>s.id===b);MOVE=false;if(!A||!B||A===B)return draw();SEAT=b;SEL='';const F=['duty','who','label',...(WEXT?['ext']:[])],va=F.map(f=>A[f]),vb=F.map(f=>B[f]);const o=F.flatMap((f,i)=>[seatOp(A,f,vb[i]),seatOp(B,f,va[i])]).filter(Boolean);o.length?doOps(o):draw()}
+function seatPane(s){const d=dById(s.duty),n=sName(s),R=$('right');R.className='';R.innerHTML=`<div class="kv"><div><p class="note">${s.fl}층 ${E(s.zone)}</p><h2>${E(n||sLab(s)||'빈 자리')}</h2>${n?`<p class="note">${E(sLab(s))}</p>`:''}</div><button data-act="close" aria-label="닫기" style="flex:none;align-self:flex-start">✕</button></div>
+  <button class="pri" data-act="move" style="width:100%;margin:8px 0 4px">${MOVE?'바꿀 자리를 누르세요':'다른 자리와 바꾸기'}</button><label class="note" style="display:block;margin-bottom:10px"><input type="checkbox" id="wext"${WEXT?' checked':''}> 내선번호도 함께 옮기기 (끄면 전화는 그 자리에 둡니다)</label>
+  <div class="kv"><span>업무</span><div><select id="sd" aria-label="이 자리의 업무" style="width:100%"><option value="">없음</option>${D.duties.map(x=>{const q=D.seats.find(t=>t.duty===x.id);return `<option value="${x.id}"${x.id===s.duty?' selected':''}>${E(label(x))}${x.who.length?' ('+E(x.who.join(', '))+')':''}${q?'':' · 자리 없음'}</option>`}).join('')}</select></div></div>
+  <div class="kv"><span>내선</span><div><input data-sf="ext" value="${E(s.ext)}" maxlength="20" aria-label="내선번호" style="width:100%"></div></div>
+  <div class="kv"><span>표시</span><div><input data-sf="label" value="${E(s.label)}" maxlength="30" placeholder="${E(d?short(d):'예: 교무실무, 복사기')}" aria-label="자리에 적을 말" style="width:100%"></div></div>
+  <div class="kv"><span>이름</span><div><input data-sf="who" value="${E(s.who)}" maxlength="30" placeholder="${d?'비우면 업무 담당 이름':'직접 적기'}" aria-label="이름 직접 적기" style="width:100%"></div></div>
+  ${d&&!n?`<p class="note">아직 담당이 없습니다.${was(d)?' 2026 담당: '+E(was(d)):''}</p>`:''}<div class="chips" style="margin-top:10px">${d?`<button data-go="${d.id}">이 업무 배정하기</button>`:''}${P(n)?`<button data-see="${E(n)}">선생님 정보</button>`:''}${s.duty||s.who||s.label?'<button data-act="seatClr">자리 비우기</button>':'<button data-act="seatDel">자리 없애기</button>'}</div>`}
+function zoneDlg(){const g=$('dlg');g.innerHTML='<h2 style="font-size:18px">구역 더하기</h2><label for="zf">층</label><select id="zf"><option>4</option><option>3</option><option selected>2</option><option>1</option></select><label for="zz">구역 이름</label><input id="zz" maxlength="30" placeholder="예: 3학년 교무실 2"><div class="row"><button class="pri" id="xs">더하기</button><button id="xx">닫기</button></div>';g.showModal();$('xx').onclick=()=>g.close();$('xs').onclick=async()=>{const z=$('zz').value.trim(),fl=+$('zf').value;if(!z)return $('zz').focus();g.close();if(await hard({action:'bj_set',ops:[{t:'seatAdd',fl,zone:z}]}))toast('빈 자리 하나로 새 구역을 만들었습니다. 구역 이름 옆 ＋로 자리를 더하세요.')}}
 const stSel=p=>`<select data-st="${E(p.name)}" aria-label="${E(p.name)} 내년 근무">${['근무','미정','전출','휴직'].map(s=>`<option${s===stOf(p)?' selected':''}>${s}</option>`).join('')}</select>`;
-const TABS={duty:'업무 배정',home:'담임 배정',all:'선생님별',check:'점검·내보내기'};
+const TABS={duty:'업무 배정',home:'담임 배정',seat:'좌석 배치',all:'선생님별',check:'점검·내보내기'};
 function plist(){const q=QS.trim(),todo=p=>!away(p)&&!dutyOf(p.name).length,etc=p=>away(p)||stOf(p)==='미정',L=D.people.filter(p=>q?(p.name+p.subj).includes(q):FLT==='all'||(FLT==='todo'?todo(p):etc(p)));
   $('flt').innerHTML=[['todo','업무 없음',D.people.filter(todo).length],['etc','미정·전출',D.people.filter(etc).length],['all','전체',D.people.length]].map(([k,t,n])=>`<button data-f="${k}" class="${k===FLT?'on':''}">${t} ${n}</button>`).join('');
   $('plist').innerHTML=L.map(p=>{const s=stOf(p),h=homeTxt(p);return `<button class="p${away(p)?' away':''}" data-see="${E(p.name)}"><b>${E(p.name)}</b> <span>${E(p.subj)}${s==='근무'?'':' · '+s}${p.hope||p.emp==='새 자리'?'':' · 제출 안 함'}</span>${dutyOf(p.name).map(d=>`<em>${E(label(d))} · ${kTxt(p,d)}</em>`).join('')}${h?`<em>${E(h)}</em>`:''}</button>`}).join('')||'<p class="note">해당하는 선생님이 없습니다.</p>'}
@@ -186,7 +209,7 @@ function pick(d){const C=cand(d).filter(([p])=>!d.who.includes(p.name)),y=n=>{co
   ${[1,2,3,4].map(r=>{const L=C.filter(x=>x[1]===r).sort((a,b)=>!!dutyOf(a[0].name).length-!!dutyOf(b[0].name).length);return L.length||r<4?`<p class="g"><i class="k${r===4?1:r}">${r===4?'기타 칸에 적음':r+'지망'}</i>${L.length?L.length+'명':'<span class="note">없음</span>'}</p>${L.map(x=>row(x[0])).join('')}`:''}).join('')}
   <details${C.length?'':' open'}><summary>희망하지 않았지만 업무가 없는 선생님 ${rest.length}명</summary>${rest.map(row).join('')}</details>
   <button data-act="dutyEdit" style="margin-top:12px;width:100%">업무 내용 보기·고치기</button>`}
-function side(){const d=D.duties.find(x=>x.id===DUTY);if(SEL&&P(SEL))detail();else if(TAB==='duty'&&d)pick(d);else people()}
+function side(){const d=D.duties.find(x=>x.id===DUTY);if(SEL&&P(SEL))detail();else if(TAB==='duty'&&d)pick(d);else if(TAB==='seat'&&D.seats.some(s=>s.id===SEAT))seatPane(D.seats.find(s=>s.id===SEAT));else people()}
 function detail(){const p=P(SEL),R=$('right');R.className='';
   const h=p.hope,kv=(k,v)=>`<div class="kv"><span>${k}</span><div>${v}</div></div>`,mine=dutyOf(p.name),find=k=>D.duties.find(d=>d.key===k),ab=d=>!d?'<span class="note">없어진 업무</span>':d.who.includes(p.name)?'<span class="note">배정됨</span>':`<button data-go="${d.id}">이 업무 보기</button>${d.who.length?` <span class="note">지금 ${E(d.who.join(', '))}</span>`:''}`;
   const hv=(ks,f)=>ks.map((k,i)=>h[k]?kv(i+1+'지망',f(h[k])):'').join('');
@@ -208,23 +231,31 @@ async function load(quiet){if(!D)$('gate').textContent='불러오는 중입니�
 
 /* ---------- 누르기·끌기 ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;
-  const top=()=>$('right').scrollTop=0;if(d.t){TAB=d.t;$('mid').scrollTop=0;top();return draw()}if(d.f){FLT=d.f;QS=$('q').value='';return plist()}
+  const top=()=>$('right').scrollTop=0;if(d.t){TAB=d.t;MOVE=false;if(TAB==='seat')SEL='';$('mid').scrollTop=0;top();return draw()}if(d.f){FLT=d.f;QS=$('q').value='';return plist()}
+  if(d.seat){if(MOVE)return swap(SEAT,d.seat);SEAT=d.seat;SEL='';draw();return top()}
   if(d.see){SEL=d.see;draw();return top()}if(d.lock){const p=P(d.lock);return doOps([setP(d.lock,'lock',p.lock?'':'O')])}if(d.duty){DUTY=d.duty;SEL='';BOTH=false;draw();return top()}if(d.go){TAB='duty';DUTY=d.go;SEL='';BOTH=false;draw();return top()}if(d.as){const both=BOTH;BOTH=false;return assign(d.as,DUTY,both)}if(d.off)return doOps([{t:'who',id:d.id,name:d.off,on:false}]);
   if(d.n!==undefined&&d.hr!==undefined)return setHr(d.n,d.hr);
   const a=d.act;if(!a)return;
   if(a==='ai')return aiRun();if(a==='aikey')return keyDlg();
-  if(a==='close'){SEL='';DUTY='';return draw()}if(a==='back'){SEL='';return draw()}if(a==='dutyEdit')return dutyDlg(D.duties.find(x=>x.id===DUTY));if(a==='dutyAdd')return dutyDlg(null);if(a==='slot')return slotDlg();
+  const st=D.seats.find(s=>s.id===SEAT);if(a==='move'){MOVE=!MOVE;return draw()}if(a==='moveOff'){MOVE=false;return draw()}if(a==='seatClr')return doOps(['duty','who','label'].map(f=>seatOp(st,f,'')));if(a==='seatDel'){MOVE=false;return hard({action:'bj_set',ops:[{t:'seatDel',id:SEAT}]})}if(a==='seatAdd')return hard({action:'bj_set',ops:[{t:'seatAdd',fl:+d.fl,zone:d.z}]});if(a==='zoneAdd')return zoneDlg();if(a==='seatPrint'){seatPaper();return window.print()}
+  if(a==='close'){SEL='';DUTY='';SEAT='';MOVE=false;return draw()}if(a==='back'){SEL='';return draw()}if(a==='dutyEdit')return dutyDlg(D.duties.find(x=>x.id===DUTY));if(a==='dutyAdd')return dutyDlg(null);if(a==='slot')return slotDlg();
   if(a==='ren'){const to=$('rn').value.replace(/\s+/g,''),n=SEL;if(await hard({action:'bj_set',ops:[{t:'ren',name:n,to}]})){SEL=to;draw()}return}
   if(a==='slotDel'){if(await hard({action:'bj_set',ops:[{t:'slotDel',name:SEL}]})){SEL='';draw()}return}
   if(a==='snap'){const n=$('sn').value;if(await hard({action:'bj_snap',name:n}))toast('저장했습니다.');return}
   if(a==='load'){if(arm!==d.id){arm=d.id;b.textContent='한 번 더 누르면 지금 배정이 이 안으로 바뀝니다';setTimeout(()=>{if(arm===d.id){arm='';b.textContent='불러오기'}},6000);return}arm='';const r=await hard({action:'bj_load',id:d.id});if(r)toast('불러왔습니다. 바뀌기 전 배정은 「불러오기 전 자동 저장」으로 남겨 두었습니다.'+(r.lost?` 지금은 없는 업무 ${r.lost}개는 빠졌습니다.`:''));return}
-  if(a==='print'){paper();return window.print()}if(a==='csv1'||a==='csv2')return csv(a)});
+  if(a==='print'){$('paper').className='';paper();return window.print()}if(a==='csv1'||a==='csv2')return csv(a)});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!D)return;
   if(d.st)return doOps([setP(d.st,'st',t.value)]);if(d.hrs)return setHr(d.hrs,t.value);if(d.cls)return doOps([setP(d.cls,'cls',t.value)]);
   if(d.cn){const v=Math.max(0,Math.min(30,Math.floor(+t.value||0)));return doOps([{t:'cls',g:+d.cn,v,was:D.cls[d.cn-1]}])}
+  if(t.id==='wext'){WEXT=t.checked;return}const st=D.seats.find(s=>s.id===SEAT);if(d.sf)return doOps([seatOp(st,d.sf,t.value.trim())]);if(t.id==='sd'){const o=t.value&&D.seats.find(s=>s.duty===t.value&&s!==st);return doOps([o?seatOp(o,'duty',''):null,seatOp(st,'duty',t.value)])}
   if(d.ai){AI[d.ai]=t.checked;return}if(t.id==='aiq')return;
   if(t.id==='both'){BOTH=t.checked;return}if(t.id==='addD'&&t.value)return assign(SEL,t.value,true);
   if(d.pf)doOps([setP(SEL,d.pf,t.value.replace(/\s+/g,' ').trim())],{quiet:true})});   // 다시 그리지 않음: 옆 단추 누르기가 사라지지 않게
+// 끌어서 자리 바꾸기
+document.addEventListener('dragstart',e=>{const b=e.target.closest?.('[data-seat]');if(b){DRAG=b.dataset.seat;e.dataTransfer.setData('text/plain',DRAG);e.dataTransfer.effectAllowed='move'}});
+document.addEventListener('dragover',e=>{const b=DRAG&&e.target.closest?.('[data-seat]');document.querySelectorAll('.s.ov').forEach(x=>x.classList.remove('ov'));if(b){e.preventDefault();b.classList.add('ov')}});
+document.addEventListener('drop',e=>{const b=DRAG&&e.target.closest?.('[data-seat]');if(b){e.preventDefault();swap(DRAG,b.dataset.seat)}DRAG=''});document.addEventListener('dragend',()=>{DRAG='';document.querySelectorAll('.s.ov').forEach(x=>x.classList.remove('ov'))});
+function seatPaper(){$('paper').className='land';$('paper').innerHTML='<div><h1>2027 교직원 좌석배치도</h1><p>구월중학교 &nbsp; 교무실 460-6502, FAX 461-0842 / 행정실 460-6503, FAX 467-5913 / 3학년실 460-6575, FAX 461-5717</p>'+floors(true)+'</div>';const p=$('paper'),w=p.firstChild;p.className='land fit';for(let z=1;z>.55&&w.getBoundingClientRect().height>192*96/25.4;z-=.03)w.style.zoom=z;p.className='land'}window.seatPaper=seatPaper;
 document.addEventListener('input',e=>{if(e.target.id==='aiq')AI.text=e.target.value});
 $('undo').onclick=()=>{const u=UNDO.pop();if(u)doOps(u,{undo:true});$('undo').disabled=!UNDO.length};
 $('re').onclick=()=>{if(Q.length||BUSY)return toast('저장하는 중입니다.');load()};$('retry').onclick=()=>{status('저장 중…');flush()};$('home').onclick=()=>location.href='index.html';
