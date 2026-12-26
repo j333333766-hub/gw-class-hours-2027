@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>2027 업무배정</title>
+<style>
+:root{--ink:#17231f;--sub:#56655f;--line:#d7dedb;--bg:#f2f5f3;--pri:#17624f;--deep:#173f35;--soft:#e8f2ee;--bad:#b3261e;--warn:#8a5a00;--warnbg:#fff4dc}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{background:#fff;border:1px solid #b7c3be;border-radius:7px;padding:5px 11px;cursor:pointer}button:hover{border-color:var(--pri)}button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+:focus-visible{outline:3px solid #7fb8a5;outline-offset:1px}
+input,select,textarea{border:1px solid #b7c3be;border-radius:7px;padding:6px 9px;background:#fff;min-width:0}
+header{background:var(--deep);color:#fff;padding:9px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin-right:8px}header .sp{flex:1}header button{background:transparent;color:#fff;border-color:#7ea497;font-size:14px}header button:hover{background:#24544a}
+header button.on{background:#fff;color:var(--deep);font-weight:700}#save{font-size:13px;color:#cfe2da}#save.bad{color:#ffd0cb;font-weight:700}
+#gate{max-width:560px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px}
+#app{display:grid;grid-template-columns:minmax(0,1fr) 340px;height:calc(100vh - 53px)}
+#right{background:#fff;overflow:auto;padding:14px;border-left:1px solid var(--line)}#mid{overflow:auto;padding:10px 14px 10px}
+.flt{display:flex;gap:4px;margin:7px 0 9px}.flt button{flex:1;padding:4px 2px;font-size:13px}.flt .on{background:var(--soft);border-color:var(--pri);color:var(--pri);font-weight:700}#q{width:100%}
+.p{display:block;width:100%;text-align:left;padding:6px 9px;margin-bottom:5px}.p b{font-size:15px}.p span{color:var(--sub);font-size:13px}.p em{display:block;font-style:normal;font-size:13px;line-height:1.35}.p.away{opacity:.6}
+/* 배치도 */
+.bar{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;margin-bottom:9px;font-size:13.5px}.bar>b{font-size:17px}.meter{flex:1;min-width:120px;height:12px;border-radius:6px;background:#dbe3df;overflow:hidden;display:flex}.meter i{display:block;height:100%}.lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lg i{width:13px;height:13px;border-radius:4px;border:1px solid #0002}
+.map{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}.col{flex:1 1 128px;min-width:128px;display:flex;flex-direction:column;gap:9px}
+.dept{background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px}.dept h2{font-size:14px;text-align:center;color:#fff;background:var(--deep);border-radius:6px;padding:3px 4px;margin-bottom:5px}.dept h2 small{font-weight:400;font-size:12px;color:#cfe2da}
+.t{display:block;width:100%;text-align:left;padding:4px 7px;margin-top:4px;border-radius:7px;line-height:1.28;min-height:42px;border:1px dashed #9fb0a9;background:#fff}.t:hover{box-shadow:0 0 0 2px #7fb8a5}.t.on{box-shadow:0 0 0 3px #e39b12}
+.t .n{display:block;font-size:12.5px}.t .w{display:flex;justify-content:space-between;align-items:baseline;gap:4px;font-size:15px;font-weight:700;flex-wrap:wrap}.t .w small{font-size:11.5px;font-weight:600}.t .h{font-size:12px;color:var(--sub)}
+.meter i{border:0!important}.t .pl{display:flex;gap:3px;margin-top:3px}.t .pl i{font-style:normal;font-size:11.5px;font-weight:700;line-height:1.35;min-width:20px;text-align:center;border:1px solid;border-radius:5px;padding:0 4px}.t .pl i.z{background:#fff!important;border-color:#dbe3df!important;color:#a3b0aa;font-weight:400}.t.x{border-color:#e0a39e}.t.x .h{color:var(--bad)}
+.k1,.k2,.k3,.k0,.kn{border-style:solid!important}.k1{background:#17624f!important;border-color:#17624f!important;color:#fff}.k2{background:#8cc7b3!important;border-color:#6fb19b!important}.k3{background:#d3ebe2!important;border-color:#a5cfc0!important}.k0{background:#ffe2a8!important;border-color:#e0b75c!important}.kn{background:#e3e6e5!important;border-color:#bfc7c4!important}
+/* 희망자 고르기 */
+.g{font-size:14px;font-weight:700;margin:14px 0 6px;display:flex;align-items:center;gap:7px}.g i{font-style:normal;font-size:12.5px;border-radius:6px;padding:1px 8px;border:1px solid}
+.pk{display:flex;gap:5px;margin-bottom:6px}.pk .go{flex:1;text-align:left;padding:7px 11px;border-color:var(--pri);border-width:1.5px;min-width:0}.pk .go b{font-size:16.5px}.pk .go span{color:var(--sub);font-size:13px}.pk .go em{display:block;font-style:normal;font-size:13px;color:var(--warn)}.pk .go:not(:disabled):hover{background:var(--soft)}
+.pk .go:disabled{opacity:1;background:#e6e9e8;border-color:#cbd2cf;color:#66736d;cursor:not-allowed}.pk .go:disabled em{color:#4b5752}.pk .inf{font-size:13px;padding:2px 8px;color:var(--sub)}
+.now{border-radius:9px;padding:9px 12px;display:flex;align-items:center;gap:8px;border:1px solid;margin-top:6px}.now b{font-size:19px;flex:1}.now button{color:var(--ink);font-size:13px}details summary{cursor:pointer;font-weight:700;font-size:14px;margin:16px 0 8px}
+.note{color:var(--sub);font-size:13.5px}.sec{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.sec h2{font-size:15.5px;padding:8px 12px;background:var(--soft);display:flex;align-items:center;gap:8px}.sec h2 small{font-weight:400;color:var(--sub);font-size:13px;flex:1}
+.sec h2 button{font-size:13px;padding:2px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}.none{color:var(--sub);font-size:13.5px;padding:2px 0}.none.bad{color:var(--bad);font-weight:600}
+.c{display:inline-flex;border:1px solid #c5d0cb;border-radius:7px;overflow:hidden;font-size:14px;background:#fff;line-height:1.4}.c button{border:0;border-radius:0;padding:3px 7px;background:none}.c button:hover{background:var(--soft)}.c .do{border-left:1px solid #c5d0cb;color:var(--pri);font-weight:700}
+.c i{font-style:normal;font-size:12px;color:var(--sub);margin-right:3px}.c.r1 i{color:var(--pri);font-weight:700}.c u{text-decoration:none;font-size:12px;color:var(--warn);margin-left:4px}
+.c.as{background:var(--pri);border-color:var(--pri);color:#fff}.c.as button:hover{background:#0f4a3b}.c.as .do{color:#fff;border-color:#4d8a7a}.c.as i,.c.as u{color:#d5ebe3}.c.done{opacity:.5}.c.sel{box-shadow:0 0 0 2px #7fb8a5}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gr .sec{margin:0}.gb{padding:10px 12px}.gb h3{font-size:13.5px;color:var(--sub);margin:10px 0 5px;font-weight:600}.hr{display:flex;gap:6px;align-items:center;margin-bottom:5px}.hr select{padding:3px 5px;width:74px}.hr .note{flex:1;line-height:1.3}
+.cn{width:58px;padding:3px 6px}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}th{background:var(--soft);position:sticky;top:-12px;white-space:nowrap}td select{padding:3px 4px}tr.sel td{background:#f3faf7}td .ln{border:0;background:none;padding:0;font-weight:700}td .ln:hover{text-decoration:underline}
+#right h2{font-size:19px}#right h3{font-size:13.5px;color:var(--pri);margin:14px 0 5px;border-top:1px solid var(--line);padding-top:10px}.kv{display:flex;gap:8px;align-items:center;margin-bottom:5px}.kv>span:first-child{flex:none;width:58px;color:var(--sub);font-size:13.5px}.kv>div{flex:1;min-width:0}.kv button{font-size:13px;padding:2px 9px}#right textarea{width:100%;resize:vertical}#right select{max-width:100%}
+.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 15px}.tile b{display:block;font-size:21px;line-height:1.3}.tile span{font-size:13.5px;color:var(--sub)}
+.ck{padding:9px 12px;border-top:1px solid var(--line)}.ck b{margin-right:6px}.ck.ok{color:var(--sub)}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding:10px 12px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17231f;color:#fff;border-radius:9px;padding:10px 18px;max-width:90vw;z-index:20}
+dialog{border:0;border-radius:12px;padding:20px;width:min(520px,94vw)}dialog::backdrop{background:#0006}dialog label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}dialog input,dialog textarea,dialog select{width:100%}dialog .row{padding:16px 0 0}
+#paper{display:none}
+@media(max-width:1000px){#app{display:block;height:auto}#right,#mid{border:0;overflow:visible}.gr{grid-template-columns:1fr}#right{position:fixed;inset:auto 0 0 0;max-height:62vh;overflow:auto;border-top:3px solid var(--pri);z-index:10}#right.empty{display:none}th{position:static}#mid{overflow-x:auto}}
+@media print{body{background:#fff;font-size:10pt}header,#app,#toast,dialog{display:none!important}#paper{display:block}#paper h1{font-size:15pt;text-align:center;margin-bottom:8pt}#paper table{font-size:9.5pt}#paper th{position:static}#paper tr{break-inside:avoid}@page{size:A4;margin:12mm}}
+</style></head><body>
+<header><h1>2027 업무배정</h1><span id="tabs" role="group" aria-label="화면 고르기"></span><span class="sp"></span><span id="save" role="status"></span><button id="retry" hidden>다시 저장</button><button id="undo" disabled>되돌리기</button><button id="re" hidden>새로 읽기</button><button id="home">교직원 홈</button></header>
+<div id="gate">로그인을 확인하고 있습니다…</div>
+<div id="app" hidden><main id="mid"></main><aside id="right" aria-label="고른 업무와 선생님"></aside></div>
+<div id="toast" hidden role="alert"></div><dialog id="dlg"></dialog><div id="paper"></div>
+<script type="module">
+const API=window.BJ_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+let token=async()=>'',D=null,TAB='duty',SEL='',DUTY='',BOTH=false,QS='',FLT='todo',Q=[],BUSY=false,FAILED=false,UNDO=[],timer=0,TT=0,arm='';
+const call=async b=>{try{return await (await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:await token()})})).json()}catch(e){return{ok:false,st:'net',msg:'서버에 연결하지 못했습니다.'}}};
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('toast').hidden=true,5500)};
+const status=(t,bad)=>{$('save').textContent=t;$('save').className=bad?'bad':''};
+
+/* ---------- 계산 ---------- */
+const DEPT={교무:'교무기획부',연구:'연구혁신부',창의:'창의학력부',안전:'안전생활부',인성:'인성복지부',정보:'교육정보부',과학:'환경과학부',체육:'보건체육부',진로:'진로상담부'};
+const key26=s=>{if(!s)return'';const[a,...b]=s.split('_'),n=b.join('_').replace(/\s*\/\s*/g,'/');return (DEPT[a]||a+'부')+'_'+(/^(업무총괄|학년부장)$/.test(n)?'부장':n)};
+const P=n=>D.people.find(p=>p.name===n);
+const stOf=p=>p.st||(p.hope?/휴직/.test(p.hope.plan)?'휴직':/전출/.test(p.hope.plan)?'전출':'근무':'미정');
+const away=p=>/전출|휴직/.test(stOf(p));
+const dutyOf=n=>D.duties.filter(d=>d.who.includes(n));
+const boss=d=>d.name==='부장';
+const isBoss=n=>dutyOf(n).some(boss);
+const hrOf=p=>p.hr||(isBoss(p.name)?'비담임':'');
+// 희망 순위: 1·2·3, 기타 칸에 적은 학년부 계원은 4, 없으면 0
+function rank(p,d){const h=p.hope;if(!h)return 0;const a=[h.d1,h.d2,h.d3].indexOf(d.key)+1;let b=0;
+  if(boss(d)&&h.head==='희망')b=[h.b1,h.b2,h.b3].indexOf(d.key.split('_')[0].replace(/부$/,''))+1;
+  if(a&&b)return Math.min(a,b);if(a||b)return a||b;
+  return /^계원/.test(d.name)&&/총무|계원/.test(h.etc)?4:0}
+const RL=['','1','2','3','기타'];
+// 희망원 경력에 적힌 해를 모아 2026년까지 몇 년 이어서 했는지(적힌 내용 기준)
+function years(p,d){if(key26(p.duty26)!==d.key)return 0;const h=p.hope||{},ys=new Set([2026]),nm=boss(d)?/업무총괄|부장/:null,z=s=>s.replace(/[\s,·]/g,''),dp=d.dept.replace(/부$/,'').slice(0,2);
+  [h.w1,h.w2,h.w3,h.k1,h.k2,h.k3].forEach(t=>{if(!t)return;if(nm?!(nm.test(t)&&t.includes(dp)):!z(t).includes(z(d.key.split('_')[1])))return;
+    const s=t.replace(/(20\d\d)\s*[~∼-]\s*(20\d\d)/g,(m,a,b)=>{let o='';for(let y=+a;y<=+b;y++)o+=y+' ';return o});(s.match(/20[12]\d/g)||[]).forEach(y=>ys.add(+y))});
+  let n=0;while(ys.has(2026-n))n++;return n}
+const yr=(p,d)=>{const n=years(p,d);return n>1?`${n}년째`:n?'올해 담당':''};
+const label=d=>d.dept+' '+d.name;
+const homeTxt=p=>{const h=hrOf(p);return h==='비담임'?'비담임':h?h+'학년'+(p.cls?' '+p.cls+'반':''):''};
+const gHope=(p,g)=>{const h=p.hope;return h?[h.h1,h.h2,h.h3].indexOf(g+'학년')+1:0};
+
+/* ---------- 고치기: 화면에 먼저 반영하고 모아서 저장 ---------- */
+function apply(o){if(o.t==='who'){const d=D.duties.find(x=>x.id===o.id);if(!d)return;d.who=d.who.filter(n=>n!==o.name);if(o.on)d.who.push(o.name)}
+  if(o.t==='p'){const p=P(o.name);if(p)p[o.f]=o.v}
+  if(o.t==='cls')D.cls[o.g-1]=+o.v}
+const inv=o=>o.t==='who'?{...o,on:!o.on}:o.t==='p'?{...o,v:o.old,old:o.v}:o.t==='cls'?{...o,v:o.was,was:o.v}:null;
+function doOps(ops,o={}){ops=ops.filter(Boolean);if(!ops.length)return;if(!o.undo)UNDO.push(ops.map(inv).reverse());if(UNDO.length>60)UNDO.shift();
+  ops.forEach(apply);Q.push(...ops);$('undo').disabled=!UNDO.length;if(!o.quiet)draw();status('저장 중…');clearTimeout(timer);timer=setTimeout(flush,450)}
+async function flush(){if(BUSY||!Q.length)return;BUSY=true;const ops=Q.splice(0,150),r=await call({action:'bj_set',ops});BUSY=false;
+  if(!r.ok){if(r.st==='redo'){Q=[];UNDO=[];toast(r.msg);return load()}
+    Q=[...ops,...Q];FAILED=true;$('retry').hidden=false;return status('저장하지 못했습니다. '+(r.msg||''),true)}
+  FAILED=false;$('retry').hidden=true;const other=r.before!==D.ver;D.ver=r.ver;if(Q.length)return flush();
+  status('저장됨 '+new Date().toTimeString().slice(0,5));if(other){toast('다른 분이 고친 내용이 있어 다시 읽었습니다.');load(true)}}
+const setP=(n,f,v)=>{const p=P(n);return p&&p[f]!==v?{t:'p',name:n,f,v,old:p[f]}:null};
+// 업무를 맡긴다. 담당이 있던 업무면 바꾸고, both면 함께 맡긴다. 그 선생님의 다른 업무는 건드리지 않는다
+function assign(n,id,both){const p=P(n),d=D.duties.find(x=>x.id===id);if(!p||!d||d.who.includes(n))return;const old=both?[]:[...d.who];
+  doOps([...old.map(x=>({t:'who',id,name:x,on:false})),{t:'who',id,name:n,on:true}]);if(old.length)toast(`${label(d)}: ${old.join(', ')} 선생님 대신 ${n} 선생님으로 바꿨습니다. 되돌리기로 되돌릴 수 있습니다.`)}
+const setHr=(n,v)=>{const p=P(n);if(!p)return;SEL=n;doOps([setP(n,'hr',v),v!==p.hr&&p.cls?setP(n,'cls',''):null])};
+// 업무·자리 더하기처럼 서버가 번호를 정하는 것은 저장한 뒤 다시 읽는다
+async function hard(b){if(Q.length||BUSY)return toast('앞의 내용을 저장하는 중입니다. 잠시 뒤에 다시 눌러 주세요.'),false;BUSY=true;status('저장 중…');const r=await call(b);BUSY=false;if(!r.ok){status('');toast(r.msg);if(r.st==='redo')load();return false}UNDO=[];$('undo').disabled=true;await load(true);status('저장됨 '+new Date().toTimeString().slice(0,5));return r}
+
+/* ---------- 그리기 ---------- */
+const KL={k1:'1지망',k2:'2지망',k3:'3지망',k0:'지망 밖',kn:'희망원 없음'};
+const kind=(p,d)=>{if(!p||!p.hope)return'kn';const r=rank(p,d);return r===4?'k1':r?'k'+r:'k0'};
+const kTxt=(p,d)=>p&&rank(p,d)===4?'기타 칸 희망':KL[kind(p,d)];
+const cand=d=>D.people.map(p=>[p,rank(p,d)]).filter(x=>x[1]).sort((a,b)=>a[1]-b[1]);
+function tile(d){const on=d.id===DUTY?' on':'';if(d.who.length)return `<button class="t ${kind(P(d.who[0]),d)}${on}" data-duty="${d.id}"><span class="n">${E(d.name)}</span>${d.who.map(n=>`<span class="w">${E(n)} <small>${kTxt(P(n),d)}</small></span>`).join('')}</button>`;
+  const c=cand(d).filter(([p])=>!away(p)&&!dutyOf(p.name).length),m=r=>c.filter(x=>x[1]===r).length,t=c.length?`<span class="pl" title="남은 희망자: 1지망 ${m(1)}명, 2지망 ${m(2)}명, 3지망 ${m(3)}명">${[1,2,3].map(r=>`<i class="k${r}${m(r)?'':' z'}">${m(r)}</i>`).join('')}${m(4)?`<i>기타 ${m(4)}</i>`:''}</span>`:'';
+  return `<button class="t${c.length?'':' x'}${on}" data-duty="${d.id}"><span class="n"><b>${E(d.name)}</b></span>${t||`<span class="h">${cand(d).length?'남은 희망자 없음':'희망자 없음'}</span>`}</button>`}
+const VIEW={
+duty(){const ds=[...new Set(D.duties.map(d=>d.dept))],cols=[];let room=0;
+  ds.forEach(dp=>{const L=D.duties.filter(d=>d.dept===dp),z=L.length+.7;if(z>room){cols.push([]);room=11.8}room-=z;cols.at(-1).push(`<section class="dept"><h2>${E(dp)} <small>${L.filter(d=>d.who.length).length}/${L.length}</small></h2>${L.map(tile).join('')}</section>`)});
+  const N={k1:0,k2:0,k3:0,k0:0,kn:0},T=D.duties.length;D.duties.forEach(d=>{if(d.who.length)N[kind(P(d.who[0]),d)]++});const done=D.duties.filter(d=>d.who.length).length;
+  return `<div class="bar"><b>${done} / ${T} 배정</b><span class="meter" aria-hidden="true">${Object.entries(N).map(([k,n])=>`<i class="${k}" style="width:${n/T*100}%"></i>`).join('')}</span>${Object.entries(N).map(([k,n])=>`<span class="lg"><i class="${k}"></i>${KL[k]} ${n}</span>`).join('')}<button data-act="dutyAdd">업무 더하기</button><button data-act="slot">새 자리 더하기</button></div><div class="map">${cols.map(c=>`<div class="col">${c.join('')}</div>`).join('')}</div>`},
+ home(){const A=D.people.filter(p=>!away(p)),free=A.filter(p=>!hrOf(p));
+  const mini=(p,g,r)=>`<div class="hr"><span class="c r${r}${p.name===SEL?' sel':''}"><button data-see="${E(p.name)}">${E(p.name)}</button><button class="do" data-hr="${g}" data-n="${E(p.name)}">배정</button></span><span class="note">${E(p.subj)}${p.hope?.hr==='비담임 희망'?' · 비담임 희망':''}</span></div>`;
+  return `<div class="gr">${[1,2,3].map(g=>{const S=D.people.filter(p=>p.hr===String(g)).sort((a,b)=>(+a.cls||99)-(+b.cls||99)),n=D.cls[g-1],by={};S.forEach(p=>by[p.subj]=(by[p.subj]||0)+1);
+   return `<section class="sec"><h2>${g}학년 <small>${S.length} / ${n}학급${S.length>n?' · 넘침':''}</small><label class="note">학급 <input class="cn" type="number" min="0" max="30" value="${n}" data-cn="${g}"></label></h2><div class="gb"><p class="note">${Object.entries(by).map(([k,v])=>E(k)+' '+v).join(', ')||'아직 배정한 담임이 없습니다.'}</p>
+   ${S.map(p=>`<div class="hr"><select data-cls="${E(p.name)}" aria-label="${E(p.name)} 반"><option value="">반</option>${Array.from({length:Math.max(n,+p.cls||0)},(_,i)=>`<option${String(i+1)===p.cls?' selected':''} value="${i+1}">${i+1}반</option>`).join('')}</select><span class="c as${p.name===SEL?' sel':''}"><button data-see="${E(p.name)}">${gHope(p,g)?`<i>${gHope(p,g)}</i>`:''}${E(p.name)}</button><button class="do" data-hr="" data-n="${E(p.name)}" aria-label="${E(p.name)} 빼기">✕</button></span><span class="note">${E([p.subj,...dutyOf(p.name).map(label)].join(' · '))}${isBoss(p.name)?' · <b style="color:var(--bad)">부장</b>':''}</span></div>`).join('')}
+   ${[1,2,3].map(r=>{const c=free.filter(p=>gHope(p,g)===r).sort((a,b)=>(a.hope.hr==='비담임 희망')-(b.hope.hr==='비담임 희망'));return c.length?`<h3>${r}지망 ${c.length}명</h3>${c.map(p=>mini(p,g,r)).join('')}`:''}).join('')}</div></section>`}).join('')}</div>
+  <section class="sec" style="margin-top:12px"><h2>비담임 <small>부장을 맡은 분은 저절로 비담임으로 셉니다</small></h2><div class="gb"><div class="chips">${A.filter(p=>hrOf(p)==='비담임').map(p=>`<span class="c as"><button data-see="${E(p.name)}">${E(p.name)}${isBoss(p.name)?'<u>부장</u>':''}</button>${p.hr?`<button class="do" data-hr="" data-n="${E(p.name)}" aria-label="${E(p.name)} 빼기">✕</button>`:''}</span>`).join('')||'<span class="none">비어 있음</span>'}</div>
+  <h3>비담임을 희망했고 아직 정하지 않은 분</h3>${free.filter(p=>p.hope?.hr==='비담임 희망').map(p=>`<div class="hr"><span class="c"><button data-see="${E(p.name)}">${E(p.name)}</button><button class="do" data-hr="비담임" data-n="${E(p.name)}">비담임</button></span><span class="note">${E(p.subj)} · ${E(p.hope.why)}</span></div>`).join('')||'<p class="note">없습니다.</p>'}
+  <h3>담임 희망을 내지 않은 분</h3><div class="chips">${free.filter(p=>!p.hope||!['담임 희망','비담임 희망'].includes(p.hope.hr)).map(p=>`<span class="c"><button data-see="${E(p.name)}">${E(p.name)} <i>${E(p.subj)}</i></button><button class="do" data-hr="비담임" data-n="${E(p.name)}">비담임</button></span>`).join('')||'<span class="none">없습니다.</span>'}</div></div></section>`},
+ all(){return `<table><tr><th>이름</th><th>교과</th><th>내년</th><th>업무 희망</th><th>배정 업무</th><th>담임 희망</th><th>배정 담임</th><th>수업 학년 희망</th><th>메모</th></tr>${D.people.map(p=>{const h=p.hope||{},ds=dutyOf(p.name);return `<tr class="${p.name===SEL?'sel':''}"><td><button class="ln" data-see="${E(p.name)}">${E(p.name)}</button></td><td>${E(p.subj)}</td><td>${stSel(p)}</td><td>${p.hope?[h.d1,h.d2,h.d3].map((x,i)=>x?`${i+1}. ${E(x.replace('_',' '))}`:'').filter(Boolean).join('<br>')||'-':'<span class="note">제출 안 함</span>'}</td><td>${ds.map(d=>{const r=rank(p,d);return `<b>${E(label(d))}</b> <span class="note">${r===4?'기타 칸 희망':r?r+'지망':p.hope?'희망 밖':''}</span>`}).join('<br>')}</td><td>${h.hr==='비담임 희망'?'비담임<br>':''}${[h.h1,h.h2,h.h3].filter(Boolean).map(E).join(', ')}</td><td>${E(homeTxt(p))}</td><td>${[h.s1,h.s2,h.s3].filter(Boolean).map(E).join(', ')}</td><td>${E(p.memo)}</td></tr>`}).join('')}</table>`},
+ check(){const A=D.people.filter(p=>!away(p)),as=A.filter(p=>dutyOf(p.name).length),R=[0,0,0,0,0];let none=0;as.filter(p=>p.hope).forEach(p=>{const r=Math.min(...dutyOf(p.name).map(d=>rank(p,d)||9));r<9?R[r]++:none++});
+  const nm=a=>a.map(p=>`<button class="ln" style="border:0;background:none;padding:0 6px 0 0;text-decoration:underline" data-see="${E(p.name)}">${E(p.name)}</button>`).join('');
+  const C=[['담당이 없는 업무',D.duties.filter(d=>!d.who.length),a=>a.map(d=>E(label(d))).join(' / ')],['업무가 없는 선생님',A.filter(p=>!dutyOf(p.name).length),nm],['담당이 두 명 이상인 업무',D.duties.filter(d=>d.who.length>1),a=>a.map(d=>E(label(d)+'('+d.who.join(', ')+')')).join(' / ')],['업무를 둘 이상 맡은 선생님',D.people.filter(p=>dutyOf(p.name).length>1),nm],
+   ['담임·비담임을 정하지 않은 선생님',A.filter(p=>!hrOf(p)),nm],['부장인데 담임인 선생님',D.people.filter(p=>isBoss(p.name)&&/[123]/.test(p.hr)),nm],['전출·휴직인데 배정된 선생님',D.people.filter(p=>away(p)&&(dutyOf(p.name).length||p.hr)),nm],['내년 근무가 미정인 선생님',D.people.filter(p=>stOf(p)==='미정'),nm],
+   ['같은 반에 담임이 둘',D.people.filter(p=>p.cls&&D.people.some(q=>q!==p&&q.hr===p.hr&&q.cls===p.cls)),nm],['희망하지 않은 업무를 맡은 선생님',as.filter(p=>p.hope&&!dutyOf(p.name).some(d=>rank(p,d))),nm]];
+  const hn=[1,2,3].map(g=>D.people.filter(p=>p.hr===String(g)).length);
+  return `<div class="tiles"><div class="tile"><b>${D.duties.filter(d=>d.who.length).length} / ${D.duties.length}</b><span>배정한 업무</span></div><div class="tile"><b>${R[1]} · ${R[2]} · ${R[3]}</b><span>1 · 2 · 3지망대로 (명)</span></div><div class="tile"><b>${none+R[4]}</b><span>지망 밖${R[4]?` (기타 칸 희망 ${R[4]}명 포함)`:''}</span></div><div class="tile"><b>${hn.map((n,i)=>n+'/'+D.cls[i]).join(' · ')}</b><span>1 · 2 · 3학년 담임</span></div><div class="tile"><b>${D.people.filter(p=>p.hope).length} / ${D.people.filter(p=>p.emp!=='새 자리').length}</b><span>희망원 제출 (마감 ${E(D.due.text)})</span></div></div>
+  <section class="sec"><h2>확인할 것</h2>${C.map(([t,a,f])=>`<div class="ck${a.length?'':' ok'}"><b>${t} ${a.length}</b>${a.length?f(a):''}</div>`).join('')}</section>
+  <section class="sec"><h2>배정 안 저장 <small>업무와 담임 배정을 이름 붙여 저장해 두고, 나중에 그 상태로 되돌립니다</small></h2><div class="row"><input id="sn" placeholder="예: 1차 안" aria-label="안 이름"><button class="pri" data-act="snap">지금 배정 저장</button></div>${D.snaps.map(s=>`<div class="ck"><b>${E(s.name)}</b><span class="note">${E(s.at.slice(5,16))} ${E(s.by)}</span> <button data-act="load" data-id="${E(s.id)}" style="padding:1px 9px;font-size:13px">불러오기</button></div>`).join('')}</section>
+  <section class="sec"><h2>내보내기</h2><div class="row"><button data-act="print">업무분장표 인쇄</button><button data-act="csv1">업무분장표 엑셀용(CSV)</button><button data-act="csv2">선생님별 전체 엑셀용(CSV)</button></div></section>
+  <section class="sec"><h2>고친 기록 <small>최근 60개</small></h2>${D.log.map(l=>`<div class="ck" style="padding:4px 12px"><span class="note">${E(l[0].slice(5,16))} ${E(l[1])}</span> ${E(l[2])}</div>`).join('')||'<div class="ck ok">아직 없습니다.</div>'}</section>`}};
+const stSel=p=>`<select data-st="${E(p.name)}" aria-label="${E(p.name)} 내년 근무">${['근무','미정','전출','휴직'].map(s=>`<option${s===stOf(p)?' selected':''}>${s}</option>`).join('')}</select>`;
+const TABS={duty:'업무 배정',home:'담임 배정',all:'선생님별',check:'점검·내보내기'};
+function plist(){const q=QS.trim(),todo=p=>!away(p)&&!dutyOf(p.name).length,etc=p=>away(p)||stOf(p)==='미정',L=D.people.filter(p=>q?(p.name+p.subj).includes(q):FLT==='all'||(FLT==='todo'?todo(p):etc(p)));
+  $('flt').innerHTML=[['todo','업무 없음',D.people.filter(todo).length],['etc','미정·전출',D.people.filter(etc).length],['all','전체',D.people.length]].map(([k,t,n])=>`<button data-f="${k}" class="${k===FLT?'on':''}">${t} ${n}</button>`).join('');
+  $('plist').innerHTML=L.map(p=>{const s=stOf(p),h=homeTxt(p);return `<button class="p${away(p)?' away':''}" data-see="${E(p.name)}"><b>${E(p.name)}</b> <span>${E(p.subj)}${s==='근무'?'':' · '+s}${p.hope||p.emp==='새 자리'?'':' · 제출 안 함'}</span>${dutyOf(p.name).map(d=>`<em>${E(label(d))} · ${kTxt(p,d)}</em>`).join('')}${h?`<em>${E(h)}</em>`:''}</button>`}).join('')||'<p class="note">해당하는 선생님이 없습니다.</p>'}
+function people(){$('right').className='empty';$('right').innerHTML=`<p class="note" style="margin-bottom:9px">${TAB==='duty'?'왼쪽 배치도에서 업무를 누르면 희망한 선생님이 나옵니다. 빈 업무의 숫자는 아직 배정되지 않은 1·2·3지망 희망자 수입니다.':'이름을 누르면 희망 내용과 경력이 나옵니다.'}</p><input id="q" placeholder="이름, 교과로 찾기" aria-label="이름, 교과로 찾기" value="${E(QS)}"><div class="flt" id="flt"></div><div id="plist"></div>`;$('q').oninput=()=>{QS=$('q').value;plist()};plist()}
+// 업무 하나를 골랐을 때: 지망별 희망자. 이미 배정된 선생님은 회색으로 잠그고 어디에 몇 지망으로 갔는지 보여 준다
+function pick(d){const C=cand(d).filter(([p])=>!d.who.includes(p.name)),y=n=>{const p=P(n);return p?yr(p,d):''};
+  const row=p=>{const at=dutyOf(p.name),off=at.length||away(p),t=yr(p,d);return `<div class="pk"><button class="go" data-as="${E(p.name)}"${off?' disabled':''}><b>${E(p.name)}</b> <span>${E(p.subj)}${stOf(p)==='미정'?' · 내년 미정':''}</span>${at.map(x=>`<em>배정됨: ${E(label(x))} (${kTxt(p,x)})</em>`).join('')}${away(p)?`<em>${stOf(p)} 예정</em>`:''}${!off&&t?`<em>${t}${t.includes('년째')?' 이어서 담당':''}</em>`:''}</button><button class="inf" data-see="${E(p.name)}" aria-label="${E(p.name)} 희망 내용 보기">정보</button></div>`};
+  const rest=D.people.filter(p=>!away(p)&&!dutyOf(p.name).length&&!rank(p,d));
+  $('right').className='';$('right').innerHTML=`<div class="kv"><div><p class="note">${E(d.dept)}</p><h2>${E(d.name)}</h2></div><button data-act="close" aria-label="닫기" style="flex:none;align-self:flex-start">✕</button></div>${d.note?`<p style="color:var(--warn);font-size:13.5px">${E(d.note)}</p>`:''}
+  ${d.who.map(n=>`<div class="now ${kind(P(n),d)}"><b>${E(n)}</b><span>${kTxt(P(n),d)}${y(n)?' · '+y(n):''}</span><button data-off="${E(n)}" data-id="${d.id}">배정 취소</button></div>`).join('')}
+  ${d.who.length?`<label class="note" style="display:block;margin-top:8px"><input type="checkbox" id="both"${BOTH?' checked':''}> 바꾸지 않고 한 명 더 맡기기</label>`:''}
+  ${[1,2,3,4].map(r=>{const L=C.filter(x=>x[1]===r).sort((a,b)=>!!dutyOf(a[0].name).length-!!dutyOf(b[0].name).length);return L.length||r<4?`<p class="g"><i class="k${r===4?1:r}">${r===4?'기타 칸에 적음':r+'지망'}</i>${L.length?L.length+'명':'<span class="note">없음</span>'}</p>${L.map(x=>row(x[0])).join('')}`:''}).join('')}
+  <details${C.length?'':' open'}><summary>희망하지 않았지만 업무가 없는 선생님 ${rest.length}명</summary>${rest.map(row).join('')}</details>
+  <button data-act="dutyEdit" style="margin-top:12px;width:100%">업무 내용 보기·고치기</button>`}
+function side(){const d=D.duties.find(x=>x.id===DUTY);if(SEL&&P(SEL))detail();else if(TAB==='duty'&&d)pick(d);else people()}
+function detail(){const p=P(SEL),R=$('right');R.className='';
+  const h=p.hope,kv=(k,v)=>`<div class="kv"><span>${k}</span><div>${v}</div></div>`,mine=dutyOf(p.name),find=k=>D.duties.find(d=>d.key===k),ab=d=>!d?'<span class="note">없어진 업무</span>':d.who.includes(p.name)?'<span class="note">배정됨</span>':`<button data-go="${d.id}">이 업무 보기</button>${d.who.length?` <span class="note">지금 ${E(d.who.join(', '))}</span>`:''}`;
+  const hv=(ks,f)=>ks.map((k,i)=>h[k]?kv(i+1+'지망',f(h[k])):'').join('');
+  const car=(t,ks)=>{const a=ks.map(k=>h[k]).filter(Boolean);return a.length?kv(t,a.map(E).join('<br>')):''};
+  R.innerHTML=`${TAB==='duty'&&DUTY?'<button data-act="back" style="margin-bottom:8px">‹ 희망자 목록으로</button>':''}<div class="kv"><h2 style="flex:1">${E(p.name)}</h2><button data-act="close" aria-label="닫기">✕</button></div><p class="note">${E([p.subj,p.emp,h?.years&&'근무 '+h.years].filter(Boolean).join(' · '))}</p>
+  ${p.emp==='새 자리'?`<div class="kv" style="margin-top:8px"><input id="rn" placeholder="정해진 이름" aria-label="정해진 이름" style="flex:1"><button data-act="ren">이름 바꾸기</button><button data-act="slotDel">지우기</button></div>`:''}
+  <h3>배정</h3>${kv('내년',stSel(p))}${kv('업무',mine.map(d=>`<span class="c as"><button data-go="${d.id}">${E(label(d))} · ${kTxt(p,d)}</button><button class="do" data-off="${E(p.name)}" data-id="${d.id}" aria-label="빼기">✕</button></span>`).join(' ')||'<span class="note">아직 없음</span>')}
+  <div class="kv"><select id="addD" aria-label="업무 고르기" style="flex:1"><option value="">${mine.length?'업무 하나 더 맡기기':'업무 고르기'}</option>${D.duties.filter(d=>!d.who.includes(p.name)).map(d=>`<option value="${d.id}">${E(label(d))}${d.who.length?' ('+E(d.who.join(', '))+')':''}</option>`).join('')}</select></div>
+  ${kv('담임',`<select data-hrs="${E(p.name)}" aria-label="담임"><option value="">정하지 않음</option>${[1,2,3].map(g=>`<option value="${g}"${p.hr===String(g)?' selected':''}>${g}학년 담임</option>`).join('')}<option${p.hr==='비담임'?' selected':''}>비담임</option></select>${!p.hr&&isBoss(p.name)?' <span class="note">부장이라 비담임</span>':''}`)}
+  ${kv('수업 학년',`<input data-pf="grade" value="${E(p.grade)}" maxlength="20" placeholder="예: 1, 2학년" aria-label="수업 학년" style="width:100%">`)}<textarea data-pf="memo" rows="2" maxlength="500" placeholder="메모 (두 분만 봅니다)" aria-label="메모">${E(p.memo)}</textarea>
+  ${h?`<h3>업무 희망</h3>${hv(['d1','d2','d3'],k=>E(k.replace('_',' '))+'<br>'+ab(find(k)))||'<p class="note">적지 않았습니다.</p>'}
+  ${h.head==='희망'?`<h3>부장 희망</h3>${hv(['b1','b2','b3'],k=>E(k)+' '+ab(D.duties.find(d=>boss(d)&&d.key===k+'부_부장')))}`:''}
+  <h3>담임·수업 희망</h3>${kv('담임',E(h.hr||'-')+([h.h1,h.h2,h.h3].some(Boolean)?'<br>'+[h.h1,h.h2,h.h3].filter(Boolean).map(E).join(', '):''))}${h.why?kv('사유',E(h.why)):''}${kv('수업 학년',[h.s1,h.s2,h.s3].filter(Boolean).map(E).join(', ')||'-')}${h.plan?kv('변동',E(h.plan)):''}${h.etc?kv('기타',`<b>${E(h.etc)}</b>`):''}
+  <h3>경력</h3>${kv('2026',E([p.duty26.replace('_',' '),p.home26&&p.home26!=='-'?p.home26+' 담임':''].filter(Boolean).join(', ')||'-'))}${car('업무',['w1','w2','w3','wx1','wx2'])}${car('부장',['k1','k2','k3','kx1','kx2'])}${car('담임',['r1','r2','r3','rx1','rx2'])}${h.award?kv('표창',E(h.award)):''}`:`<h3>희망원</h3><p class="note">${p.emp==='새 자리'?'새로 더한 자리입니다.':'아직 제출하지 않았습니다.'}</p>${p.duty26||p.home26?kv('2026',E([p.duty26.replace('_',' '),p.home26&&p.home26!=='-'?p.home26+' 담임':''].filter(Boolean).join(', '))):''}`}`}
+function draw(){const y=$('mid').scrollTop,y2=$('right').scrollTop;$('tabs').innerHTML=Object.entries(TABS).map(([k,t])=>`<button data-t="${k}" class="${k===TAB?'on':''}" aria-pressed="${k===TAB}">${t}</button>`).join(' ');$('mid').innerHTML=VIEW[TAB]();side();$('mid').scrollTop=y;$('right').scrollTop=y2}
+async function load(quiet){if(!D)$('gate').textContent='불러오는 중입니다…';const r=await call({action:'bj_list'});
+  if(!r.ok){if(D&&r.st!=='role')return toast(r.msg);D=null;$('app').hidden=true;$('re').hidden=true;$('tabs').innerHTML='';$('gate').hidden=false;$('gate').textContent=r.msg;return}
+  if(Q.length||BUSY)return;D=r;$('gate').hidden=true;$('app').hidden=false;$('re').hidden=false;$('undo').disabled=!UNDO.length;draw();if(!quiet)status(r.by+' 선생님')}
+
+/* ---------- 누르기·끌기 ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;
+  const top=()=>$('right').scrollTop=0;if(d.t){TAB=d.t;$('mid').scrollTop=0;top();return draw()}if(d.f){FLT=d.f;QS=$('q').value='';return plist()}
+  if(d.see){SEL=d.see;draw();return top()}if(d.duty){DUTY=d.duty;SEL='';BOTH=false;draw();return top()}if(d.go){TAB='duty';DUTY=d.go;SEL='';BOTH=false;draw();return top()}if(d.as){const both=BOTH;BOTH=false;return assign(d.as,DUTY,both)}if(d.off)return doOps([{t:'who',id:d.id,name:d.off,on:false}]);
+  if(d.n!==undefined&&d.hr!==undefined)return setHr(d.n,d.hr);
+  const a=d.act;if(!a)return;
+  if(a==='close'){SEL='';DUTY='';return draw()}if(a==='back'){SEL='';return draw()}if(a==='dutyEdit')return dutyDlg(D.duties.find(x=>x.id===DUTY));if(a==='dutyAdd')return dutyDlg(null);if(a==='slot')return slotDlg();
+  if(a==='ren'){const to=$('rn').value.replace(/\s+/g,''),n=SEL;if(await hard({action:'bj_set',ops:[{t:'ren',name:n,to}]})){SEL=to;draw()}return}
+  if(a==='slotDel'){if(await hard({action:'bj_set',ops:[{t:'slotDel',name:SEL}]})){SEL='';draw()}return}
+  if(a==='snap'){const n=$('sn').value;if(await hard({action:'bj_snap',name:n}))toast('저장했습니다.');return}
+  if(a==='load'){if(arm!==d.id){arm=d.id;b.textContent='한 번 더 누르면 지금 배정이 이 안으로 바뀝니다';setTimeout(()=>{if(arm===d.id){arm='';b.textContent='불러오기'}},6000);return}arm='';const r=await hard({action:'bj_load',id:d.id});if(r)toast('불러왔습니다. 바뀌기 전 배정은 「불러오기 전 자동 저장」으로 남겨 두었습니다.'+(r.lost?` 지금은 없는 업무 ${r.lost}개는 빠졌습니다.`:''));return}
+  if(a==='print'){paper();return window.print()}if(a==='csv1'||a==='csv2')return csv(a)});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!D)return;
+  if(d.st)return doOps([setP(d.st,'st',t.value)]);if(d.hrs)return setHr(d.hrs,t.value);if(d.cls)return doOps([setP(d.cls,'cls',t.value)]);
+  if(d.cn){const v=Math.max(0,Math.min(30,Math.floor(+t.value||0)));return doOps([{t:'cls',g:+d.cn,v,was:D.cls[d.cn-1]}])}
+  if(t.id==='both'){BOTH=t.checked;return}if(t.id==='addD'&&t.value)return assign(SEL,t.value,true);
+  if(d.pf)doOps([setP(SEL,d.pf,t.value.replace(/\s+/g,' ').trim())],{quiet:true})});   // 다시 그리지 않음: 옆 단추 누르기가 사라지지 않게
+$('undo').onclick=()=>{const u=UNDO.pop();if(u)doOps(u,{undo:true});$('undo').disabled=!UNDO.length};
+$('re').onclick=()=>{if(Q.length||BUSY)return toast('저장하는 중입니다.');load()};$('retry').onclick=()=>{status('저장 중…');flush()};$('home').onclick=()=>location.href='index.html';
+window.addEventListener('beforeunload',e=>{if(Q.length||BUSY)e.preventDefault()});
+setInterval(async()=>{if(!D||document.hidden||Q.length||BUSY||$('dlg').open||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName))return;const v=D.ver,r=await call({action:'bj_ver'});if(r.ok&&D&&r.ver!==D.ver&&D.ver===v&&!Q.length&&!BUSY){await load(true);toast('다른 분이 고친 내용을 반영했습니다.')}},window.BJ_POLL||20000);
+
+/* ---------- 창 ---------- */
+function dutyDlg(d){const g=$('dlg');g.innerHTML=`<h2 style="font-size:18px">${d?'업무 보기·고치기':'업무 더하기'}</h2><label for="xd">부서</label><input id="xd" list="xl" value="${E(d?.dept)}"><datalist id="xl">${[...new Set(D.duties.map(x=>x.dept))].map(x=>`<option>${E(x)}`).join('')}</datalist><label for="xn">업무 이름</label><input id="xn" maxlength="40" value="${E(d?.name)}">${d?`<label for="xc">내용</label><textarea id="xc" rows="5" maxlength="1000">${E(d.desc)}</textarea><label for="xt">참고할 점(업무 이름 아래에 보임)</label><input id="xt" maxlength="200" value="${E(d.note)}">`:''}<div class="row"><button class="pri" id="xs">저장</button><button id="xx">닫기</button>${d?`<span style="flex:1"></span><button id="xr"${d.who.length?' disabled title="담당자를 먼저 빼 주세요"':''}>이 업무 빼기</button>`:''}</div>`;g.showModal();
+  $('xx').onclick=()=>g.close();const go=async ops=>{if(!ops.length)return g.close();if(await hard({action:'bj_set',ops}))g.close()};
+  $('xs').onclick=()=>go(d?[['dept','xd'],['name','xn'],['desc','xc'],['note','xt']].filter(([f,i])=>$(i).value.trim()!==d[f]).map(([f,i])=>({t:'duty',id:d.id,f,v:$(i).value})):[{t:'dutyAdd',dept:$('xd').value,v:$('xn').value}]);
+  if(d)$('xr').onclick=()=>go([{t:'dutyDel',id:d.id}])}
+function slotDlg(){const g=$('dlg');g.innerHTML=`<h2 style="font-size:18px">새 자리 더하기</h2><p class="note">전입·신규 선생님처럼 아직 이름을 모르는 자리도 배정할 수 있습니다. 이름이 정해지면 그 자리를 눌러 바꿉니다.</p><label for="xn">이름 또는 자리 이름</label><input id="xn" maxlength="20" placeholder="예: 국어전입1"><label for="xs2">교과</label><input id="xs2" maxlength="20"><div class="row"><button class="pri" id="xs">더하기</button><button id="xx">닫기</button></div>`;g.showModal();$('xx').onclick=()=>g.close();
+  $('xs').onclick=async()=>{const n=$('xn').value.replace(/\s+/g,'');if(await hard({action:'bj_set',ops:[{t:'slot',name:n,subj:$('xs2').value}]})){SEL=n;g.close();draw()}}}
+
+/* ---------- 내보내기: 업무분장표에는 구분·메모를 넣지 않는다 ---------- */
+const hm=n=>{const p=P(n),h=p?homeTxt(p):'';return p&&/[123]/.test(p.hr)?(p.cls?p.hr+'-'+p.cls:p.hr+'학년'):h==='비담임'?'-':''};
+const table=()=>D.duties.flatMap(d=>(d.who.length?d.who:['']).map(n=>[d.dept,d.name,n,n?hm(n):'',d.desc]));
+function paper(){let last='';const T=table();$('paper').innerHTML=`<h1>2027학년도 업무분장(안)</h1><table><tr><th>부서</th><th>업무</th><th>성명</th><th>담임</th></tr>${T.map(r=>{const f=r[0]!==last;last=r[0];return `<tr>${f?`<td rowspan="${T.filter(x=>x[0]===r[0]).length}">${E(r[0])}</td>`:''}<td>${E(r[1])}</td><td>${E(r[2])}</td><td>${E(r[3])}</td></tr>`}).join('')}</table>`}
+function csv(k){const q=s=>{s=String(s??'');if(/^[=+\-@]./.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  const R=k==='csv1'?[['부서','업무','성명','담임','내용'],...table()]:[['이름','교과','내년','배정 업무','배정 담임','수업 학년','메모','업무 1지망','업무 2지망','업무 3지망','담임 희망','담임 1지망','담임 2지망','담임 3지망','비담임 사유','기타'],...D.people.map(p=>{const h=p.hope||{};return [p.name,p.subj,stOf(p),dutyOf(p.name).map(label).join(', '),homeTxt(p),p.grade,p.memo,h.d1,h.d2,h.d3,h.hr,h.h1,h.h2,h.h3,h.why,h.etc]})];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+R.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download=k==='csv1'?'2027 업무분장(안).csv':'2027 업무배정 선생님별.csv';a.click()}
+
+/* ---------- 로그인: 교직원 홈과 같은 계정 ---------- */
+if(window.BJ_TEST){token=async()=>window.BJ_TEST;load()}else{
+ const {initializeApp}=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),A=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
+ const auth=A.getAuth(initializeApp({apiKey:'AIzaSyDQCGNSR5iAl4Q83JXfF5sDXNCV357ox2I',authDomain:'guwol-staff-home.firebaseapp.com',projectId:'guwol-staff-home',appId:'1:276175836227:web:a54ad23197eab7c6f970f6'}));
+ A.onAuthStateChanged(auth,u=>{token=async()=>u?u.getIdToken():'';D=null;Q=[];UNDO=[];$('app').hidden=true;$('re').hidden=true;$('tabs').innerHTML='';$('gate').hidden=false;
+  if(u)load();else $('gate').innerHTML='교직원 홈에서 구글 계정으로 로그인한 뒤 <b>업무배정</b> 메뉴로 들어오면 보입니다.<br><a href="index.html">교직원 홈으로 가기</a>'});
+}
+</script></body></html>

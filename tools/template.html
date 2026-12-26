@@ -1102,7 +1102,7 @@ function drawBox(){document.body.classList.toggle('authed',!!USER);
   document.getElementById('logoutBtn').onclick=()=>signOut(auth);
 }
 function drawNav(){nav.querySelectorAll('a.pt').forEach(a=>a.remove());
-  ((ME&&ME.menus)||[]).forEach(m=>{const a=document.createElement('a');a.href='#m/'+m.key;a.className='pt';a.textContent=m.name;nav.appendChild(a)});
+  ((ME&&ME.menus)||[]).forEach(m=>{const a=document.createElement('a');a.href=m.key==='baejeong'?'baejeong.html':'#m/'+m.key;a.className='pt';a.textContent=m.name;nav.appendChild(a)});
   const h=location.hash; nav.querySelectorAll('a.pt').forEach(a=>a.className='pt'+(a.getAttribute('href')===h?' on':''))}
 function applyForm(){const st=ME?ME.status:'없음';
   const badge=st==='대기'?'<span class="stat">승인 대기 중</span>':st==='거절'?'<span class="stat no">거절됨 · 다시 신청할 수 있습니다</span>':'';
