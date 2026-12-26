@@ -39,6 +39,7 @@ header button.on{background:#fff;color:var(--deep);font-weight:700}#save{font-si
 .c i{font-style:normal;font-size:12px;color:var(--sub);margin-right:3px}.c.r1 i{color:var(--pri);font-weight:700}.c u{text-decoration:none;font-size:12px;color:var(--warn);margin-left:4px}
 .c.as{background:var(--pri);border-color:var(--pri);color:#fff}.c.as button:hover{background:#0f4a3b}.c.as .do{color:#fff;border-color:#4d8a7a}.c.as i,.c.as u{color:#d5ebe3}.c.done{opacity:.5}.c.sel{box-shadow:0 0 0 2px #7fb8a5}
 .gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.gr .sec{margin:0}.gb{padding:10px 12px}.gb h3{font-size:13.5px;color:var(--sub);margin:10px 0 5px;font-weight:600}.hr{display:flex;gap:6px;align-items:center;margin-bottom:5px}.hr select{padding:3px 5px;width:74px}.hr .note{flex:1;line-height:1.3}
+.ai{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px;padding:11px 12px}.ai textarea{width:100%;min-height:64px;resize:vertical}.ai label{display:block;font-size:13.5px}.ai .pri{width:100%;font-size:16px;padding:9px;margin-bottom:7px}.aio{padding:0 12px 11px;font-size:14px}.aio li.bad{color:var(--bad)}.aio ul{margin:4px 0;padding-left:20px}.lk{padding:3px 7px;font-size:13px;white-space:nowrap}.lk.on{background:#ffe2a8;border-color:#e0b75c;font-weight:700}@media(max-width:1000px){.ai{grid-template-columns:1fr}}
 .cn{width:58px;padding:3px 6px}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}th{background:var(--soft);position:sticky;top:-12px;white-space:nowrap}td select{padding:3px 4px}tr.sel td{background:#f3faf7}td .ln{border:0;background:none;padding:0;font-weight:700}td .ln:hover{text-decoration:underline}
 #right h2{font-size:19px}#right h3{font-size:13.5px;color:var(--pri);margin:14px 0 5px;border-top:1px solid var(--line);padding-top:10px}.kv{display:flex;gap:8px;align-items:center;margin-bottom:5px}.kv>span:first-child{flex:none;width:58px;color:var(--sub);font-size:13.5px}.kv>div{flex:1;min-width:0}.kv button{font-size:13px;padding:2px 9px}#right textarea{width:100%;resize:vertical}#right select{max-width:100%}
 .tiles{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 15px}.tile b{display:block;font-size:21px;line-height:1.3}.tile span{font-size:13.5px;color:var(--sub)}
@@ -54,9 +55,10 @@ dialog{border:0;border-radius:12px;padding:20px;width:min(520px,94vw)}dialog::ba
 <div id="app" hidden><main id="mid"></main><aside id="right" aria-label="고른 업무와 선생님"></aside></div>
 <div id="toast" hidden role="alert"></div><dialog id="dlg"></dialog><div id="paper"></div>
 <script type="module">
+import {solve,broken,subj} from './damim.js?v=1';
 const API=window.BJ_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
-let token=async()=>'',D=null,TAB='duty',SEL='',DUTY='',BOTH=false,QS='',FLT='todo',Q=[],BUSY=false,FAILED=false,UNDO=[],timer=0,TT=0,arm='';
+let token=async()=>'',D=null,TAB='duty',SEL='',DUTY='',BOTH=false,QS='',FLT='todo',AI={text:'',none:false,no:false,seen:[],rules:null,out:'',busy:false},Q=[],BUSY=false,FAILED=false,UNDO=[],timer=0,TT=0,arm='';
 const call=async b=>{try{return await (await fetch(API,{method:'POST',body:JSON.stringify({...b,idToken:await token()})})).json()}catch(e){return{ok:false,st:'net',msg:'서버에 연결하지 못했습니다.'}}};
 const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('toast').hidden=true,5500)};
 const status=(t,bad)=>{$('save').textContent=t;$('save').className=bad?'bad':''};
@@ -90,8 +92,9 @@ const gHope=(p,g)=>{const h=p.hope;return h?[h.h1,h.h2,h.h3].indexOf(g+'학년')
 /* ---------- 고치기: 화면에 먼저 반영하고 모아서 저장 ---------- */
 function apply(o){if(o.t==='who'){const d=D.duties.find(x=>x.id===o.id);if(!d)return;d.who=d.who.filter(n=>n!==o.name);if(o.on)d.who.push(o.name)}
   if(o.t==='p'){const p=P(o.name);if(p)p[o.f]=o.v}
+  if(o.t==='hrs')for(const n in o.set){const p=P(n);if(p)[p.hr,p.cls]=o.set[n]}
   if(o.t==='cls')D.cls[o.g-1]=+o.v}
-const inv=o=>o.t==='who'?{...o,on:!o.on}:o.t==='p'?{...o,v:o.old,old:o.v}:o.t==='cls'?{...o,v:o.was,was:o.v}:null;
+const inv=o=>o.t==='hrs'?{...o,set:o.old,old:o.set,note:'AI 담임 배정 되돌림'}:o.t==='who'?{...o,on:!o.on}:o.t==='p'?{...o,v:o.old,old:o.v}:o.t==='cls'?{...o,v:o.was,was:o.v}:null;
 function doOps(ops,o={}){ops=ops.filter(Boolean);if(!ops.length)return;if(!o.undo)UNDO.push(ops.map(inv).reverse());if(UNDO.length>60)UNDO.shift();
   ops.forEach(apply);Q.push(...ops);$('undo').disabled=!UNDO.length;if(!o.quiet)draw();status('저장 중…');clearTimeout(timer);timer=setTimeout(flush,450)}
 async function flush(){if(BUSY||!Q.length)return;BUSY=true;const ops=Q.splice(0,150),r=await call({action:'bj_set',ops});BUSY=false;
@@ -103,7 +106,33 @@ const setP=(n,f,v)=>{const p=P(n);return p&&p[f]!==v?{t:'p',name:n,f,v,old:p[f]}
 // 업무를 맡긴다. 담당이 있던 업무면 바꾸고, both면 함께 맡긴다. 그 선생님의 다른 업무는 건드리지 않는다
 function assign(n,id,both){const p=P(n),d=D.duties.find(x=>x.id===id);if(!p||!d||d.who.includes(n))return;const old=both?[]:[...d.who];
   doOps([...old.map(x=>({t:'who',id,name:x,on:false})),{t:'who',id,name:n,on:true}]);if(old.length)toast(`${label(d)}: ${old.join(', ')} 선생님 대신 ${n} 선생님으로 바꿨습니다. 되돌리기로 되돌릴 수 있습니다.`)}
-const setHr=(n,v)=>{const p=P(n);if(!p)return;SEL=n;doOps([setP(n,'hr',v),v!==p.hr&&p.cls?setP(n,'cls',''):null])};
+const setHr=(n,v)=>{const p=P(n);if(!p)return;SEL=n;doOps([setP(n,'hr',v),v!==p.hr&&p.cls?setP(n,'cls',''):null,v!==p.hr&&p.lock?setP(n,'lock',''):null])};
+
+/* ---------- AI 담임 배정: 요청사항은 Gemini가 조건으로 바꾸고, 나누기는 damim.js가 매번 새로 계산 ---------- */
+const SPEC=/보건|상담|사서|특수|진로/;
+async function aiRun(){if(AI.busy)return;if(Q.length||BUSY)return toast('앞의 내용을 저장하는 중입니다. 잠시 뒤에 다시 눌러 주세요.');
+  const text=AI.text.trim();AI.busy=true;AI.out='';draw();const end=m=>{AI.busy=false;AI.out=m;draw()};
+  let R={rules:[],weights:{},unsupported:[]};
+  if(text){const k=text+'|'+JSON.stringify(D.duties.map(d=>d.who));if(AI.rules?.k===k)R=AI.rules;else{if(!D.ai){end('');return keyDlg()}const r=await call({action:'bj_ai',text});if(!r.ok){end(`<b style="color:var(--bad)">${E(r.msg)}</b> 배정은 바꾸지 않았습니다.`);return r.st==='nokey'?keyDlg():0}R=AI.rules={...r,k}}}
+  if(Q.length||BUSY)return end('그동안 다른 내용이 바뀌어 배정하지 않았습니다. 다시 눌러 주세요.');
+  await new Promise(r=>setTimeout(r,30));
+  const must=new Set(R.rules.filter(r=>r.type==='homeroom_must').flatMap(r=>r.teachers)),off=new Set(R.rules.filter(r=>r.type==='homeroom_no'&&r.hard).flatMap(r=>r.teachers)),pool=[];
+  D.people.forEach(p=>{const h=p.hope,g=/[123]/.test(p.hr)?+p.hr:0,b={n:p.name,s:p.subj,x:p.sex,h:h?[h.h1,h.h2,h.h3].map(x=>parseInt(x)||0).filter(Boolean):[]};
+    if(p.lock&&p.hr){pool.push({...b,k:'want',fix:g});return}
+    const k=h?.hr==='담임 희망'||p.emp==='새 자리'?'want':h?.hr==='비담임 희망'?'no':'none';
+    const ok=!away(p)&&!isBoss(p.name)&&p.hr!=='비담임'&&!off.has(p.name)&&(must.has(p.name)||k==='want'||!SPEC.test(p.subj)&&(k==='none'?AI.none:AI.no));
+    pool.push({...b,k:must.has(p.name)?'want':k,fix:ok?null:0})});
+  const free=pool.filter(p=>p.fix==null);if(!free.length)return end('새로 배정할 선생님이 없습니다. 고정을 풀거나 아래 포함할 분을 골라 주세요.');
+  const r=solve(pool,D.cls,R.rules,AI.seen,R.weights);AI.seen=[...AI.seen,r.key].slice(-30);
+  // 고정하지 않은 담임은 모두 새로 정한다. 같은 학년이면 반은 그대로 둔다
+  const set={},old={};D.people.forEach(p=>{if(p.lock||p.hr==='비담임')return;const g=r.g[p.name]?String(r.g[p.name]):'',v=[g,g===p.hr?p.cls:''];if(v[0]!==p.hr||v[1]!==p.cls){set[p.name]=v;old[p.name]=[p.hr,p.cls]}});
+  if(Object.keys(set).length)doOps([{t:'hrs',set,old,note:'AI 담임 배정'}]);
+  const gg=n=>/[123]/.test(P(n)?.hr)?+P(n).hr:0,A=pool.filter(p=>gg(p.n)),rk=[0,0,0,0];A.filter(p=>p.h.length&&p.fix==null).forEach(p=>rk[p.h.indexOf(gg(p.n))+1]++);
+  const empty=D.cls.map((n,i)=>n-A.filter(p=>gg(p.n)===i+1).length),e=empty.reduce((a,b)=>a+Math.max(0,b),0),left=free.filter(p=>p.k==='want'&&!gg(p.n)).map(p=>p.n),no=free.filter(p=>p.k==='no'&&gg(p.n)).map(p=>p.n);
+  end(`<b>새로 배정했습니다.</b> 1지망 ${rk[1]}명, 2지망 ${rk[2]}명, 3지망 ${rk[3]}명${rk[0]?`, 희망 밖 ${rk[0]}명`:''}. 마음에 들지 않으면 다시 누르세요.<ul>${e?`<li class="bad">담임이 ${e}명 모자랍니다(${empty.map((x,i)=>x>0?i+1+'학년 '+x:'').filter(Boolean).join(', ')}). 오른쪽에서 포함할 분을 고르거나 새 자리를 더해 주세요.</li>`:''}${left.length?`<li>자리가 없어 담임을 받지 못한 희망자: ${E(left.join(', '))}</li>`:''}${no.length?`<li>비담임을 희망했지만 담임이 된 분: ${E(no.join(', '))}</li>`:''}${R.rules.map(x=>{const b=broken(x,gg,pool);return `<li${b?' class="bad"':''}>${b?'지키지 못함':'반영'}: ${E(x.text)}${x.hard?'':' (되도록)'}</li>`}).join('')}${R.unsupported.map(x=>`<li class="bad">반영하지 못한 요청: ${E(x)}</li>`).join('')}</ul>`)}
+function keyDlg(){const g=$('dlg');g.innerHTML=`<h2 style="font-size:18px">Gemini 키 넣기</h2><p class="note">요청사항을 읽을 때만 씁니다. 키는 서버에 저장되고 화면에 다시 나오지 않습니다. 요청사항을 비우면 키 없이도 배정할 수 있습니다.</p><label for="gk">API 키</label><input id="gk" type="password" autocomplete="off" spellcheck="false"><p class="note" id="gm" style="margin-top:7px"></p><div class="row"><button class="pri" id="xs">확인하고 저장</button><button id="xx">닫기</button></div>`;g.showModal();$('xx').onclick=()=>g.close();
+  $('xs').onclick=async()=>{$('xs').disabled=true;$('gm').textContent='키를 확인하는 중입니다…';const r=await call({action:'bj_key',key:$('gk').value});$('xs').disabled=false;if(!r.ok)return $('gm').textContent=r.msg;$('gk').value='';D.ai=true;g.close();draw();toast('키를 저장했습니다. 이제 요청사항을 쓰고 배정할 수 있습니다.')}}
+const lockB=p=>`<button class="lk${p.lock?' on':''}" data-lock="${E(p.name)}" aria-pressed="${!!p.lock}" title="고정하면 AI 배정에서 바뀌지 않습니다">${p.lock?'🔒 고정됨':'고정'}</button>`;
 // 업무·자리 더하기처럼 서버가 번호를 정하는 것은 저장한 뒤 다시 읽는다
 async function hard(b){if(Q.length||BUSY)return toast('앞의 내용을 저장하는 중입니다. 잠시 뒤에 다시 눌러 주세요.'),false;BUSY=true;status('저장 중…');const r=await call(b);BUSY=false;if(!r.ok){status('');toast(r.msg);if(r.st==='redo')load();return false}UNDO=[];$('undo').disabled=true;await load(true);status('저장됨 '+new Date().toTimeString().slice(0,5));return r}
 
@@ -122,9 +151,9 @@ duty(){const ds=[...new Set(D.duties.map(d=>d.dept))],cols=[];let room=0;
   return `<div class="bar"><b>${done} / ${T} 배정</b><span class="meter" aria-hidden="true">${Object.entries(N).map(([k,n])=>`<i class="${k}" style="width:${n/T*100}%"></i>`).join('')}</span>${Object.entries(N).map(([k,n])=>`<span class="lg"><i class="${k}"></i>${KL[k]} ${n}</span>`).join('')}<button data-act="dutyAdd">업무 더하기</button><button data-act="slot">새 자리 더하기</button></div><div class="map">${cols.map(c=>`<div class="col">${c.join('')}</div>`).join('')}</div>`},
  home(){const A=D.people.filter(p=>!away(p)),free=A.filter(p=>!hrOf(p));
   const mini=(p,g,r)=>`<div class="hr"><span class="c r${r}${p.name===SEL?' sel':''}"><button data-see="${E(p.name)}">${E(p.name)}</button><button class="do" data-hr="${g}" data-n="${E(p.name)}">배정</button></span><span class="note">${E(p.subj)}${p.hope?.hr==='비담임 희망'?' · 비담임 희망':''}</span></div>`;
-  return `<div class="gr">${[1,2,3].map(g=>{const S=D.people.filter(p=>p.hr===String(g)).sort((a,b)=>(+a.cls||99)-(+b.cls||99)),n=D.cls[g-1],by={};S.forEach(p=>by[p.subj]=(by[p.subj]||0)+1);
-   return `<section class="sec"><h2>${g}학년 <small>${S.length} / ${n}학급${S.length>n?' · 넘침':''}</small><label class="note">학급 <input class="cn" type="number" min="0" max="30" value="${n}" data-cn="${g}"></label></h2><div class="gb"><p class="note">${Object.entries(by).map(([k,v])=>E(k)+' '+v).join(', ')||'아직 배정한 담임이 없습니다.'}</p>
-   ${S.map(p=>`<div class="hr"><select data-cls="${E(p.name)}" aria-label="${E(p.name)} 반"><option value="">반</option>${Array.from({length:Math.max(n,+p.cls||0)},(_,i)=>`<option${String(i+1)===p.cls?' selected':''} value="${i+1}">${i+1}반</option>`).join('')}</select><span class="c as${p.name===SEL?' sel':''}"><button data-see="${E(p.name)}">${gHope(p,g)?`<i>${gHope(p,g)}</i>`:''}${E(p.name)}</button><button class="do" data-hr="" data-n="${E(p.name)}" aria-label="${E(p.name)} 빼기">✕</button></span><span class="note">${E([p.subj,...dutyOf(p.name).map(label)].join(' · '))}${isBoss(p.name)?' · <b style="color:var(--bad)">부장</b>':''}</span></div>`).join('')}
+  return `<section class="sec"><h2>AI 담임 배정 <small>「고정」한 분은 그대로 두고, 누를 때마다 새로 나눕니다. 희망 학년과 교과·성별 균형을 함께 봅니다</small><button data-act="aikey">${D.ai?'Gemini 키 바꾸기':'Gemini 키 넣기'}</button></h2><div class="ai"><textarea id="aiq" maxlength="1500" aria-label="AI 요청사항" placeholder="요청사항 (안 써도 됩니다). 이름은 성까지 적어 주세요.&#10;예: 홍길동은 3학년으로. 학년마다 체육 교사가 한 명 이상. 올해 1학년 담임은 되도록 2학년으로.">${E(AI.text)}</textarea><div><button class="pri" data-act="ai"${AI.busy?' disabled':''}>${AI.busy?'배정하는 중…':'✨ AI로 새로 배정'}</button><label><input type="checkbox" data-ai="none"${AI.none?' checked':''}> 희망원을 안 낸 분도 포함</label><label><input type="checkbox" data-ai="no"${AI.no?' checked':''}> 모자라면 비담임 희망자도 포함</label></div></div>${AI.out?`<div class="aio" role="status">${AI.out}</div>`:''}</section><div class="gr">${[1,2,3].map(g=>{const S=D.people.filter(p=>p.hr===String(g)).sort((a,b)=>(+a.cls||99)-(+b.cls||99)),n=D.cls[g-1],by={},sx=x=>S.filter(p=>p.sex===x).length;S.forEach(p=>by[subj(p.subj)]=(by[subj(p.subj)]||0)+1);
+   return `<section class="sec"><h2>${g}학년 <small>${S.length} / ${n}학급${S.length>n?' · 넘침':''}</small><label class="note">학급 <input class="cn" type="number" min="0" max="30" value="${n}" data-cn="${g}"></label></h2><div class="gb"><p class="note">${S.length?`<b>남 ${sx('남')} · 여 ${sx('여')}</b><br>`:''}${Object.entries(by).map(([k,v])=>E(k)+' '+v).join(', ')||'아직 배정한 담임이 없습니다.'}</p>
+   ${S.map(p=>`<div class="hr"><select data-cls="${E(p.name)}" aria-label="${E(p.name)} 반"><option value="">반</option>${Array.from({length:Math.max(n,+p.cls||0)},(_,i)=>`<option${String(i+1)===p.cls?' selected':''} value="${i+1}">${i+1}반</option>`).join('')}</select><span class="c as${p.name===SEL?' sel':''}"><button data-see="${E(p.name)}">${gHope(p,g)?`<i>${gHope(p,g)}</i>`:''}${E(p.name)}</button><button class="do" data-hr="" data-n="${E(p.name)}" aria-label="${E(p.name)} 빼기">✕</button></span>${lockB(p)}<span class="note">${E([p.subj,p.sex,...dutyOf(p.name).map(label)].join(' · '))}${isBoss(p.name)?' · <b style="color:var(--bad)">부장</b>':''}</span></div>`).join('')}
    ${[1,2,3].map(r=>{const c=free.filter(p=>gHope(p,g)===r).sort((a,b)=>(a.hope.hr==='비담임 희망')-(b.hope.hr==='비담임 희망'));return c.length?`<h3>${r}지망 ${c.length}명</h3>${c.map(p=>mini(p,g,r)).join('')}`:''}).join('')}</div></section>`}).join('')}</div>
   <section class="sec" style="margin-top:12px"><h2>비담임 <small>부장을 맡은 분은 저절로 비담임으로 셉니다</small></h2><div class="gb"><div class="chips">${A.filter(p=>hrOf(p)==='비담임').map(p=>`<span class="c as"><button data-see="${E(p.name)}">${E(p.name)}${isBoss(p.name)?'<u>부장</u>':''}</button>${p.hr?`<button class="do" data-hr="" data-n="${E(p.name)}" aria-label="${E(p.name)} 빼기">✕</button>`:''}</span>`).join('')||'<span class="none">비어 있음</span>'}</div>
   <h3>비담임을 희망했고 아직 정하지 않은 분</h3>${free.filter(p=>p.hope?.hr==='비담임 희망').map(p=>`<div class="hr"><span class="c"><button data-see="${E(p.name)}">${E(p.name)}</button><button class="do" data-hr="비담임" data-n="${E(p.name)}">비담임</button></span><span class="note">${E(p.subj)} · ${E(p.hope.why)}</span></div>`).join('')||'<p class="note">없습니다.</p>'}
@@ -162,11 +191,11 @@ function detail(){const p=P(SEL),R=$('right');R.className='';
   const h=p.hope,kv=(k,v)=>`<div class="kv"><span>${k}</span><div>${v}</div></div>`,mine=dutyOf(p.name),find=k=>D.duties.find(d=>d.key===k),ab=d=>!d?'<span class="note">없어진 업무</span>':d.who.includes(p.name)?'<span class="note">배정됨</span>':`<button data-go="${d.id}">이 업무 보기</button>${d.who.length?` <span class="note">지금 ${E(d.who.join(', '))}</span>`:''}`;
   const hv=(ks,f)=>ks.map((k,i)=>h[k]?kv(i+1+'지망',f(h[k])):'').join('');
   const car=(t,ks)=>{const a=ks.map(k=>h[k]).filter(Boolean);return a.length?kv(t,a.map(E).join('<br>')):''};
-  R.innerHTML=`${TAB==='duty'&&DUTY?'<button data-act="back" style="margin-bottom:8px">‹ 희망자 목록으로</button>':''}<div class="kv"><h2 style="flex:1">${E(p.name)}</h2><button data-act="close" aria-label="닫기">✕</button></div><p class="note">${E([p.subj,p.emp,h?.years&&'근무 '+h.years].filter(Boolean).join(' · '))}</p>
+  R.innerHTML=`${TAB==='duty'&&DUTY?'<button data-act="back" style="margin-bottom:8px">‹ 희망자 목록으로</button>':''}<div class="kv"><h2 style="flex:1">${E(p.name)}</h2><button data-act="close" aria-label="닫기">✕</button></div><p class="note">${E([p.subj,p.sex,p.emp,h?.years&&'근무 '+h.years].filter(Boolean).join(' · '))}</p>
   ${p.emp==='새 자리'?`<div class="kv" style="margin-top:8px"><input id="rn" placeholder="정해진 이름" aria-label="정해진 이름" style="flex:1"><button data-act="ren">이름 바꾸기</button><button data-act="slotDel">지우기</button></div>`:''}
   <h3>배정</h3>${kv('내년',stSel(p))}${kv('업무',mine.map(d=>`<span class="c as"><button data-go="${d.id}">${E(label(d))} · ${kTxt(p,d)}</button><button class="do" data-off="${E(p.name)}" data-id="${d.id}" aria-label="빼기">✕</button></span>`).join(' ')||'<span class="note">아직 없음</span>')}
   <div class="kv"><select id="addD" aria-label="업무 고르기" style="flex:1"><option value="">${mine.length?'업무 하나 더 맡기기':'업무 고르기'}</option>${D.duties.filter(d=>!d.who.includes(p.name)).map(d=>`<option value="${d.id}">${E(label(d))}${d.who.length?' ('+E(d.who.join(', '))+')':''}</option>`).join('')}</select></div>
-  ${kv('담임',`<select data-hrs="${E(p.name)}" aria-label="담임"><option value="">정하지 않음</option>${[1,2,3].map(g=>`<option value="${g}"${p.hr===String(g)?' selected':''}>${g}학년 담임</option>`).join('')}<option${p.hr==='비담임'?' selected':''}>비담임</option></select>${!p.hr&&isBoss(p.name)?' <span class="note">부장이라 비담임</span>':''}`)}
+  ${kv('담임',`<select data-hrs="${E(p.name)}" aria-label="담임"><option value="">정하지 않음</option>${[1,2,3].map(g=>`<option value="${g}"${p.hr===String(g)?' selected':''}>${g}학년 담임</option>`).join('')}<option${p.hr==='비담임'?' selected':''}>비담임</option></select>${!p.hr&&isBoss(p.name)?' <span class="note">부장이라 비담임</span>':''}${p.hr?' '+lockB(p):''}`)}
   ${kv('수업 학년',`<input data-pf="grade" value="${E(p.grade)}" maxlength="20" placeholder="예: 1, 2학년" aria-label="수업 학년" style="width:100%">`)}<textarea data-pf="memo" rows="2" maxlength="500" placeholder="메모 (두 분만 봅니다)" aria-label="메모">${E(p.memo)}</textarea>
   ${h?`<h3>업무 희망</h3>${hv(['d1','d2','d3'],k=>E(k.replace('_',' '))+'<br>'+ab(find(k)))||'<p class="note">적지 않았습니다.</p>'}
   ${h.head==='희망'?`<h3>부장 희망</h3>${hv(['b1','b2','b3'],k=>E(k)+' '+ab(D.duties.find(d=>boss(d)&&d.key===k+'부_부장')))}`:''}
@@ -180,9 +209,10 @@ async function load(quiet){if(!D)$('gate').textContent='불러오는 중입니�
 /* ---------- 누르기·끌기 ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!D)return;const d=b.dataset;
   const top=()=>$('right').scrollTop=0;if(d.t){TAB=d.t;$('mid').scrollTop=0;top();return draw()}if(d.f){FLT=d.f;QS=$('q').value='';return plist()}
-  if(d.see){SEL=d.see;draw();return top()}if(d.duty){DUTY=d.duty;SEL='';BOTH=false;draw();return top()}if(d.go){TAB='duty';DUTY=d.go;SEL='';BOTH=false;draw();return top()}if(d.as){const both=BOTH;BOTH=false;return assign(d.as,DUTY,both)}if(d.off)return doOps([{t:'who',id:d.id,name:d.off,on:false}]);
+  if(d.see){SEL=d.see;draw();return top()}if(d.lock){const p=P(d.lock);return doOps([setP(d.lock,'lock',p.lock?'':'O')])}if(d.duty){DUTY=d.duty;SEL='';BOTH=false;draw();return top()}if(d.go){TAB='duty';DUTY=d.go;SEL='';BOTH=false;draw();return top()}if(d.as){const both=BOTH;BOTH=false;return assign(d.as,DUTY,both)}if(d.off)return doOps([{t:'who',id:d.id,name:d.off,on:false}]);
   if(d.n!==undefined&&d.hr!==undefined)return setHr(d.n,d.hr);
   const a=d.act;if(!a)return;
+  if(a==='ai')return aiRun();if(a==='aikey')return keyDlg();
   if(a==='close'){SEL='';DUTY='';return draw()}if(a==='back'){SEL='';return draw()}if(a==='dutyEdit')return dutyDlg(D.duties.find(x=>x.id===DUTY));if(a==='dutyAdd')return dutyDlg(null);if(a==='slot')return slotDlg();
   if(a==='ren'){const to=$('rn').value.replace(/\s+/g,''),n=SEL;if(await hard({action:'bj_set',ops:[{t:'ren',name:n,to}]})){SEL=to;draw()}return}
   if(a==='slotDel'){if(await hard({action:'bj_set',ops:[{t:'slotDel',name:SEL}]})){SEL='';draw()}return}
@@ -192,8 +222,10 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;if(!D)return;
   if(d.st)return doOps([setP(d.st,'st',t.value)]);if(d.hrs)return setHr(d.hrs,t.value);if(d.cls)return doOps([setP(d.cls,'cls',t.value)]);
   if(d.cn){const v=Math.max(0,Math.min(30,Math.floor(+t.value||0)));return doOps([{t:'cls',g:+d.cn,v,was:D.cls[d.cn-1]}])}
+  if(d.ai){AI[d.ai]=t.checked;return}if(t.id==='aiq')return;
   if(t.id==='both'){BOTH=t.checked;return}if(t.id==='addD'&&t.value)return assign(SEL,t.value,true);
   if(d.pf)doOps([setP(SEL,d.pf,t.value.replace(/\s+/g,' ').trim())],{quiet:true})});   // 다시 그리지 않음: 옆 단추 누르기가 사라지지 않게
+document.addEventListener('input',e=>{if(e.target.id==='aiq')AI.text=e.target.value});
 $('undo').onclick=()=>{const u=UNDO.pop();if(u)doOps(u,{undo:true});$('undo').disabled=!UNDO.length};
 $('re').onclick=()=>{if(Q.length||BUSY)return toast('저장하는 중입니다.');load()};$('retry').onclick=()=>{status('저장 중…');flush()};$('home').onclick=()=>location.href='index.html';
 window.addEventListener('beforeunload',e=>{if(Q.length||BUSY)e.preventDefault()});
