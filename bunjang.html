@@ -14,7 +14,8 @@ header{background:var(--deep);color:#fff;padding:9px 16px;display:flex;gap:8px;a
 header h1{font-size:19px;margin-right:6px}header .sp{flex:1}header button{background:transparent;color:#fff;border-color:#7ea497;font-size:14.5px}header button:hover{background:#24544a}header button.on{background:#fff;color:var(--deep);font-weight:700}
 #save{font-size:14px;color:#cfe2da}#save.bad{color:#ffd0cb;font-weight:700}
 #gate{max-width:520px;margin:60px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px}#gate h2{font-size:19px;margin-bottom:6px}#gate p{color:var(--sub);margin-bottom:14px}#gate form{display:flex;gap:8px;margin-top:6px}#gate form button{white-space:nowrap}#gate hr{border:0;border-top:1px solid var(--line);margin:20px 0}#gmsg{color:var(--bad);margin:12px 0 0}
-#app{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start}
+.bx{margin-bottom:0}.bx .in{padding:10px 14px}.bx .in p{margin-bottom:8px}.bx .rw{display:flex;gap:10px;align-items:center;margin-top:8px}.bx summary{cursor:pointer;padding:4px 0}#box:empty{display:none}.ro{opacity:.72}section>h2 small{margin-left:auto;font-size:14px;font-weight:400}
+#app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 16px;align-items:start}
 section{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
 section>h2{font-size:17px;background:var(--soft);color:var(--deep);padding:7px 14px;display:flex;align-items:center;gap:8px}section>h2 button{margin-left:auto;font-size:14px;font-weight:400;padding:2px 9px}
 .d{display:grid;grid-template-columns:190px minmax(0,1fr);border-top:1px solid var(--line)}.d.flash{background:#fff8df}
@@ -33,16 +34,16 @@ dialog{border:0;border-radius:12px;padding:20px;width:min(560px,94vw);box-shadow
 @media(max-width:900px){#app{grid-template-columns:minmax(0,1fr)}.d{grid-template-columns:minmax(0,1fr)}.it{padding-left:12px;padding-top:0}}
 @media print{@page{size:A4;margin:11mm}body{background:#fff;font-size:9pt;line-height:1.35}header,#app,#gate,#toast,dialog{display:none!important}#paper{display:block}#paper h1{font-size:15pt;text-align:center;margin-bottom:3mm}#paper table{border-collapse:collapse;width:100%}#paper td,#paper th{border:.3mm solid #444;padding:1mm 1.5mm;vertical-align:middle}#paper th{background:#e8edf3;white-space:nowrap}#paper tr{break-inside:avoid}#paper td:nth-last-child(1){text-align:left}}
 </style></head><body>
-<header><h1>2027 업무분장표(안)</h1><span id="save" role="status"></span><span class="sp"></span><span id="tools" hidden><button id="chg" aria-pressed="false">바뀐 자리만</button> <button id="undo" disabled>되돌리기</button> <button id="re">새로 읽기</button> <button id="pr">인쇄</button> <button id="csv">엑셀용 저장</button></span><button id="retry" hidden>다시 저장</button></header>
-<div id="gate"><h2>업무분장표(안) 열기</h2><p>회의에서 고칠 분은 구글 로그인, 보기만 할 분은 교직원 공통 암호로 들어옵니다.</p>
-<button class="pri" id="login">구글 계정으로 로그인해서 고치기</button><hr><form id="pf"><input id="pin" type="password" autocomplete="off" aria-label="교직원 공통 암호" placeholder="교직원 공통 암호"><button>보기만 하기</button></form><p id="gmsg" role="alert"></p></div>
-<div id="app" hidden><main id="mid"></main></div>
+<header><h1>2027 업무분장표(안)</h1><span id="save" role="status"></span><span class="sp"></span><span id="tools" hidden><button id="chg" aria-pressed="false">바뀐 자리만</button> <button id="opn" hidden></button> <button id="undo" disabled>되돌리기</button> <button id="re">새로 읽기</button> <button id="pr">인쇄</button> <button id="csv">엑셀용 저장</button></span><button id="retry" hidden>다시 저장</button></header>
+<div id="gate"><h2>업무분장표(안) 열기</h2><p>부장님은 본인의 <b>나이스 개인번호</b>를 넣으면 우리 부서 업무를 고칠 수 있습니다. 보기만 할 분은 교직원 공통 암호를 넣어 주세요.</p>
+<form id="pf"><input id="pin" type="password" autocomplete="off" aria-label="나이스 개인번호 또는 교직원 공통 암호" placeholder="나이스 개인번호 또는 공통 암호"><button class="pri">들어가기</button></form><p id="gmsg" role="alert"></p><hr><button id="login">교감·교무기획부장 구글 로그인</button></div>
+<div id="app" hidden><div id="box"></div><main id="mid"></main></div>
 <div id="bin" hidden>여기에 놓으면 삭제</div><div id="toast" hidden role="alert"></div><dialog id="dlg"></dialog><div id="paper"></div>
 <script type="module">
 const API=window.BD_API||'https://script.google.com/macros/s/AKfycbwW_Q7a6Bo-d7R-WkmeBObeO50aNnJj0hALXDH_qjAvKa_7nZxz9jG7DysskeoXvQiT/exec';
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 let token=async()=>'',PIN='',D=null,Q=[],BUSY=false,FAIL=null,UNDO=[],ONLY=false,TT=0,LSEQ=0,DRAG=null,DROPT=0,READING=0,EDITS=0,RESYNC=false;
-const call=async b=>{try{const t=await token();return await (await fetch(API,{method:'POST',body:JSON.stringify({...b,...(t?{idToken:t}:{}),...(PIN?{pin:PIN}:{})})})).json()}catch(e){return{ok:false,st:'net',msg:'서버에 연결하지 못했습니다.'}}};
+const call=async b=>{try{const t=PIN?'':await token();return await (await fetch(API,{method:'POST',body:JSON.stringify({...b,...(t?{idToken:t}:{}),...(PIN?{pin:PIN}:{})})})).json()}catch(e){return{ok:false,st:'net',msg:'서버에 연결하지 못했습니다.'}}};
 const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(TT);TT=setTimeout(()=>$('toast').hidden=true,5000)};
 const status=(t,bad)=>{$('save').textContent=t;$('save').className=bad?'bad':''};
 // 업무는 줄과 쉼표로 나눈다. 괄호 안의 쉼표와 숫자 사이의 쉼표(1,2학년 / 1, 2차)는 나누지 않는다
@@ -65,21 +66,35 @@ async function pump(){if(BUSY||!Q.length)return;BUSY=true;status('저장 중…'
 $('retry').onclick=pump;$('undo').onclick=()=>{const o=UNDO.pop();if(o)doOps(o,true)};
 window.addEventListener('beforeunload',e=>{if(Q.length)e.preventDefault()});
 
+/* ---------- 부서별 권한: D.dept 가 있으면 그 부서만 고친다(서버도 같은 규칙으로 막는다) ---------- */
+const can=dp=>D.edit&&(!D.dept||D.dept===dp);let DRAFT=null;
+// 기록은 더한 업무와 뺀 업무만 추려 보여 준다
+const logTx=t=>{const m=/^(.*?) \[(\w+)\] ([\s\S]*?) → ([\s\S]*)$/.exec(t);if(!m)return E(t);if(m[2]!=='desc')return E(m[1]+' '+({name:'이름',seat:'좌석',dept:'부서',use:'자리'}[m[2]]||m[2])+': '+(m[2]==='use'?(m[4]==='O'?'되살림':'없앰'):m[3]+' → '+m[4]));
+  const f=x=>L(x==='빈칸'?'':x.replace(/ • /g,'\n')),a=f(m[3]),b=f(m[4]),p=b.filter(x=>!a.includes(x)),q=a.filter(x=>!b.includes(x));return E(m[1])+': '+([p.length?'<b style="color:var(--add)">더함</b> '+E(p.join(', ')):'',q.length?'<b style="color:var(--bad)">뺌</b> '+E(q.join(', ')):''].filter(Boolean).join(' / ')||'순서 바꿈')};
+function drawBox(){const at=t=>E(String(t||'').slice(5,16));if($('box').contains(document.activeElement)&&document.activeElement.id==='say')return;
+  if(D.dept){const m=D.say[0]||{};$('box').innerHTML=`<section class="bx"><h2>${E(D.dept)} 의견</h2><div class="in"><p class="hint">다른 부서로 보내거나 받고 싶은 업무, 함께 정할 일을 적어 주세요. 교감·교무기획부장에게만 보입니다.</p><textarea id="say" rows="3" maxlength="2000" aria-label="의견"${D.edit?'':' readonly'}>${E(DRAFT??m.text??'')}</textarea><div class="rw">${D.edit?'<button class="pri" id="saysv">의견 저장</button>':''}<span class="hint" id="sayst">${m.at?at(m.at)+' 저장됨':''}</span></div></div></section>`;
+    $('say').oninput=()=>{DRAFT=$('say').value;$('sayst').textContent='아직 저장하지 않음'};
+    if(D.edit)$('saysv').onclick=async()=>{const t=$('say').value;$('saysv').disabled=true;$('sayst').textContent='저장 중…';const r=await call({action:'bd_say',text:t});$('saysv').disabled=false;if(!r.ok)return $('sayst').textContent='저장하지 못했습니다. '+(r.msg||'');if(DRAFT===t)DRAFT=null;D.say=[{text:t,at:''}];$('sayst').textContent='저장됨'}}
+  else if(D.edit){const o=$('box').querySelector('details')?.open,sy=D.say.filter(x=>x.text);$('box').innerHTML=`<section class="bx"><h2>부서 의견 ${sy.length}건</h2><div class="in">${sy.map(x=>`<p><b>${E(x.dept)}</b> <span class="hint">${at(x.at)}</span><br>${E(x.text).replace(/\n/g,'<br>')}</p>`).join('')||'<p class="hint">아직 들어온 의견이 없습니다.</p>'}<details${o?' open':''}><summary>최근 고친 기록</summary>${D.log.map(x=>`<p><span class="hint">${at(x.at)} ${E(x.by)}</span><br>${logTx(x.text)}</p>`).join('')||'<p class="hint">기록이 없습니다.</p>'}</details></div></section>`}
+  else $('box').innerHTML='';
+  const ad=D.edit&&!D.dept;$('opn').hidden=!ad;$('opn').textContent=D.open?'부장님 수정 닫기':'부장님 수정 열기'}
+$('opn').onclick=async()=>{$('opn').disabled=true;const r=await call({action:'bd_open',on:!D.open});$('opn').disabled=false;if(!r.ok)return toast(r.msg||'바꾸지 못했습니다.');await load(true);toast(D.open?'부장님들이 자기 부서를 고칠 수 있습니다.':'부장님 화면을 보기 전용으로 바꿨습니다.')};
+
 /* ---------- 그리기 ---------- */
-function draw(){const m=depts();let h='';
-  for(const [dp,ds] of m){const show=ds.filter(d=>(d.use||d.name0)&&(!ONLY||changed(d)));if(!show.length)continue;
-    h+=`<section><h2>${E(dp)}${D.edit?`<button data-add="${E(dp)}">자리 더하기</button>`:''}</h2>`+show.map(d=>{
-      if(!d.use)return `<div class="d gone" data-id="${d.id}"><div class="nm"><b>${E(d.name0)}</b><small>없어진 자리</small></div><div class="it">${L(d.desc0).map(x=>`<span class="old">${E(x)}</span>`).join('')}${D.edit?`<button data-back="${d.id}">자리 되살리기</button>`:''}</div></div>`;
-      const a=L(d.desc),b=L(d.desc0),T=D.edit?'button':'span';
+function draw(){const m=[...depts()];if(D.dept)m.sort((a,b)=>(b[0]===D.dept)-(a[0]===D.dept));let h='';
+  for(const [dp,ds] of m){const ed=can(dp);const show=ds.filter(d=>(d.use||d.name0)&&(!ONLY||changed(d)));if(!show.length)continue;
+    h+=`<section${D.dept&&!ed?' class="ro"':''}><h2>${E(dp)}${ed?`<button data-add="${E(dp)}">자리 더하기</button>`:''}${D.dept&&!ed?'<small>보기만</small>':''}</h2>`+show.map(d=>{
+      if(!d.use)return `<div class="d gone" data-id="${d.id}"><div class="nm"><b>${E(d.name0)}</b><small>없어진 자리</small></div><div class="it">${L(d.desc0).map(x=>`<span class="old">${E(x)}</span>`).join('')}${ed?`<button data-back="${d.id}">자리 되살리기</button>`:''}</div></div>`;
+      const a=L(d.desc),b=L(d.desc0),T=ed?'button':'span';
       const sub=[!d.name0?'새 자리':d.name!==d.name0?'2026: '+d.name0:'',d.name0&&d.dept!==d.dept0?'2026: '+d.dept0:'',d.seat].filter(Boolean);
-      return `<div class="d" data-id="${d.id}"><div class="nm">${D.edit?`<button data-duty="${d.id}">${E(d.name)}</button>`:`<b>${E(d.name)}</b>`}${sub.map(x=>`<small>${E(x)}</small>`).join('')}</div><div class="it">${a.map((x,i)=>`<${T} data-it="${i}"${b.includes(x)?'':' class="new"'}>${E(x)}</${T}>`).join('')}${b.filter(x=>!a.includes(x)).map(x=>`<span class="old">${E(x)}</span>`).join('')}${D.edit?`<button class="plus" data-plus="${d.id}">업무 더하기</button>`:''}</div></div>`}).join('')+'</section>'}
-  $('mid').innerHTML=(D.edit?'<p class="hint" style="margin:0 2px 10px">업무를 끌어서 다른 자리나 원하는 순서로 옮기고, 아래 빨간 칸에 놓으면 삭제합니다. 누르면 내용을 고칩니다(태블릿은 길게 누른 뒤 끌기). 파란색은 새로 들어온 업무, 빨간 줄은 2026에서 빠진 업무입니다.</p>':'<p class="hint" style="margin:0 2px 10px">보기 전용입니다. 회의에서 고친 내용은 15초마다 저절로 들어옵니다. 파란색은 새로 들어온 업무, 빨간 줄은 2026에서 빠진 업무입니다.</p>')+(h||'<p>바뀐 자리가 없습니다.</p>');
-  $('undo').disabled=!UNDO.length;$('undo').hidden=!D.edit}
+      return `<div class="d" data-id="${d.id}"><div class="nm">${ed?`<button data-duty="${d.id}">${E(d.name)}</button>`:`<b>${E(d.name)}</b>`}${sub.map(x=>`<small>${E(x)}</small>`).join('')}</div><div class="it">${a.map((x,i)=>`<${T} data-it="${i}"${b.includes(x)?'':' class="new"'}>${E(x)}</${T}>`).join('')}${b.filter(x=>!a.includes(x)).map(x=>`<span class="old">${E(x)}</span>`).join('')}${ed?`<button class="plus" data-plus="${d.id}">업무 더하기</button>`:''}</div></div>`}).join('')+'</section>'}
+  $('mid').innerHTML=(D.edit?`<p class="hint" style="margin:0 2px 10px">${D.dept?'<b>'+E(D.dept)+'</b> 업무만 고칠 수 있습니다. ':''}업무를 끌어서 다른 자리나 원하는 순서로 옮기고, 아래 빨간 칸에 놓으면 삭제합니다. 누르면 내용을 고칩니다(태블릿은 길게 누른 뒤 끌기). 파란색은 새로 들어온 업무, 빨간 줄은 2026에서 빠진 업무입니다.</p>`:'<p class="hint" style="margin:0 2px 10px">보기 전용입니다. 고친 내용은 15초마다 저절로 들어옵니다. 파란색은 새로 들어온 업무, 빨간 줄은 2026에서 빠진 업무입니다.</p>')+(h||'<p>바뀐 자리가 없습니다.</p>');
+  drawBox();$('undo').disabled=!UNDO.length;$('undo').hidden=!D.edit}
 const putIn=(a,x,at=-1)=>{const n=L(x).filter(y=>!a.includes(y)),i=at<0?a.findIndex(y=>/^기타/.test(y)):at;return i<0?[...a,...n]:[...a.slice(0,i),...n,...a.slice(i)]};
 function go(id){if(ONLY&&!changed(by(id))){ONLY=false;$('chg').classList.remove('on');draw()}const x=$('mid').querySelector(`[data-id="${id}"]`);if(!x)return;x.scrollIntoView({block:'center'});x.classList.add('flash');setTimeout(()=>x.classList.remove('flash'),2500)}
 
 /* ---------- 고치는 창 ---------- */
-const opt=(sel)=>[...depts()].map(([dp,ds])=>`<optgroup label="${E(dp)}">${ds.filter(d=>d.use).map(d=>`<option value="${d.id}"${d.id===sel?' selected':''}>${E(d.name)}</option>`).join('')}</optgroup>`).join('');
+const opt=(sel)=>[...depts()].filter(([dp])=>can(dp)).map(([dp,ds])=>`<optgroup label="${E(dp)}">${ds.filter(d=>d.use).map(d=>`<option value="${d.id}"${d.id===sel?' selected':''}>${E(d.name)}</option>`).join('')}</optgroup>`).join('');
 const open=h=>{$('dlg').innerHTML=h;$('dlg').showModal();$('dlg').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>$('dlg').close())};
 const one=s=>s.replace(/\s+/g,' ').trim();
 function itemDlg(id,i){const d=by(id),was=i<0?'':L(d.desc)[i];open(`<h2>${i<0?'업무 더하기':'업무 고치기'}</h2><p class="hint">${E(d.dept)} ${E(d.name)}</p><form id="f"><label for="v">업무 내용(쉼표로 나누면 여러 업무가 됩니다)</label><input id="v" maxlength="200" value="${E(was)}"><div class="row"><button class="pri">저장</button><button type="button" data-x>닫기</button>${i<0?'':'<button type="button" class="del" id="rm">이 업무 빼기</button>'}</div></form>${i<0?'':`<label for="to">다른 자리로 옮기기</label><div class="mv"><select id="to">${opt(id)}</select><button id="mv">옮기기</button></div>`}`);
@@ -88,7 +103,7 @@ function itemDlg(id,i){const d=by(id),was=i<0?'':L(d.desc)[i];open(`<h2>${i<0?'�
     const[a,k]=cur();if(k<0)return gone();a[k]=v;$('dlg').close();doOps([set(id,'desc',a.join('\n'))])};
   if(i<0)return;$('rm').onclick=()=>{const[a,k]=cur();if(k<0)return gone();a.splice(k,1);$('dlg').close();doOps([set(id,'desc',a.join('\n'))])};
   $('mv').onclick=()=>{const to=$('to').value;if(to===id)return toast('옮길 자리를 골라 주세요.');const[a,k]=cur();if(k<0)return gone();a.splice(k,1);$('dlg').close();doOps([set(id,'desc',a.join('\n')),set(to,'desc',putIn(L(by(to).desc),was).join('\n'))]);go(to)}}
-function dutyDlg(id,dp){const d=id?by(id):{dept:dp,name:'',seat:'',desc:''};open(`<h2>${id?'자리 고치기':'자리 더하기'}</h2><form id="f"><label for="xd">부서</label><input id="xd" list="xl" maxlength="20" value="${E(d.dept)}"><datalist id="xl">${[...depts().keys()].map(x=>`<option>${E(x)}`).join('')}</datalist><label for="xn">담당업무 이름</label><input id="xn" maxlength="60" value="${E(d.name)}">${id?`<label for="xs">좌석</label><input id="xs" maxlength="20" value="${E(d.seat)}">`:''}<label for="xc">주요 업무(한 줄에 하나씩)</label><textarea id="xc" rows="9" maxlength="3000">${E(L(d.desc).join('\n'))}</textarea><div class="row"><button class="pri">저장</button><button type="button" data-x>닫기</button>${id?'<button type="button" class="del" id="rm">이 자리 없애기</button>':''}</div></form>`);
+function dutyDlg(id,dp){const d=id?by(id):{dept:dp,name:'',seat:'',desc:''};open(`<h2>${id?'자리 고치기':'자리 더하기'}</h2><form id="f"><label for="xd">부서</label><input id="xd" list="xl" maxlength="20" value="${E(d.dept)}"${D.dept?' readonly':''}><datalist id="xl">${[...depts().keys()].map(x=>`<option>${E(x)}`).join('')}</datalist><label for="xn">담당업무 이름</label><input id="xn" maxlength="60" value="${E(d.name)}">${id?`<label for="xs">좌석</label><input id="xs" maxlength="20" value="${E(d.seat)}">`:''}<label for="xc">주요 업무(한 줄에 하나씩)</label><textarea id="xc" rows="9" maxlength="3000">${E(L(d.desc).join('\n'))}</textarea><div class="row"><button class="pri">저장</button><button type="button" data-x>닫기</button>${id?'<button type="button" class="del" id="rm">이 자리 없애기</button>':''}</div></form>`);
   const old={...d};$('f').onsubmit=e=>{e.preventDefault();const dept=one($('xd').value),name=one($('xn').value),desc=$('xc').value.split('\n').map(one).filter(Boolean).join('\n');if(!dept||!name)return toast('부서와 업무 이름을 적어 주세요.');
     const ord=x=>String(Math.max(...(D.duties.filter(y=>y.dept===x).map(num).concat(D.duties.some(y=>y.dept===x)?[]:[Math.max(...D.duties.map(num))+10])))+1);
     if(!id){$('dlg').close();const n='n'+Date.now().toString(36);doOps([{t:'add',id:n,dept,name,desc,ord:ord(dept)}]);return go(n)}
@@ -106,7 +121,7 @@ function startDrag(){if(!P0||!P0.el.isConnected)return;const g=document.createEl
 // 지금 가리키는 곳: 삭제 칸, 어떤 업무의 앞이나 뒤, 또는 그 자리의 빈 곳
 function spot(){const{cx,cy,g}=DRAG;g.style.left=Math.min(cx+12,innerWidth-g.offsetWidth-6)+'px';g.style.top=cy+14+'px';clr();DRAG.to=null;const e=document.elementFromPoint(cx,cy);if(!e)return;
   if(e.closest('#bin')){$('bin').classList.add('over');DRAG.to='bin';return}
-  const row=e.closest('#mid .d:not(.gone)');if(!row)return;row.classList.add('over');const b=e.closest('[data-it]');let at=null;
+  const row=e.closest('#mid .d:not(.gone)');if(!row||!can(by(row.dataset.id).dept))return;row.classList.add('over');const b=e.closest('[data-it]');let at=null;
   if(b){const r=b.getBoundingClientRect(),af=cx>r.left+r.width/2;b.classList.add(af?'af':'bf');const a=L(by(row.dataset.id).desc),i=+b.dataset.it+(af?1:0);at=i<a.length?a[i]:''}
   DRAG.to={id:row.dataset.id,at}}
 function drop(){const{id,x,to}=DRAG;endDrag();if(!to)return;const a=L(by(id).desc),k=a.indexOf(x);if(k<0)return toast('다른 분이 먼저 바꾼 업무입니다.');
@@ -133,7 +148,7 @@ $('csv').onclick=()=>{const q=s=>{s=String(s??'');if(/^[=+\-@]./.test(s))s="'"+s
 // 읽는 사이에 고친 것이 있으면 읽은 자료를 버린다(다음 확인 때 다시 읽음). 여러 번 읽으면 마지막 것만 쓴다
 async function load(quiet){const n=++LSEQ,ed=EDITS;if(!quiet)$('gmsg').textContent='읽는 중입니다…';READING++;const r=await call({action:'bd_list'});READING--;if(n!==LSEQ||(D&&ed!==EDITS)||(DRAG&&!RESYNC))return false;if(DRAG)endDrag();
   if(!r.ok){if(D)return toast(r.msg||'읽지 못했습니다.');PIN='';$('gmsg').textContent=r.msg||'읽지 못했습니다.';return}
-  D=r;UNDO=[];RESYNC=false;$('gate').hidden=true;$('app').hidden=$('tools').hidden=false;status(r.edit?'고칠 수 있음':'보기 전용');draw();return true}
+  D=r;UNDO=[];RESYNC=false;$('gate').hidden=true;$('app').hidden=$('tools').hidden=false;status(r.dept?(r.edit?r.dept+' 고칠 수 있음':'마감됨, 보기 전용'):r.edit?'고칠 수 있음':'보기 전용');draw();return true}
 setInterval(async()=>{if(!D||document.hidden||DRAG||READING||Q.length||BUSY||$('dlg').open)return;if(RESYNC)return load(true);const r=await call({action:'bd_ver'});if(r.ok&&r.ver!==D.ver&&!READING&&!Q.length&&!BUSY&&!$('dlg').open){if(await load(true))toast('고친 내용이 들어왔습니다.')}},window.BD_POLL||15000);
 $('pf').onsubmit=e=>{e.preventDefault();PIN=$('pin').value.trim();if(PIN)load()};
 if(window.BD_TEST){token=async()=>window.BD_TEST;load()}else{
